@@ -40,7 +40,7 @@
   "openingHoursSpecification": [{ "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "08:30", "closes": "17:00" }],
   "areaServed": { "@type": "City", "name": "São Paulo" },
   "contactPoint": { "@type": "ContactPoint", "telephone": "+55-11-5614-4306", "contactType": "sales", "availableLanguage": "Portuguese" },
-  "sameAs": []
+  "sameAs": ["https://www.instagram.com/arthico.climatizacao/", "https://www.facebook.com/profile.php?id=61597809832812"]
 }
 </script>
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
@@ -350,8 +350,8 @@ document.getElementById('ano').textContent = new Date().getFullYear()
 
 // Redes sociais: preencha o link de cada rede que a Arthico tiver. Rede sem link não aparece no rodapé.
 const REDES = {
-  instagram: '',
-  facebook: '',
+  instagram: 'https://www.instagram.com/arthico.climatizacao/',
+  facebook: 'https://www.facebook.com/profile.php?id=61597809832812',
   tiktok: '',
   youtube: '',
   linkedin: '',
@@ -368,11 +368,13 @@ document.getElementById('redes').innerHTML = Object.entries(REDES).filter(([, u]
 
 // Dados estruturados dos equipamentos (ajuda o Google a entender os produtos e preços)
 function dadosProdutos() {
+  const v = new Date(); v.setDate(v.getDate() + 30); const validade = v.toISOString().slice(0, 10)
   const ld = { '@context': 'https://schema.org', '@type': 'ItemList', name: 'Equipamentos à venda na Arthico', itemListElement: itens.map((e, i) => {
     const foto = e.fotos?.[0] ? new URL(e.fotos[0], location.origin).href : undefined
     const p = { '@type': 'Product', name: e.titulo, sku: e.codigo, brand: e.marca ? { '@type': 'Brand', name: e.marca } : undefined, model: e.modelo || undefined, image: foto, category: e.tipo_nome,
-      itemCondition: condicao(e) === 'novo' ? 'https://schema.org/NewCondition' : 'https://schema.org/UsedCondition' }
-    if (e.preco) p.offers = { '@type': 'Offer', price: e.preco, priceCurrency: 'BRL', availability: e.situacao === 'reservado' ? 'https://schema.org/LimitedAvailability' : 'https://schema.org/InStock', itemCondition: p.itemCondition, seller: { '@id': 'https://arthico.com.br/#empresa' } }
+      itemCondition: condicao(e) === 'novo' ? 'https://schema.org/NewCondition' : 'https://schema.org/UsedCondition',
+      description: [e.titulo, condicao(e) === 'novo' ? 'novo' : 'usado', btu(e.capacidade_btu), e.fluido, e.alimentacao, condicao(e) === 'novo' ? '' : ESTADO[e.estado]].filter(Boolean).join(' · ') + '. Arthico Climatização, São Paulo.' }
+    if (e.preco) p.offers = { '@type': 'Offer', price: e.preco, priceCurrency: 'BRL', priceValidUntil: validade, url: location.origin + '/#estoque', availability: e.situacao === 'reservado' ? 'https://schema.org/LimitedAvailability' : 'https://schema.org/InStock', itemCondition: p.itemCondition, seller: { '@id': 'https://arthico.com.br/#empresa' } }
     return { '@type': 'ListItem', position: i + 1, item: p }
   }) }
   const s = document.createElement('script'); s.type = 'application/ld+json'; s.textContent = JSON.stringify(ld); document.head.appendChild(s)
