@@ -47,76 +47,144 @@
 <link rel="icon" type="image/png" sizes="64x64" href="/favicon-64.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#0e2230;--muted:#5b6b78;--line:#e3e9ee;--bg:#f5f8fa;--card:#fff;--brand:#0b3d5c;--brand2:#127ab8;--ice:#7fd3ff;--ok:#1fa855;--warn:#b26b00;--r:14px}
-*{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+:root{--ink:#0a1f3d;--navy:#0a2342;--navy2:#0d2f5c;--brand:#0b3d82;--ice:#5ab4f0;--ice2:#a9dcff;--muted:#5d6b7c;--line:#e2e8ef;--bg:#f4f7fb;--card:#fff;--ok:#1fa855;--warn:#b26b00;--r:16px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}section,[id]{scroll-margin-top:84px}
+body{margin:0;font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased}
 a{color:inherit}img{display:block;max-width:100%}
-.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
-header.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
-.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;letter-spacing:-.02em;text-decoration:none}
-.logo img{height:44px;width:auto}.logo small{display:block;font-weight:500;font-size:11.5px;color:var(--muted);letter-spacing:.04em;text-transform:uppercase;margin-top:-3px}
-nav.menu{display:flex;gap:22px;font-size:15px;align-items:center}.dd{position:relative}.dd>a:after{content:' ▾';font-size:11px}.dd .sub{display:none;position:absolute;left:-12px;top:100%;padding-top:10px;min-width:190px}.dd:hover .sub,.dd:focus-within .sub{display:block}.dd.fecha .sub{display:none!important}.dd .sub div{background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 30px rgba(14,34,48,.12);padding:6px}.dd .sub a{display:block;padding:9px 12px;border-radius:8px;color:var(--ink)}.dd .sub a:hover{background:var(--bg)}.dd .sub small{display:block;color:var(--muted);font-size:12.5px}
-.cond{display:inline-flex;background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px;gap:2px}.cond button{border:0;background:none;border-radius:999px;padding:7px 14px;font:600 14px/1 inherit;cursor:pointer;color:var(--muted)}.cond button.on{background:var(--brand);color:#fff}
-.tag.novo{left:auto;right:10px;background:#e7f7ee;color:var(--ok)}nav.menu a{text-decoration:none;color:var(--muted)}nav.menu a:hover{color:var(--ink)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;padding:11px 18px;font:600 15px/1 inherit;cursor:pointer;text-decoration:none;white-space:nowrap}
-.btn.wa{background:#25d366;color:#fff}.btn.wa:hover{background:#1ebe5b}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+.eyebrow{display:inline-flex;align-items:center;gap:12px;font-size:12.5px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--brand)}
+.eyebrow:before{content:"";width:28px;height:2px;background:var(--ice)}
+.dark .eyebrow,.hero .eyebrow{color:var(--ice)}
+h1,h2{font-weight:300;letter-spacing:-.035em;line-height:1.05;margin:0}
+h2.sec{font-size:clamp(32px,4.6vw,56px);margin:14px 0 0}
+h2.sec b,h1 b{font-weight:700}
+p.lead{color:var(--muted);font-size:17px;max-width:520px;margin:0}
+.sechead{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;padding-bottom:28px;border-bottom:1px solid var(--line);margin-bottom:28px}
+section{padding:96px 0}
+/* topo */
+.topbar{background:var(--navy);color:#b9cce6;font-size:13px}
+.topbar .wrap{display:flex;justify-content:space-between;gap:12px;height:36px;align-items:center}
+.topbar a{text-decoration:none;color:#fff;font-weight:600}
+header.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:72px;gap:16px}
+.logo img{height:46px;width:auto}
+nav.menu{display:flex;gap:26px;font-size:15px;align-items:center}nav.menu a{text-decoration:none;color:var(--ink);font-weight:500}nav.menu a:hover{color:var(--brand)}
+.dd{position:relative}.dd>a:after{content:' ▾';font-size:11px}.dd .sub{display:none;position:absolute;left:-14px;top:100%;padding-top:14px;min-width:220px}.dd:hover .sub,.dd:focus-within .sub{display:block}.dd.fecha .sub{display:none!important}.dd .sub div{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 40px rgba(10,31,61,.14);padding:6px}.dd .sub a{display:block;padding:10px 12px;border-radius:10px}.dd .sub a:hover{background:var(--bg)}.dd .sub small{display:block;color:var(--muted);font-size:12.5px;font-weight:400}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:0;border-radius:10px;padding:14px 22px;font:600 15px/1 inherit;cursor:pointer;text-decoration:none;white-space:nowrap;transition:transform .15s,background .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn.wa{background:#25d366;color:#fff;box-shadow:0 8px 20px rgba(37,211,102,.25)}.btn.wa:hover{background:#1ebe5b}
+.btn.pri{background:var(--brand);color:#fff}.btn.pri:hover{background:#0a3270}
 .btn.ghost{background:#fff;border:1px solid var(--line);color:var(--ink)}
+.btn.line{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.35)}.btn.line:hover{background:rgba(255,255,255,.08)}
 .btn svg{width:18px;height:18px;flex:none}
-.hero{background:linear-gradient(135deg,#0b3d5c 0%,#0f5a86 60%,#127ab8 100%);color:#fff;overflow:hidden;position:relative}
-.hero:after{content:"";position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(127,211,255,.35),transparent 70%)}
-.hero .wrap{padding:64px 20px 56px;display:grid;grid-template-columns:1.25fr 1fr;gap:40px;align-items:center;position:relative;z-index:1}
-.eyebrow{display:inline-block;font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ice);margin-bottom:12px}
-.hero h1{font-size:clamp(30px,4.4vw,48px);line-height:1.08;margin:0 0 16px;letter-spacing:-.02em}
-.hero p{font-size:18px;color:#d6ecf8;margin:0 0 26px;max-width:560px}
+.top .btn{padding:11px 18px;border-radius:999px}
+/* hero */
+.hero{background:radial-gradient(1200px 600px at 85% 10%,rgba(90,180,240,.28),transparent 60%),linear-gradient(160deg,#071a33 0%,#0a2342 45%,#0d3a72 100%);color:#fff;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:center;padding-top:84px;padding-bottom:110px;position:relative;z-index:1}
+.hero h1{font-size:clamp(42px,6.2vw,80px);margin:18px 0 22px}
+.hero h1 b{color:var(--ice2)}
+.hero p{font-size:19px;color:#c4d6ee;max-width:540px;margin:0 0 32px}
 .hero .ctas{display:flex;gap:12px;flex-wrap:wrap}
-.hero .btn.ghost{background:transparent;border-color:rgba(255,255,255,.4);color:#fff}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.stat{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:var(--r);padding:18px}
-.stat b{display:block;font-size:30px;letter-spacing:-.02em}.stat span{font-size:14px;color:#cfe6f4}
-.benef{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:-28px auto 0;position:relative;z-index:2}
-.benef div{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;font-size:14.5px;color:var(--muted);box-shadow:0 6px 20px rgba(14,34,48,.06)}
+.trust{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:40px;margin-top:44px}
+.trust div b{display:block;font-size:30px;font-weight:700;letter-spacing:-.02em}.trust div span{font-size:13.5px;color:#9fb6d6}
+.ilu{position:relative}
+.ilu svg{width:100%;height:auto;filter:drop-shadow(0 30px 60px rgba(0,0,0,.35))}
+.flo{position:absolute;background:rgba(255,255,255,.96);color:var(--ink);border-radius:14px;padding:14px 16px;box-shadow:0 18px 40px rgba(0,0,0,.25);font-size:13.5px;display:flex;gap:12px;align-items:center}
+.flo b{display:block;font-size:18px}.flo i{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;background:#e8f4ff;color:var(--brand);font-style:normal;font-size:18px}
+.flo.f1{left:-10px;bottom:8%}.flo.f2{right:0;top:2%}
+.air path{stroke-dasharray:14 18;animation:air 2.6s linear infinite}
+@keyframes air{to{stroke-dashoffset:-64}}
+.snow{animation:fall 6s linear infinite;opacity:.8}
+@keyframes fall{0%{transform:translateY(-10px);opacity:0}15%{opacity:.9}100%{transform:translateY(160px);opacity:0}}
+@media (prefers-reduced-motion:reduce){.air path,.snow{animation:none}}
+/* benefícios */
+.benef{display:grid;grid-template-columns:repeat(4,1fr);background:#fff;border:1px solid var(--line);border-radius:var(--r);margin:-56px auto 0;position:relative;z-index:2;box-shadow:0 20px 50px rgba(10,31,61,.08)}
+.benef div{padding:24px;display:flex;gap:14px;align-items:flex-start;font-size:14px;color:var(--muted)}
+.benef div+div{border-left:1px solid var(--line)}
+.benef svg{width:28px;height:28px;flex:none;color:var(--brand)}
 .benef b{display:block;color:var(--ink);font-size:15.5px;margin-bottom:2px}
-section{padding:56px 0}
-h2.sec{font-size:clamp(24px,3vw,32px);margin:0 0 6px;letter-spacing:-.02em}
-p.sub{color:var(--muted);margin:0 0 24px}
+/* catálogo novos */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:26px}
+.tab{border:1px solid var(--line);background:#fff;border-radius:8px;padding:10px 16px;font:500 14px/1 inherit;cursor:pointer;color:var(--ink)}
+.tab.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.cat{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.pc{border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:#fff;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}
+.pc:hover{transform:translateY(-4px);box-shadow:0 24px 50px rgba(10,31,61,.12)}
+.pc .vis{aspect-ratio:16/10;position:relative;display:grid;place-items:center;overflow:hidden}
+.pc .vis svg{width:78%;height:auto}
+.pc .vis .tg{position:absolute;left:14px;top:14px;background:var(--brand);color:#fff;font-size:11.5px;font-weight:700;padding:5px 10px;border-radius:6px}
+.pc .vis .tg2{left:auto;right:14px;background:#e7f7ee;color:var(--ok)}
+.v1{background:linear-gradient(160deg,#eef6ff,#d7e9fb)}.v2{background:linear-gradient(160deg,#f2f5fa,#dde6f2)}.v3{background:linear-gradient(160deg,#e9f3fb,#cfe3f5)}.v4{background:linear-gradient(160deg,#eef3fb,#dbe7f7)}.v5{background:linear-gradient(160deg,#0f2c52,#0a2342)}.v6{background:linear-gradient(160deg,#123563,#0a2342)}
+.pc .bd{padding:22px;display:flex;flex-direction:column;gap:6px;flex:1}
+.pc .k{font-size:11.5px;font-weight:700;letter-spacing:.16em;color:var(--brand);text-transform:uppercase}
+.pc h3{margin:2px 0 0;font-size:21px;font-weight:500;letter-spacing:-.01em}
+.pc .m{color:var(--muted);font-size:14px}
+.pc .pr{margin-top:12px;font-size:20px;font-weight:700}.pc .pr small{display:block;font-size:12.5px;font-weight:400;color:var(--muted)}
+.pc .btn{margin-top:16px;justify-content:space-between}
+.pc .btn.pri:after{content:"→"}
+/* estoque */
+#estoque{background:var(--bg)}
 .filtros{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:22px}
 .chips{display:flex;gap:8px;flex-wrap:wrap}
 .chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font:500 14px/1 inherit;cursor:pointer;color:var(--ink)}
-.chip.on{background:var(--brand);border-color:var(--brand);color:#fff}
-.filtros select,.filtros input{border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 12px;font:inherit;font-size:14.5px;color:var(--ink)}
+.chip.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.cond{display:inline-flex;background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px;gap:2px}.cond button{border:0;background:none;border-radius:999px;padding:7px 14px;font:600 14px/1 inherit;cursor:pointer;color:var(--muted)}.cond button.on{background:var(--brand);color:#fff}
+.filtros select,.filtros input{border:1px solid var(--line);background:#fff;border-radius:10px;padding:10px 12px;font:inherit;font-size:14.5px;color:var(--ink)}
 .filtros input{flex:1;min-width:200px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:20px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;transition:transform .15s,box-shadow .15s}
-.card:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(14,34,48,.1)}
-.ph{position:relative;aspect-ratio:4/3;background:#e9eff3;cursor:pointer}
+.card:hover{transform:translateY(-3px);box-shadow:0 16px 36px rgba(10,31,61,.1)}
+.ph{position:relative;aspect-ratio:4/3;background:#e9eff5;cursor:pointer}
 .ph img{width:100%;height:100%;object-fit:cover}
 .ph .n{position:absolute;right:10px;bottom:10px;background:rgba(0,0,0,.6);color:#fff;font-size:12px;border-radius:999px;padding:3px 9px}
-.tag{position:absolute;left:10px;top:10px;background:#fff;color:var(--brand);font-size:12px;font-weight:700;border-radius:999px;padding:4px 10px}
+.tag{position:absolute;left:10px;top:10px;background:#fff;color:var(--brand);font-size:12px;font-weight:700;border-radius:6px;padding:4px 9px}
 .tag.res{background:#fff3e0;color:var(--warn);left:auto;right:10px}
-.cb{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.tag.novo{left:auto;right:10px;background:#e7f7ee;color:var(--ok)}
+.cb{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
 .cod{font:600 12px/1 ui-monospace,Menlo,monospace;color:var(--muted)}
-.card h3{font-size:17px;line-height:1.3;margin:0}
+.card h3{font-size:17px;line-height:1.3;margin:0;font-weight:600}
 .specs{display:flex;flex-wrap:wrap;gap:6px}
 .specs span{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:2px 8px;font-size:12.5px;color:var(--muted)}
 .preco{margin-top:auto;padding-top:6px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
 .preco b{font-size:24px;letter-spacing:-.02em}
-.preco s{color:var(--muted);font-size:13.5px}
-.preco em{font-style:normal;font-size:12px;font-weight:700;color:var(--ok);background:#e7f7ee;border-radius:6px;padding:2px 7px}
-.card .btn.wa{width:100%;margin-top:6px}
+.card .btn.wa{width:100%;margin-top:6px;padding:12px}
+.card .btn.ghost{padding:11px}
 .vazio{padding:40px;text-align:center;color:var(--muted);background:#fff;border:1px dashed var(--line);border-radius:var(--r)}
 .aviso{font-size:13.5px;color:var(--muted);margin-top:18px}
-.como{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.passo{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:22px}
-.passo i{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--brand);color:#fff;font-style:normal;font-weight:700;margin-bottom:10px}
-.passo h3{margin:0 0 6px;font-size:17px}.passo p{margin:0;color:var(--muted);font-size:15px}
-.serv{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-.serv div{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:18px}
-.serv h3{margin:0 0 4px;font-size:16px}.serv p{margin:0;color:var(--muted);font-size:14.5px}
-.cta{background:var(--brand);color:#fff;border-radius:20px;padding:36px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
-.cta h2{margin:0 0 4px;font-size:26px}.cta p{margin:0;color:#cfe6f4}
-footer{border-top:1px solid var(--line);background:#fff;padding:28px 0;font-size:14px;color:var(--muted)}
+/* corporativo */
+.corp{display:grid;grid-template-columns:1fr 1fr;min-height:560px;padding:0}
+.corp .esq{background:linear-gradient(170deg,#0d3a72,#071a33);position:relative;overflow:hidden;display:flex;align-items:flex-end;padding:48px}
+.corp .esq svg{position:absolute;inset:0;width:100%;height:100%}
+.corp .esq .tx{position:relative;color:#fff}.corp .esq .tx small{display:block;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--ice)}.corp .esq .tx b{font-size:30px;font-weight:600;letter-spacing:-.02em}
+.corp .dir{background:#eef5fc;padding:72px 64px;display:flex;flex-direction:column;justify-content:center}
+.corp ul{list-style:none;padding:0;margin:28px 0;display:grid;grid-template-columns:1fr 1fr;gap:14px 24px;font-weight:600;font-size:15px}
+.corp li{display:flex;gap:10px;align-items:center}.corp li:before{content:"✓";color:var(--ice);font-weight:700}
+.lnk{color:var(--brand);font-weight:700;text-decoration:none;border-bottom:2px solid var(--brand);padding-bottom:4px;align-self:flex-start}
+/* serviços */
+.serv{display:grid;grid-template-columns:repeat(3,1fr)}
+.serv div{padding:34px 40px;position:relative}
+.serv div+div{border-left:1px solid var(--line)}
+.serv em{position:absolute;right:20px;top:18px;font-style:normal;font-size:12px;color:#b6c3d3}
+.serv svg{width:34px;height:34px;color:var(--brand);margin-bottom:18px}
+.serv h3{margin:0 0 6px;font-size:20px;font-weight:500}.serv p{margin:0;color:var(--muted);font-size:15px}
+/* sobre */
+.dark{background:var(--navy);color:#fff}
+.sobre{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start}
+.sobre h2{font-size:clamp(36px,5vw,64px);margin-top:14px}
+.sobre p{color:#c4d6ee;font-size:17px;margin:0 0 28px}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid rgba(255,255,255,.15);padding-top:26px}
+.nums b{display:block;font-size:24px}.nums span{font-size:13px;color:#9fb6d6}
+/* como comprar */
+.como{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.passo{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:26px}
+.passo i{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--navy);color:#fff;font-style:normal;font-weight:700;margin-bottom:12px}
+.passo h3{margin:0 0 6px;font-size:18px;font-weight:600}.passo p{margin:0;color:var(--muted);font-size:15px}
+.cta{background:radial-gradient(600px 300px at 90% 0,rgba(90,180,240,.35),transparent 60%),var(--navy);color:#fff;border-radius:22px;padding:48px;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.cta h2{font-size:clamp(28px,3.4vw,40px);margin:0 0 8px}.cta p{margin:0;color:#c4d6ee}
+footer{border-top:1px solid var(--line);background:#fff;padding:32px 0;font-size:14px;color:var(--muted)}
 footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
 .redes{display:flex;gap:10px}.redes:empty{display:none}.redes a{display:inline-flex;width:36px;height:36px;border-radius:50%;align-items:center;justify-content:center;background:var(--bg);border:1px solid var(--line);color:var(--brand)}.redes a:hover{background:var(--brand);color:#fff}.redes svg{width:18px;height:18px}
 .flutua{position:fixed;right:18px;bottom:18px;z-index:30;width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.2)}
@@ -124,52 +192,79 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
 dialog{border:0;border-radius:18px;padding:0;max-width:960px;width:calc(100% - 24px);box-shadow:0 30px 80px rgba(0,0,0,.35)}
 dialog::backdrop{background:rgba(8,20,30,.6)}
 .dl{display:grid;grid-template-columns:1.2fr 1fr}
-.gal{background:#0e2230;position:relative}
+.gal{background:#0a1f3d;position:relative}
 .gal img{width:100%;height:100%;max-height:78vh;object-fit:contain}
 .gal button{position:absolute;top:50%;transform:translateY(-50%);border:0;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.9);cursor:pointer;font-size:20px}
 .gal .ant{left:10px}.gal .prox{right:10px}
-.thumbs{display:flex;gap:6px;padding:8px;background:#0e2230;overflow-x:auto}
+.thumbs{display:flex;gap:6px;padding:8px;background:#0a1f3d;overflow-x:auto}
 .thumbs img{width:58px;height:58px;object-fit:cover;border-radius:6px;opacity:.55;cursor:pointer}.thumbs img.on{opacity:1;outline:2px solid var(--ice)}
 .di{padding:22px;display:flex;flex-direction:column;gap:10px}
 .di h3{margin:0;font-size:22px;line-height:1.25}
 .di dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:4px 0;font-size:14.5px}.di dt{color:var(--muted)}.di dd{margin:0}
 .fechar{position:absolute;right:12px;top:12px;z-index:3;border:0;width:36px;height:36px;border-radius:50%;background:#fff;cursor:pointer;font-size:18px;box-shadow:0 2px 8px rgba(0,0,0,.2)}
-@media (max-width:900px){.hero .wrap{grid-template-columns:1fr;padding-top:44px}.benef,.serv{grid-template-columns:1fr 1fr}.como{grid-template-columns:1fr}nav.menu{display:none}.dl{grid-template-columns:1fr}}
-@media (max-width:520px){.filtros select{flex:1 1 45%}.benef,.serv{grid-template-columns:1fr}.top .btn.wa span{display:none}.stats{grid-template-columns:1fr 1fr}}
+.js .rev{opacity:0;transform:translateY(18px);transition:opacity .7s,transform .7s}.js .rev.in{opacity:1;transform:none}
+@media (max-width:980px){.hero .wrap,.sobre,.corp{grid-template-columns:1fr}.cat{grid-template-columns:1fr 1fr}.benef{grid-template-columns:1fr 1fr}.benef div:nth-child(3){border-left:0}.benef div:nth-child(n+3){border-top:1px solid var(--line)}nav.menu{display:none}.dl{grid-template-columns:1fr}.serv{grid-template-columns:1fr}.serv div+div{border-left:0;border-top:1px solid var(--line)}.corp .esq{min-height:320px}.corp .dir{padding:48px 24px}.como{grid-template-columns:1fr}section{padding:72px 0}.ilu{max-width:520px;margin:0 auto}}
+@media (max-width:600px){.cat,.benef{grid-template-columns:1fr}.benef div+div{border-left:0;border-top:1px solid var(--line)}.top .btn.wa span{display:none}.topbar .h{display:none}.corp ul{grid-template-columns:1fr}.filtros select{flex:1 1 45%}.nums{grid-template-columns:1fr 1fr 1fr;gap:10px}.cta{padding:32px 24px}.flo{display:none}.trust{gap:18px}.trust div b{font-size:24px}}
 </style>
+
 </head>
 <body>
+<script>document.documentElement.classList.add('js')</script>
+<div class="topbar"><div class="wrap"><span class="h">Seg a sex, 8h30 às 17h · São Paulo, SP</span><span>Atendimento pelo WhatsApp <a class="js-wa" href="#" data-msg="Olá! Vim pelo site da Arthico.">(11) 5614-4306</a></span></div></div>
 <header class="top"><div class="wrap">
   <a class="logo" href="#"><img src="/logo.png" alt="Arthico" width="486" height="132"></a>
-  <nav class="menu"><div class="dd"><a href="#estoque">Equipamentos</a><div class="sub"><div><a href="#novos">Novos<small>Na caixa, com garantia</small></a><a href="#usados">Usados<small>Preço abaixo do mercado</small></a><a href="#todos">Ver todos</a></div></div></div><a href="#como">Como comprar</a><a href="#servicos">Serviços</a><a href="#contato">Contato</a></nav>
-  <a class="btn wa js-wa" href="#" data-msg="Olá! Vim pelo site da Arthico e quero falar sobre os equipamentos à venda."><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.6 11.6 0 0 0 4.4 3.9c1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg><span>WhatsApp</span></a>
+  <nav class="menu"><div class="dd"><a href="#catalogo">Equipamentos</a><div class="sub"><div><a href="#novos">Novos<small>Sob encomenda, com garantia de fábrica</small></a><a href="#usados">Usados<small>Pronta entrega, abaixo do mercado</small></a><a href="#todos">Ver todos</a></div></div></div><a href="#empresas">Empresas</a><a href="#servicos">Serviços</a><a href="#sobre">Sobre</a><a href="#contato">Contato</a></nav>
+  <a class="btn wa js-wa" href="#" data-msg="Olá! Vim pelo site da Arthico e quero falar sobre ar-condicionado."><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.6 11.6 0 0 0 4.4 3.9c1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg><span>Fale conosco</span></a>
 </div></header>
 
 <div class="hero"><div class="wrap">
   <div>
-    <span class="eyebrow">Pronta entrega · preço abaixo do mercado</span>
-    <h1>Ar-condicionado e equipamentos de climatização com preço abaixo do mercado</h1>
-    <p>Splits, piso-teto, condensadoras e self contained das marcas Carrier, Midea, Trane, Hitachi, Fujitsu e outras. Escolha o seu e feche direto pelo WhatsApp.</p>
-    <div class="ctas"><a class="btn wa" href="#estoque">Ver equipamentos</a><a class="btn ghost js-wa" href="#" data-msg="Olá! Estou procurando um ar-condicionado. Podem me ajudar a escolher?">Falar com um especialista</a></div>
+    <span class="eyebrow">Arthico Climatização</span>
+    <h1>O clima certo para <b>cada ambiente.</b></h1>
+    <p>Ar-condicionado novo sob encomenda e seminovos à pronta entrega com preço abaixo do mercado. Da escolha à instalação, para sua casa ou sua empresa.</p>
+    <div class="ctas"><a class="btn wa" href="#usados">Ver ofertas à pronta entrega</a><a class="btn line js-wa" href="#" data-msg="Olá! Quero um orçamento de ar-condicionado. Ambiente / capacidade: ">Pedir orçamento</a></div>
+    <div class="trust"><div><b id="st-total">–</b><span>equipamentos à pronta entrega</span></div><div><b id="st-min">–</b><span>ofertas a partir de</span></div><div><b>360°</b><span>venda, instalação e manutenção</span></div></div>
   </div>
-  <div class="stats">
-    <div class="stat"><b id="st-total">–</b><span>equipamentos disponíveis</span></div>
-    <div class="stat"><b id="st-marcas">–</b><span>marcas</span></div>
-    <div class="stat"><b id="st-min">–</b><span>a partir de</span></div>
-    <div class="stat"><b>WhatsApp</b><span>atendimento direto, sem cadastro</span></div>
+  <div class="ilu" aria-hidden="true">
+    <svg viewBox="0 0 560 440" fill="none">
+      <defs>
+        <linearGradient id="gU" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#dfe8f3"/></linearGradient>
+        <linearGradient id="gA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a9dcff" stop-opacity=".9"/><stop offset="1" stop-color="#a9dcff" stop-opacity="0"/></linearGradient>
+        <radialGradient id="gG" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#5ab4f0" stop-opacity=".45"/><stop offset="1" stop-color="#5ab4f0" stop-opacity="0"/></radialGradient>
+      </defs>
+      <ellipse cx="290" cy="230" rx="260" ry="190" fill="url(#gG)"/>
+      <rect x="60" y="70" width="440" height="126" rx="26" fill="url(#gU)"/>
+      <rect x="60" y="150" width="440" height="46" rx="0" fill="#eef3f9"/>
+      <path d="M60 170h440v0a26 26 0 0 1-26 26H86a26 26 0 0 1-26-26Z" fill="#e3ebf5"/>
+      <rect x="96" y="174" width="368" height="8" rx="4" fill="#0a2342" opacity=".85"/>
+      <rect x="96" y="96" width="120" height="6" rx="3" fill="#c9d6e6"/>
+      <circle cx="452" cy="104" r="5" fill="#25d366"/>
+      <text x="400" y="134" font-family="Inter,Arial" font-size="22" font-weight="700" fill="#0b3d82">22°</text>
+      <g class="air" stroke="url(#gA)" stroke-width="6" stroke-linecap="round">
+        <path d="M130 200c-10 50-30 90-70 140"/><path d="M200 200c-4 60-14 110-34 170"/><path d="M280 200c0 60 0 120 0 190"/><path d="M360 200c4 60 14 110 34 170"/><path d="M430 200c10 50 30 90 70 140"/>
+      </g>
+      <g fill="#fff"><circle class="snow" cx="170" cy="230" r="3"/><circle class="snow" cx="250" cy="220" r="2.5" style="animation-delay:1.2s"/><circle class="snow" cx="330" cy="240" r="3" style="animation-delay:2.4s"/><circle class="snow" cx="400" cy="225" r="2" style="animation-delay:3.3s"/><circle class="snow" cx="300" cy="215" r="2" style="animation-delay:4.4s"/><circle class="snow" cx="210" cy="235" r="2" style="animation-delay:5.1s"/></g>
+    </svg>
+    <div class="flo f2"><i>❄</i><div><b>Inverter</b>até 60% menos energia</div></div>
+    <div class="flo f1"><i>✓</i><div><b>Instalação</b>com equipe técnica própria</div></div>
   </div>
 </div></div>
 
 <div class="wrap"><div class="benef">
-  <div><b>Preço justo</b>Comparamos com anúncios de usados equivalentes e vendemos abaixo.</div>
-  <div><b>Compra pelo WhatsApp</b>Você fala com uma pessoa, tira dúvidas e combina tudo.</div>
-  <div><b>Instalação</b>Se quiser, instalamos o equipamento com nossa equipe técnica.</div>
-  <div><b>Estoque atualizado</b>O site mostra só o que está disponível agora.</div>
+  <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8Z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg><span><b>Preço abaixo do mercado</b>Seminovos com preço comparado a anúncios equivalentes.</span></div>
+  <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3.6-7.2L21 4v5h-5"/></svg><span><b>Atendimento rápido</b>Fale com uma pessoa pelo WhatsApp, sem cadastro.</span></div>
+  <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4Z"/></svg><span><b>Instalação profissional</b>Equipe técnica para casa, comércio e indústria.</span></div>
+  <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg><span><b>Compra segura</b>Empresa com endereço em São Paulo e nota fiscal.</span></div>
 </div></div>
 
+<section id="catalogo"><div class="wrap">
+  <div class="sechead rev"><div><span class="eyebrow">Escolha seu ar-condicionado</span><h2 class="sec">Climatização para <b>cada espaço</b></h2></div><p class="lead">Encontre a capacidade e o modelo ideais. Se tiver dúvida, nossa equipe ajuda no dimensionamento sem custo.</p></div>
+  <div class="tabs" id="tabs"><button class="tab on" data-s="">Todos</button><button class="tab" data-s="Residencial">Residencial</button><button class="tab" data-s="Comercial">Comercial</button><button class="tab" data-s="Multiambiente">Multiambiente</button><button class="tab" data-s="Corporativo">Corporativo</button></div>
+  <div class="cat" id="novos"></div>
+</div></section>
+
 <section id="estoque"><div class="wrap">
-  <h2 class="sec">Equipamentos à venda</h2>
-  <p class="sub" id="sub-estoque">Carregando o estoque…</p>
+  <div class="sechead rev" id="usados"><div><span class="eyebrow">Pronta entrega</span><h2 class="sec">Ofertas abaixo do <b>mercado</b></h2></div><p class="lead" id="sub-estoque">Carregando o estoque…</p></div>
   <div class="filtros">
     <div class="cond" id="f-cond"><button data-c="" class="on">Todos</button><button data-c="novo">Novos</button><button data-c="usado">Usados</button></div>
     <div class="chips" id="f-tipo"></div>
@@ -182,28 +277,55 @@ dialog::backdrop{background:rgba(8,20,30,.6)}
   <p class="aviso">Equipamentos usados são vendidos no estado em que se encontram (a maioria não foi testada); novos têm garantia de fábrica. Retirada no local, combinada pelo WhatsApp. Preços e disponibilidade sujeitos a alteração sem aviso.</p>
 </div></section>
 
-<section id="como" style="background:#fff;border-block:1px solid var(--line)"><div class="wrap">
-  <h2 class="sec">Como comprar</h2><p class="sub">Simples e sem cadastro.</p>
-  <div class="como">
-    <div class="passo"><i>1</i><h3>Escolha o equipamento</h3><p>Veja fotos, modelo, capacidade e preço de cada aparelho.</p></div>
-    <div class="passo"><i>2</i><h3>Chame no WhatsApp</h3><p>O botão já envia o código do equipamento. Tiramos suas dúvidas e reservamos para você.</p></div>
-    <div class="passo"><i>3</i><h3>Pague e retire</h3><p>Combinamos pagamento e retirada. Se precisar, orçamos a instalação.</p></div>
+<section class="corp" id="empresas">
+  <div class="esq">
+    <svg viewBox="0 0 600 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs><linearGradient id="gV" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9eff6"/><stop offset="1" stop-color="#b9c7d8"/></linearGradient><linearGradient id="gF" x1="0" y1="0" x2="0" y2="1"><stop offset=".4" stop-color="#071a33" stop-opacity="0"/><stop offset="1" stop-color="#071a33" stop-opacity=".95"/></linearGradient></defs>
+      <g opacity=".95">
+        <g transform="translate(40 120)"><rect width="150" height="300" rx="6" fill="url(#gV)"/><rect x="14" y="70" width="122" height="200" rx="4" fill="#1d3f63"/><g stroke="#3f668f" stroke-width="2"><path d="M14 90h122M14 110h122M14 130h122M14 150h122M14 170h122M14 190h122M14 210h122M14 230h122M14 250h122"/></g><rect x="14" y="16" width="70" height="8" rx="4" fill="#9fb2c8"/></g>
+        <g transform="translate(210 90)"><rect width="170" height="330" rx="6" fill="url(#gV)"/><rect x="16" y="80" width="138" height="220" rx="4" fill="#1d3f63"/><g stroke="#3f668f" stroke-width="2"><path d="M16 100h138M16 120h138M16 140h138M16 160h138M16 180h138M16 200h138M16 220h138M16 240h138M16 260h138M16 280h138"/></g><rect x="16" y="18" width="80" height="8" rx="4" fill="#9fb2c8"/><circle cx="148" cy="22" r="5" fill="#5ab4f0"/></g>
+        <g transform="translate(400 120)"><rect width="150" height="300" rx="6" fill="url(#gV)"/><rect x="14" y="70" width="122" height="200" rx="4" fill="#1d3f63"/><g stroke="#3f668f" stroke-width="2"><path d="M14 90h122M14 110h122M14 130h122M14 150h122M14 170h122M14 190h122M14 210h122M14 230h122M14 250h122"/></g><rect x="14" y="16" width="70" height="8" rx="4" fill="#9fb2c8"/></g>
+      </g>
+      <rect width="600" height="560" fill="url(#gF)"/>
+    </svg>
+    <div class="tx"><small>Soluções corporativas</small><b>Projetos que respiram eficiência.</b></div>
   </div>
-</div></section>
+  <div class="dir rev">
+    <span class="eyebrow">Do projeto à operação</span>
+    <h2 class="sec">Climatização inteligente <b>para empresas</b></h2>
+    <p class="lead" style="margin-top:18px">Dimensionamos soluções para escritórios, lojas, indústrias, hospitais e grandes empreendimentos, com foco em desempenho, conforto e custo operacional.</p>
+    <ul><li>VRF e sistemas centrais</li><li>Splitão, cassete e piso-teto</li><li>Renovação e qualidade do ar</li><li>Plano de manutenção e PMOC</li></ul>
+    <a class="lnk js-wa" href="#" data-msg="Olá! Gostaria de uma avaliação técnica de climatização para minha empresa.">Solicitar avaliação técnica →</a>
+  </div>
+</section>
 
 <section id="servicos"><div class="wrap">
-  <h2 class="sec">Também fazemos</h2><p class="sub">Atendimento residencial, comercial e corporativo.</p>
-  <div class="serv">
-    <div><h3>Instalação</h3><p>Instalação profissional de splits, piso-teto, cassete e self contained.</p></div>
-    <div><h3>Manutenção e PMOC</h3><p>Manutenção preventiva e corretiva e planos PMOC para empresas.</p></div>
-    <div><h3>Projetos</h3><p>Sistemas VRF, centrais e renovação de ar para obras e escritórios.</p></div>
-    <div><h3>Compra de usados</h3><p>Tem equipamento parado? Fale com a gente para avaliar.</p></div>
+  <div class="rev"><span class="eyebrow">Muito além do aparelho</span><h2 class="sec" style="margin-bottom:40px">Serviço completo de <b>climatização</b></h2></div>
+  <div class="serv rev">
+    <div><em>01</em><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4Z"/></svg><h3>Instalação profissional</h3><p>Execução técnica para preservar desempenho, segurança e garantia do equipamento.</p></div>
+    <div><em>02</em><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg><h3>Manutenção preventiva</h3><p>Planos para residências e empresas, reduzindo falhas e consumo desnecessário.</p></div>
+    <div><em>03</em><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 7h6M9 11h6M9 15h2M14 21v-4h2v4"/></svg><h3>Projetos especiais</h3><p>Engenharia aplicada a ambientes comerciais, corporativos e industriais.</p></div>
   </div>
 </div></section>
 
-<section id="contato" style="padding-top:0"><div class="wrap"><div class="cta">
-  <div><h2>Não achou o que procura?</h2><p>Fale com a Arthico pelo WhatsApp (11) 5614-4306. Respondemos rápido.</p></div>
-  <a class="btn wa js-wa" href="#" data-msg="Olá! Não encontrei o equipamento que procuro no site. Vocês podem me ajudar?">Chamar no WhatsApp</a>
+<section class="dark" id="sobre"><div class="wrap sobre">
+  <div class="rev"><span class="eyebrow">Arthico Climatização</span><h2>Especialistas em <b>conforto térmico.</b></h2></div>
+  <div class="rev"><p>A Arthico nasce para tornar a compra de ar-condicionado mais clara, segura e adequada a cada necessidade. Unimos variedade de equipamentos, orientação técnica e uma jornada de atendimento completa.</p>
+    <div class="nums"><div><b>360°</b><span>Atendimento completo</span></div><div><b>B2C + B2B</b><span>Casa e empresa</span></div><div><b>SP</b><span>Atendimento na capital e região</span></div></div></div>
+</div></section>
+
+<section id="como" style="background:var(--bg)"><div class="wrap">
+  <div class="rev"><span class="eyebrow">Como comprar</span><h2 class="sec" style="margin-bottom:36px">Simples, rápido e <b>sem cadastro</b></h2></div>
+  <div class="como rev">
+    <div class="passo"><i>1</i><h3>Escolha o equipamento</h3><p>Veja fotos, modelo, capacidade e preço, ou peça um orçamento de aparelho novo.</p></div>
+    <div class="passo"><i>2</i><h3>Chame no WhatsApp</h3><p>O botão já envia o código do equipamento. Tiramos suas dúvidas e reservamos para você.</p></div>
+    <div class="passo"><i>3</i><h3>Pague e receba</h3><p>Combinamos pagamento, retirada ou entrega e, se quiser, a instalação.</p></div>
+  </div>
+</div></section>
+
+<section id="contato" style="padding-top:72px"><div class="wrap"><div class="cta">
+  <div><h2>Vamos encontrar o <b>ar ideal</b> para você?</h2><p>Fale com a Arthico pelo WhatsApp (11) 5614-4306. Respondemos rápido.</p></div>
+  <a class="btn wa js-wa" href="#" data-msg="Olá! Quero ajuda para escolher um ar-condicionado.">Chamar no WhatsApp</a>
 </div></div></section>
 
 <footer><div class="wrap"><span style="display:flex;align-items:center;gap:12px"><img src="/logo.png" alt="Arthico" style="height:30px;width:auto"> © <span id="ano">2026</span> Arthico Climatização</span><a href="https://www.google.com/maps/search/?api=1&amp;query=Rua+Pl%C3%A1cido+Nunes+Vieira+102+S%C3%A3o+Paulo+04436-040" target="_blank" rel="noopener" style="text-decoration:none">Rua Plácido Nunes Vieira, 102 · Jardim Consórcio · São Paulo, SP · CEP 04436-040<br>Seg a sex, 8h30 às 17h</a><span class="redes" id="redes"></span><span>WhatsApp (11) 5614-4306</span></div></footer>
@@ -256,6 +378,36 @@ function dadosProdutos() {
   const s = document.createElement('script'); s.type = 'application/ld+json'; s.textContent = JSON.stringify(ld); document.head.appendChild(s)
 }
 
+// Catálogo de aparelhos novos (sob encomenda): orçamento pelo WhatsApp
+const ICO = {
+  hiwall: '<svg viewBox="0 0 300 160" fill="none"><rect x="20" y="40" width="260" height="70" rx="18" fill="#fff"/><rect x="20" y="88" width="260" height="22" fill="#eef3f9"/><path d="M20 98h260a18 18 0 0 1-18 18H38a18 18 0 0 1-18-18Z" fill="#e1e9f3"/><rect x="44" y="100" width="212" height="5" rx="2.5" fill="#0a2342"/><circle cx="262" cy="56" r="3.5" fill="#25d366"/><g stroke="#5ab4f0" stroke-width="4" stroke-linecap="round" opacity=".7"><path d="M90 122c-4 12-10 22-20 32"/><path d="M150 122v34"/><path d="M210 122c4 12 10 22 20 32"/></g></svg>',
+  pisoteto: '<svg viewBox="0 0 300 160" fill="none"><rect x="20" y="30" width="260" height="62" rx="10" fill="#fff"/><rect x="34" y="70" width="232" height="14" rx="4" fill="#dfe8f2"/><g stroke="#b9c8da" stroke-width="2"><path d="M40 77h220"/></g><rect x="40" y="42" width="70" height="5" rx="2.5" fill="#c9d6e6"/><g stroke="#5ab4f0" stroke-width="4" stroke-linecap="round" opacity=".7"><path d="M80 98c0 14 6 28 18 40"/><path d="M150 98v44"/><path d="M220 98c0 14-6 28-18 40"/></g></svg>',
+  cassete: '<svg viewBox="0 0 300 160" fill="none"><rect x="40" y="18" width="220" height="12" fill="#cfdbe8"/><rect x="70" y="30" width="160" height="56" rx="8" fill="#fff"/><rect x="110" y="44" width="80" height="28" rx="6" fill="#eef3f9"/><g stroke="#b9c8da" stroke-width="2"><path d="M116 50h68M116 56h68M116 62h68M116 68h68"/></g><g stroke="#5ab4f0" stroke-width="4" stroke-linecap="round" opacity=".7"><path d="M80 92c-12 14-24 26-40 36"/><path d="M220 92c12 14 24 26 40 36"/><path d="M130 92c-4 16-8 30-16 44"/><path d="M170 92c4 16 8 30 16 44"/></g></svg>',
+  multi: '<svg viewBox="0 0 300 160" fill="none"><rect x="20" y="22" width="120" height="40" rx="12" fill="#fff"/><rect x="160" y="22" width="120" height="40" rx="12" fill="#fff"/><rect x="34" y="52" width="92" height="4" rx="2" fill="#0a2342"/><rect x="174" y="52" width="92" height="4" rx="2" fill="#0a2342"/><rect x="105" y="92" width="90" height="56" rx="6" fill="#fff"/><circle cx="150" cy="120" r="20" fill="#eef3f9" stroke="#b9c8da" stroke-width="2"/><g stroke="#5ab4f0" stroke-width="3" stroke-linecap="round" stroke-dasharray="4 6"><path d="M80 62v16h40v14"/><path d="M220 62v16h-40v14"/></g></svg>',
+  self: '<svg viewBox="0 0 300 160" fill="none"><rect x="80" y="14" width="140" height="134" rx="6" fill="#e9eff6"/><rect x="92" y="30" width="116" height="40" rx="4" fill="#1d3f63"/><g stroke="#3f668f" stroke-width="2"><path d="M92 40h116M92 50h116M92 60h116"/></g><rect x="92" y="80" width="116" height="56" rx="4" fill="#d5dfeb"/><circle cx="196" cy="22" r="3.5" fill="#5ab4f0"/></svg>',
+  vrf: '<svg viewBox="0 0 300 160" fill="none"><g fill="#e9eff6"><rect x="20" y="20" width="80" height="128" rx="4"/><rect x="110" y="12" width="80" height="136" rx="4"/><rect x="200" y="20" width="80" height="128" rx="4"/></g><g fill="#1d3f63"><rect x="28" y="52" width="64" height="86" rx="3"/><rect x="118" y="44" width="64" height="94" rx="3"/><rect x="208" y="52" width="64" height="86" rx="3"/></g><g stroke="#3f668f" stroke-width="1.6"><path d="M28 64h64M28 76h64M28 88h64M28 100h64M28 112h64M28 124h64M118 56h64M118 68h64M118 80h64M118 92h64M118 104h64M118 116h64M118 128h64M208 64h64M208 76h64M208 88h64M208 100h64M208 112h64M208 124h64"/></g></svg>',
+}
+const NOVOS = [
+  { seg: 'Residencial', nome: 'Split Hi Wall Inverter', m: '9.000 a 30.000 BTUs · Frio ou quente/frio', ico: 'hiwall', v: 'v1', tg: 'Mais procurado' },
+  { seg: 'Comercial', nome: 'Split Piso Teto Inverter', m: '24.000 a 80.000 BTUs · Lojas e escritórios', ico: 'pisoteto', v: 'v2', tg: 'Alto desempenho' },
+  { seg: 'Comercial', nome: 'Cassete 4 Vias Inverter', m: '18.000 a 60.000 BTUs · Distribuição uniforme', ico: 'cassete', v: 'v3', tg: 'Discreto' },
+  { seg: 'Multiambiente', nome: 'Sistema Multi Split', m: '2 a 5 ambientes · Uma só condensadora', ico: 'multi', v: 'v4', tg: 'Vários ambientes' },
+  { seg: 'Corporativo', nome: 'Splitão e Self Contained', m: '5 a 30 TR · Galpões e grandes áreas', ico: 'self', v: 'v5', tg: 'Grande porte' },
+  { seg: 'Corporativo', nome: 'Sistema VRF Modular', m: 'Sob projeto · Alta eficiência', ico: 'vrf', v: 'v6', tg: 'Projeto técnico' },
+]
+let seg = ''
+function catalogo() {
+  document.getElementById('novos').innerHTML = NOVOS.filter((n) => !seg || n.seg === seg).map((n) => `<article class="pc rev in">
+    <div class="vis ${n.v}">${ICO[n.ico]}<span class="tg">${n.tg}</span><span class="tg tg2">Novo</span></div>
+    <div class="bd"><span class="k">${n.seg}</span><h3>${n.nome}</h3><span class="m">${n.m}</span>
+      <div class="pr">Sob encomenda<small>Principais marcas, com garantia de fábrica e instalação</small></div>
+      <a class="btn ${n.seg === 'Corporativo' ? 'ghost' : 'pri'}" target="_blank" rel="noopener" href="${wa(`Olá! Quero um orçamento de ${n.nome} NOVO. Ambiente / capacidade: `)}">${n.seg === 'Corporativo' ? 'Solicitar projeto' : 'Solicitar orçamento'}</a></div></article>`).join('')
+}
+document.getElementById('tabs').onclick = (ev) => { const b = ev.target.closest('.tab'); if (!b) return; seg = b.dataset.s; document.querySelectorAll('#tabs .tab').forEach((x) => x.classList.toggle('on', x === b)); catalogo() }
+catalogo()
+const io = 'IntersectionObserver' in window ? new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target) } }), { threshold: .12 }) : null
+document.querySelectorAll('.rev').forEach((el) => io ? io.observe(el) : el.classList.add('in'))
+
 let itens = [], tipo = '', cond = ''
 const condicao = (e) => e.condicao === 'novo' ? 'novo' : 'usado'
 const $ = (id) => document.getElementById(id)
@@ -269,7 +421,7 @@ function filtrar() {
   l.sort((x, y) => o === 'pmenor' ? (x.preco || 1e12) - (y.preco || 1e12) : o === 'pmaior' ? (y.preco || 0) - (x.preco || 0) : o === 'btu' ? (y.capacidade_btu || 0) - (x.capacidade_btu || 0) : x.codigo.localeCompare(y.codigo))
   const vazioNovo = cond === 'novo' && !itens.some((e) => condicao(e) === 'novo')
   $('lista').innerHTML = l.length ? l.map(card).join('') : vazioNovo
-    ? '<div class="vazio" style="grid-column:1/-1"><b style="display:block;color:var(--ink);font-size:18px;margin-bottom:6px">Aparelhos novos sob encomenda</b>Trabalhamos com as principais marcas (Carrier, Midea, Springer, Trane, LG, Samsung, Daikin e outras). Diga o modelo ou a capacidade e mandamos o orçamento com instalação.<br><br><a class="btn wa" href="' + wa('Olá! Quero um orçamento de ar-condicionado NOVO. Capacidade/modelo: ') + '" target="_blank" rel="noopener">Pedir orçamento de novo pelo WhatsApp</a></div>'
+    ? '<div class="vazio" style="grid-column:1/-1"><b style="display:block;color:var(--ink);font-size:18px;margin-bottom:6px">Aparelhos novos sob encomenda</b>No momento não há novos à pronta entrega. Veja os modelos que trazemos sob encomenda logo acima, ou diga o modelo e a capacidade que mandamos o orçamento com instalação.<br><br><a class="btn wa" href="' + wa('Olá! Quero um orçamento de ar-condicionado NOVO. Capacidade/modelo: ') + '" target="_blank" rel="noopener">Pedir orçamento de novo pelo WhatsApp</a></div>'
     : '<div class="vazio" style="grid-column:1/-1">Nenhum equipamento com esses filtros. <a href="' + wa('Olá! Procuro um equipamento que não encontrei no site.') + '" target="_blank" rel="noopener">Fale com a gente</a>.</div>'
 }
 
@@ -322,13 +474,13 @@ async function carregar() {
   $('f-tipo').onclick = (ev) => { const b = ev.target.closest('.chip'); if (!b) return; tipo = b.dataset.t; $('f-tipo').querySelectorAll('.chip').forEach((x) => x.classList.toggle('on', x === b)); filtrar() }
   $('f-marca').innerHTML = '<option value="">Todas as marcas</option>' + marcas.map((m) => `<option>${esc(m)}</option>`).join('')
   const precos = itens.map((e) => e.preco).filter(Boolean)
-  $('st-total').textContent = itens.length; $('st-marcas').textContent = marcas.length; $('st-min').textContent = precos.length ? brl(Math.min(...precos)) : '–'
-  $('sub-estoque').textContent = `${itens.length} equipamento(s) disponível(is). Clique na foto para ver detalhes.`
+  $('st-total').textContent = itens.length; $('st-min').textContent = precos.length ? brl(Math.min(...precos)) : '–'
+  $('sub-estoque').textContent = `${itens.length} equipamentos seminovos e usados, com preço comparado ao mercado. Clique na foto para ver os detalhes.`
   filtrar(); dadosProdutos()
 }
 function setCond(c) { cond = c; $('f-cond').querySelectorAll('button').forEach((b) => b.classList.toggle('on', b.dataset.c === c)); filtrar() }
 $('f-cond').onclick = (ev) => { const b = ev.target.closest('button'); if (b) setCond(b.dataset.c) }
-function rota() { const h = location.hash.slice(1); if (['novos', 'usados', 'todos'].includes(h)) { setCond(h === 'novos' ? 'novo' : h === 'usados' ? 'usado' : ''); $('estoque').scrollIntoView() } }
+function rota() { const h = location.hash.slice(1); if (h === 'novos') { document.getElementById('catalogo').scrollIntoView() } else if (h === 'usados' || h === 'todos') { setCond(h === 'usados' ? 'usado' : ''); $('estoque').scrollIntoView() } }
 window.addEventListener('hashchange', rota)
 document.querySelectorAll('.dd .sub a').forEach((a) => a.addEventListener('click', () => { const d = a.closest('.dd'); d.classList.add('fecha'); a.blur(); d.addEventListener('mouseleave', () => d.classList.remove('fecha'), { once: true }) }))
 carregar().then(rota)
