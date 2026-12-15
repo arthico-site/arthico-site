@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arthico | Ar-condicionado com preço abaixo do mercado</title>
+<meta name="description" content="Splits, piso-teto, condensadoras e self contained com preço abaixo do mercado. Fale com a Arthico pelo WhatsApp.">
+<meta property="og:title" content="Arthico Climatização · Equipamentos à venda">
+<meta property="og:description" content="Ar-condicionado e equipamentos de climatização com preço abaixo do mercado. Compre pelo WhatsApp.">
+<meta property="og:image" content="/fotos/EQ-0019-1.jpg">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230b3d5c'/><path d='M32 12v40M14 22l36 20M14 42l36-20' stroke='%237fd3ff' stroke-width='5' stroke-linecap='round'/></svg>">
+<style>
+:root{--ink:#0e2230;--muted:#5b6b78;--line:#e3e9ee;--bg:#f5f8fa;--card:#fff;--brand:#0b3d5c;--brand2:#127ab8;--ice:#7fd3ff;--ok:#1fa855;--warn:#b26b00;--r:14px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+a{color:inherit}img{display:block;max-width:100%}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+header.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;letter-spacing:-.02em;text-decoration:none}
+.logo svg{width:34px;height:34px}.logo small{display:block;font-weight:500;font-size:11.5px;color:var(--muted);letter-spacing:.04em;text-transform:uppercase;margin-top:-3px}
+nav.menu{display:flex;gap:22px;font-size:15px}nav.menu a{text-decoration:none;color:var(--muted)}nav.menu a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;padding:11px 18px;font:600 15px/1 inherit;cursor:pointer;text-decoration:none;white-space:nowrap}
+.btn.wa{background:#25d366;color:#fff}.btn.wa:hover{background:#1ebe5b}
+.btn.ghost{background:#fff;border:1px solid var(--line);color:var(--ink)}
+.btn svg{width:18px;height:18px;flex:none}
+.hero{background:linear-gradient(135deg,#0b3d5c 0%,#0f5a86 60%,#127ab8 100%);color:#fff;overflow:hidden;position:relative}
+.hero:after{content:"";position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(127,211,255,.35),transparent 70%)}
+.hero .wrap{padding:64px 20px 56px;display:grid;grid-template-columns:1.25fr 1fr;gap:40px;align-items:center;position:relative;z-index:1}
+.eyebrow{display:inline-block;font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ice);margin-bottom:12px}
+.hero h1{font-size:clamp(30px,4.4vw,48px);line-height:1.08;margin:0 0 16px;letter-spacing:-.02em}
+.hero p{font-size:18px;color:#d6ecf8;margin:0 0 26px;max-width:560px}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap}
+.hero .btn.ghost{background:transparent;border-color:rgba(255,255,255,.4);color:#fff}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stat{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:var(--r);padding:18px}
+.stat b{display:block;font-size:30px;letter-spacing:-.02em}.stat span{font-size:14px;color:#cfe6f4}
+.benef{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:-28px auto 0;position:relative;z-index:2}
+.benef div{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;font-size:14.5px;color:var(--muted);box-shadow:0 6px 20px rgba(14,34,48,.06)}
+.benef b{display:block;color:var(--ink);font-size:15.5px;margin-bottom:2px}
+section{padding:56px 0}
+h2.sec{font-size:clamp(24px,3vw,32px);margin:0 0 6px;letter-spacing:-.02em}
+p.sub{color:var(--muted);margin:0 0 24px}
+.filtros{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:22px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font:500 14px/1 inherit;cursor:pointer;color:var(--ink)}
+.chip.on{background:var(--brand);border-color:var(--brand);color:#fff}
+.filtros select,.filtros input{border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 12px;font:inherit;font-size:14.5px;color:var(--ink)}
+.filtros input{flex:1;min-width:200px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;transition:transform .15s,box-shadow .15s}
+.card:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(14,34,48,.1)}
+.ph{position:relative;aspect-ratio:4/3;background:#e9eff3;cursor:pointer}
+.ph img{width:100%;height:100%;object-fit:cover}
+.ph .n{position:absolute;right:10px;bottom:10px;background:rgba(0,0,0,.6);color:#fff;font-size:12px;border-radius:999px;padding:3px 9px}
+.tag{position:absolute;left:10px;top:10px;background:#fff;color:var(--brand);font-size:12px;font-weight:700;border-radius:999px;padding:4px 10px}
+.tag.res{background:#fff3e0;color:var(--warn);left:auto;right:10px}
+.cb{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.cod{font:600 12px/1 ui-monospace,Menlo,monospace;color:var(--muted)}
+.card h3{font-size:17px;line-height:1.3;margin:0}
+.specs{display:flex;flex-wrap:wrap;gap:6px}
+.specs span{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:2px 8px;font-size:12.5px;color:var(--muted)}
+.preco{margin-top:auto;padding-top:6px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.preco b{font-size:24px;letter-spacing:-.02em}
+.preco s{color:var(--muted);font-size:13.5px}
+.preco em{font-style:normal;font-size:12px;font-weight:700;color:var(--ok);background:#e7f7ee;border-radius:6px;padding:2px 7px}
+.card .btn.wa{width:100%;margin-top:6px}
+.vazio{padding:40px;text-align:center;color:var(--muted);background:#fff;border:1px dashed var(--line);border-radius:var(--r)}
+.aviso{font-size:13.5px;color:var(--muted);margin-top:18px}
+.como{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.passo{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:22px}
+.passo i{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--brand);color:#fff;font-style:normal;font-weight:700;margin-bottom:10px}
+.passo h3{margin:0 0 6px;font-size:17px}.passo p{margin:0;color:var(--muted);font-size:15px}
+.serv{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.serv div{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.serv h3{margin:0 0 4px;font-size:16px}.serv p{margin:0;color:var(--muted);font-size:14.5px}
+.cta{background:var(--brand);color:#fff;border-radius:20px;padding:36px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.cta h2{margin:0 0 4px;font-size:26px}.cta p{margin:0;color:#cfe6f4}
+footer{border-top:1px solid var(--line);background:#fff;padding:28px 0;font-size:14px;color:var(--muted)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.flutua{position:fixed;right:18px;bottom:18px;z-index:30;width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.2)}
+.flutua svg{width:30px;height:30px}
+dialog{border:0;border-radius:18px;padding:0;max-width:960px;width:calc(100% - 24px);box-shadow:0 30px 80px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(8,20,30,.6)}
+.dl{display:grid;grid-template-columns:1.2fr 1fr}
+.gal{background:#0e2230;position:relative}
+.gal img{width:100%;height:100%;max-height:78vh;object-fit:contain}
+.gal button{position:absolute;top:50%;transform:translateY(-50%);border:0;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.9);cursor:pointer;font-size:20px}
+.gal .ant{left:10px}.gal .prox{right:10px}
+.thumbs{display:flex;gap:6px;padding:8px;background:#0e2230;overflow-x:auto}
+.thumbs img{width:58px;height:58px;object-fit:cover;border-radius:6px;opacity:.55;cursor:pointer}.thumbs img.on{opacity:1;outline:2px solid var(--ice)}
+.di{padding:22px;display:flex;flex-direction:column;gap:10px}
+.di h3{margin:0;font-size:22px;line-height:1.25}
+.di dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:4px 0;font-size:14.5px}.di dt{color:var(--muted)}.di dd{margin:0}
+.fechar{position:absolute;right:12px;top:12px;z-index:3;border:0;width:36px;height:36px;border-radius:50%;background:#fff;cursor:pointer;font-size:18px;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+@media (max-width:900px){.hero .wrap{grid-template-columns:1fr;padding-top:44px}.benef,.serv{grid-template-columns:1fr 1fr}.como{grid-template-columns:1fr}nav.menu{display:none}.dl{grid-template-columns:1fr}}
+@media (max-width:520px){.filtros select{flex:1 1 45%}.benef,.serv{grid-template-columns:1fr}.top .btn.wa span{display:none}.stats{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="#"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#0b3d5c"/><path d="M32 12v40M14 22l36 20M14 42l36-20" stroke="#7fd3ff" stroke-width="5" stroke-linecap="round"/></svg><span>Arthico<small>Climatização</small></span></a>
+  <nav class="menu"><a href="#estoque">Equipamentos</a><a href="#como">Como comprar</a><a href="#servicos">Serviços</a><a href="#contato">Contato</a></nav>
+  <a class="btn wa js-wa" href="#" data-msg="Olá! Vim pelo site da Arthico e quero falar sobre os equipamentos à venda."><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.6 11.6 0 0 0 4.4 3.9c1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg><span>WhatsApp</span></a>
+</div></header>
+
+<div class="hero"><div class="wrap">
+  <div>
+    <span class="eyebrow">Pronta entrega · preço abaixo do mercado</span>
+    <h1>Ar-condicionado e equipamentos de climatização com preço abaixo do mercado</h1>
+    <p>Splits, piso-teto, condensadoras e self contained das marcas Carrier, Midea, Trane, Hitachi, Fujitsu e outras. Escolha o seu e feche direto pelo WhatsApp.</p>
+    <div class="ctas"><a class="btn wa" href="#estoque">Ver equipamentos</a><a class="btn ghost js-wa" href="#" data-msg="Olá! Estou procurando um ar-condicionado. Podem me ajudar a escolher?">Falar com um especialista</a></div>
+  </div>
+  <div class="stats">
+    <div class="stat"><b id="st-total">–</b><span>equipamentos disponíveis</span></div>
+    <div class="stat"><b id="st-marcas">–</b><span>marcas</span></div>
+    <div class="stat"><b id="st-min">–</b><span>a partir de</span></div>
+    <div class="stat"><b>WhatsApp</b><span>atendimento direto, sem cadastro</span></div>
+  </div>
+</div></div>
+
+<div class="wrap"><div class="benef">
+  <div><b>Preço justo</b>Comparamos com anúncios de usados equivalentes e vendemos abaixo.</div>
+  <div><b>Compra pelo WhatsApp</b>Você fala com uma pessoa, tira dúvidas e combina tudo.</div>
+  <div><b>Instalação</b>Se quiser, instalamos o equipamento com nossa equipe técnica.</div>
+  <div><b>Estoque atualizado</b>O site mostra só o que está disponível agora.</div>
+</div></div>
+
+<section id="estoque"><div class="wrap">
+  <h2 class="sec">Equipamentos à venda</h2>
+  <p class="sub" id="sub-estoque">Carregando o estoque…</p>
+  <div class="filtros">
+    <div class="chips" id="f-tipo"></div>
+    <select id="f-btu" aria-label="Capacidade"><option value="">Todas as capacidades</option><option value="0-18000">Até 18.000 BTU/h</option><option value="18001-36000">De 18.001 a 36.000 BTU/h</option><option value="36001-">Acima de 36.000 BTU/h</option></select>
+    <select id="f-marca" aria-label="Marca"><option value="">Todas as marcas</option></select>
+    <select id="f-ordem" aria-label="Ordenar"><option value="cod">Ordem do estoque</option><option value="pmenor">Menor preço</option><option value="pmaior">Maior preço</option><option value="btu">Maior capacidade</option></select>
+    <input id="f-busca" type="search" placeholder="Buscar marca, modelo, código…">
+  </div>
+  <div class="grid" id="lista"></div>
+  <p class="aviso">Equipamentos usados, vendidos no estado em que se encontram (a maioria não foi testada). Retirada no local, combinada pelo WhatsApp. Preços e disponibilidade sujeitos a alteração sem aviso.</p>
+</div></section>
+
+<section id="como" style="background:#fff;border-block:1px solid var(--line)"><div class="wrap">
+  <h2 class="sec">Como comprar</h2><p class="sub">Simples e sem cadastro.</p>
+  <div class="como">
+    <div class="passo"><i>1</i><h3>Escolha o equipamento</h3><p>Veja fotos, modelo, capacidade e preço de cada aparelho.</p></div>
+    <div class="passo"><i>2</i><h3>Chame no WhatsApp</h3><p>O botão já envia o código do equipamento. Tiramos suas dúvidas e reservamos para você.</p></div>
+    <div class="passo"><i>3</i><h3>Pague e retire</h3><p>Combinamos pagamento e retirada. Se precisar, orçamos a instalação.</p></div>
+  </div>
+</div></section>
+
+<section id="servicos"><div class="wrap">
+  <h2 class="sec">Também fazemos</h2><p class="sub">Atendimento residencial, comercial e corporativo.</p>
+  <div class="serv">
+    <div><h3>Instalação</h3><p>Instalação profissional de splits, piso-teto, cassete e self contained.</p></div>
+    <div><h3>Manutenção e PMOC</h3><p>Manutenção preventiva e corretiva e planos PMOC para empresas.</p></div>
+    <div><h3>Projetos</h3><p>Sistemas VRF, centrais e renovação de ar para obras e escritórios.</p></div>
+    <div><h3>Compra de usados</h3><p>Tem equipamento parado? Fale com a gente para avaliar.</p></div>
+  </div>
+</div></section>
+
+<section id="contato" style="padding-top:0"><div class="wrap"><div class="cta">
+  <div><h2>Não achou o que procura?</h2><p>Fale com a Arthico pelo WhatsApp (11) 5614-4306. Respondemos rápido.</p></div>
+  <a class="btn wa js-wa" href="#" data-msg="Olá! Não encontrei o equipamento que procuro no site. Vocês podem me ajudar?">Chamar no WhatsApp</a>
+</div></div></section>
+
+<footer><div class="wrap"><span>© <span id="ano">2026</span> Arthico Climatização</span><span>WhatsApp (11) 5614-4306</span></div></footer>
+
+<a class="flutua js-wa" href="#" aria-label="WhatsApp" data-msg="Olá! Vim pelo site da Arthico."><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.6 11.6 0 0 0 4.4 3.9c1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg></a>
+
+<dialog id="det"><button class="fechar" aria-label="Fechar">✕</button><div class="dl">
+  <div><div class="gal"><img id="d-img" alt=""><button class="ant" aria-label="Foto anterior">‹</button><button class="prox" aria-label="Próxima foto">›</button></div><div class="thumbs" id="d-th"></div></div>
+  <div class="di" id="d-info"></div>
+</div></dialog>
+
+<script>
+const WHATS = '551156144306'
+const ESTADO = { funcionando: 'Funcionando', nao_testado: 'Não testado', defeito: 'Com defeito', pecas: 'Para peças' }
+const brl = (v) => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 })
+const btu = (v) => v ? `${Number(v).toLocaleString('pt-BR')} BTU/h` : ''
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]))
+const wa = (msg) => `https://wa.me/${WHATS}?text=${encodeURIComponent(msg)}`
+const msgItem = (e) => `Olá! Tenho interesse no equipamento ${e.codigo} – ${e.titulo}${e.preco ? ` (${brl(e.preco)})` : ''}. Ainda está disponível?`
+document.querySelectorAll('.js-wa').forEach((a) => { a.href = wa(a.dataset.msg); a.target = '_blank'; a.rel = 'noopener' })
+document.getElementById('ano').textContent = new Date().getFullYear()
+
+let itens = [], tipo = ''
+const $ = (id) => document.getElementById(id)
+
+function filtrar() {
+  const q = $('f-busca').value.trim().toLowerCase(), m = $('f-marca').value, [a, b] = ($('f-btu').value || '-').split('-')
+  let l = itens.filter((e) => (!tipo || e.tipo_nome === tipo) && (!m || e.marca === m)
+    && (!$('f-btu').value || (e.capacidade_btu && e.capacidade_btu >= Number(a || 0) && (!b || e.capacidade_btu <= Number(b))))
+    && (!q || [e.codigo, e.titulo, e.marca, e.modelo, e.tipo_nome].join(' ').toLowerCase().includes(q)))
+  const o = $('f-ordem').value
+  l.sort((x, y) => o === 'pmenor' ? (x.preco || 1e12) - (y.preco || 1e12) : o === 'pmaior' ? (y.preco || 0) - (x.preco || 0) : o === 'btu' ? (y.capacidade_btu || 0) - (x.capacidade_btu || 0) : x.codigo.localeCompare(y.codigo))
+  $('lista').innerHTML = l.length ? l.map(card).join('') : '<div class="vazio">Nenhum equipamento com esses filtros. <a class="js" href="' + wa('Olá! Procuro um equipamento que não encontrei no site.') + '" target="_blank" rel="noopener">Fale com a gente</a>.</div>'
+}
+
+function card(e) {
+  const f = e.fotos?.[0], specs = [btu(e.capacidade_btu), e.fluido, e.alimentacao?.split(',').slice(0, 2).join(','), ESTADO[e.estado]].filter(Boolean)
+  return `<article class="card">
+    <div class="ph" data-cod="${esc(e.codigo)}">${f ? `<img loading="lazy" src="${esc(f)}" alt="${esc(e.titulo)}">` : ''}<span class="tag">${esc(e.tipo_nome)}</span>${e.situacao === 'reservado' ? '<span class="tag res">Reservado</span>' : ''}${e.fotos?.length > 1 ? `<span class="n">${e.fotos.length} fotos</span>` : ''}</div>
+    <div class="cb"><span class="cod">${esc(e.codigo)} · ${esc(e.marca || '')}</span><h3>${esc(e.titulo)}</h3>
+      <div class="specs">${specs.map((s) => `<span>${esc(s)}</span>`).join('')}</div>
+      <div class="preco">${e.preco ? `<b>${brl(e.preco)}</b>` : '<b style="font-size:18px">Consulte</b>'}</div>
+      <a class="btn wa" target="_blank" rel="noopener" href="${wa(msgItem(e))}">Quero este · WhatsApp</a>
+      <button class="btn ghost" data-cod="${esc(e.codigo)}">Ver detalhes</button></div></article>`
+}
+
+let atual = null, fi = 0
+function abrir(cod) {
+  atual = itens.find((e) => e.codigo === cod); if (!atual) return; fi = 0
+  const e = atual, rows = [['Código', e.codigo], ['Tipo', e.tipo_nome], ['Marca', e.marca], ['Modelo', e.modelo], ['Capacidade', btu(e.capacidade_btu)], ['Gás', e.fluido], ['Alimentação', e.alimentacao], ['Peso', e.peso_kg ? `${String(e.peso_kg).replace('.', ',')} kg` : ''], ['Estado', ESTADO[e.estado]]].filter(([, v]) => v)
+  $('d-info').innerHTML = `<span class="cod">${esc(e.codigo)}</span><h3>${esc(e.titulo)}</h3>
+    <div class="preco" style="margin:0">${e.preco ? `<b>${brl(e.preco)}</b>` : '<b>Consulte</b>'}</div>
+    <dl>${rows.map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}</dl>
+    ${e.ficha ? `<details><summary>Ficha técnica completa</summary><pre style="white-space:pre-wrap;font-size:12.5px;color:var(--muted)">${esc(e.ficha)}</pre></details>` : ''}
+    <a class="btn wa" target="_blank" rel="noopener" href="${wa(msgItem(e))}">Quero este · WhatsApp</a>
+    <small style="color:var(--muted)">Vendido no estado em que se encontra. Retirada no local. Pergunte sobre instalação.</small>`
+  foto(); $('det').showModal()
+}
+function foto() {
+  const fs = atual.fotos || []; $('d-img').src = fs[fi] || ''; $('d-img').alt = atual.titulo
+  $('d-th').innerHTML = fs.map((f, i) => `<img src="${esc(f)}" data-i="${i}" class="${i === fi ? 'on' : ''}" alt="">`).join('')
+  document.querySelectorAll('.gal button').forEach((b) => (b.style.display = fs.length > 1 ? '' : 'none'))
+}
+$('d-th').onclick = (ev) => { if (ev.target.dataset.i) { fi = +ev.target.dataset.i; foto() } }
+document.querySelector('.gal .ant').onclick = () => { fi = (fi - 1 + atual.fotos.length) % atual.fotos.length; foto() }
+document.querySelector('.gal .prox').onclick = () => { fi = (fi + 1) % atual.fotos.length; foto() }
+document.querySelector('.fechar').onclick = () => $('det').close()
+$('det').onclick = (ev) => { if (ev.target === $('det')) $('det').close() }
+$('lista').onclick = (ev) => { const c = ev.target.closest('[data-cod]'); if (c) abrir(c.dataset.cod) }
+;['f-busca', 'f-marca', 'f-btu', 'f-ordem'].forEach((id) => $(id).addEventListener('input', filtrar))
+
+async function carregar() {
+  let d
+  try { d = await fetch('/api/estoque').then((r) => { if (!r.ok) throw 0; return r.json() }) }
+  catch {
+    const [snap, pr] = await Promise.all([fetch('/estoque.json').then((r) => r.json()), fetch('/precos.json').then((r) => r.json()).catch(() => ({}))])
+    d = { ...snap, itens: snap.itens.map((e) => ({ ...e, preco: e.preco || pr[e.codigo]?.preco || null })) }
+  }
+  itens = d.itens || []
+  const tipos = [...new Set(itens.map((e) => e.tipo_nome))].sort(), marcas = [...new Set(itens.map((e) => e.marca).filter(Boolean))].sort()
+  $('f-tipo').innerHTML = ['', ...tipos].map((t) => `<button class="chip${t === tipo ? ' on' : ''}" data-t="${esc(t)}">${t ? esc(t) : 'Todos'}</button>`).join('')
+  $('f-tipo').onclick = (ev) => { const b = ev.target.closest('.chip'); if (!b) return; tipo = b.dataset.t; $('f-tipo').querySelectorAll('.chip').forEach((x) => x.classList.toggle('on', x === b)); filtrar() }
+  $('f-marca').innerHTML = '<option value="">Todas as marcas</option>' + marcas.map((m) => `<option>${esc(m)}</option>`).join('')
+  const precos = itens.map((e) => e.preco).filter(Boolean)
+  $('st-total').textContent = itens.length; $('st-marcas').textContent = marcas.length; $('st-min').textContent = precos.length ? brl(Math.min(...precos)) : '–'
+  $('sub-estoque').textContent = `${itens.length} equipamento(s) disponível(is). Clique na foto para ver detalhes.`
+  filtrar()
+}
+carregar()
+</script>
+</body>
+</html>

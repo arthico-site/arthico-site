@@ -1,0 +1,383 @@
+{
+ "atualizado_em": "2026-12-15",
+ "fonte": "snapshot",
+ "itens": [
+  {
+   "codigo": "EQ-0001",
+   "tipo": "self_contained",
+   "tipo_nome": "Self contained",
+   "titulo": "Self-contained Carrier 60.000 BTU/h",
+   "marca": "Carrier",
+   "modelo": "40BZB16226TP",
+   "capacidade_btu": 60000,
+   "fluido": "R-407C",
+   "alimentacao": "220 V, trifásico, 60 Hz",
+   "peso_kg": 355,
+   "estado": "nao_testado",
+   "situacao": "estoque",
+   "preco": null,
+   "fotos": [
+    "/fotos/EQ-0001-1.jpg",
+    "/fotos/EQ-0001-2.jpg"
+   ]
+  },
+  {
+   "codigo": "EQ-0002",
+   "tipo": "condensadora",
+   "tipo_nome": "Unidade condensadora",
+   "titulo": "Condensadora Elgin 60.000 BTU/h",
+   "marca": "Elgin",
+   "modelo": "KEQF60B2NA",
+   "capacidade_btu": 60000,
+   "fluido": "R-410A",
+   "alimentacao": "220 V, trifásico, 60 Hz",
+   "peso_kg": 98,
+   "estado": "nao_testado",
+   "situacao": "estoque",
+   "preco": null,
+   "fotos": [
+    "/fotos/EQ-0002-1.jpg",
+    "/fotos/EQ-0002-2.jpg"
+   ]
+  },
+  {
+   "codigo": "EQ-0003",
+   "tipo": "condensadora",
+   "tipo_nome": "Unidade condensadora",
+   "titulo": "Condensadora Elgin 60.000 BTU/h",
+   "marca": "Elgin",
+   "modelo": "KEQF60B2NA",
+   "capacidade_btu": 60000,
+   "fluido": "R-410A",
+   "alimentacao": "220 V, trifásico, 60 Hz",
+   "peso_kg": 98,
+   "estado": "nao_testado",
+   "situacao": "estoque",
+   "preco": null,
+   "fotos": [
+    "/fotos/EQ-0003-1.jpg",
+    "/fotos/EQ-0003-2.jpg"
+   ]
+  },
+  {
+   "codigo": "EQ-0004",
+   "tipo": "self_contained",
+   "tipo_nome": "Self contained",
+   "titulo": "Self-contained Carrier 40BVA (módulo evaporador) 15 TR",
+   "marca": "Carrier",
+   "modelo": "40BVA16236VH",
+   "capacidade_btu": null,
+   "fluido": null,
+   "alimentacao": "220/380 V, trifásico, 60 Hz",
+   "peso_kg": 125,
+   "estado": "nao_testado",
+   "situacao": "estoque",
+   "preco": null,
+   "fotos": [
+    "/fotos/EQ-0004-1.jpg",
+    "/fotos/EQ-0004-2.jpg"
+   ]
+  },
+  {
+   "codigo": "EQ-0005",
+   "tipo": "split_piso_teto",
+   "tipo_nome": "Split piso-teto",
+   "titulo": "Split piso-teto Midea 36.000 BTU/h",
+   "marca": "Midea",
+   "modelo": "42ZQVF36M5C",
+   "capacidade_btu": 36000,
+   "fluido": "R-32",
+   "alimentacao": "220 V, monofásico, 60 Hz",
+   "peso_kg": 28.7,
+   "estado": "nao_testado",
+   "situacao": "estoque",
+   "preco": null,
+   "fotos": [
+    "/fotos/EQ-0005-1.jpg",
+    "/fotos/EQ-0005-2.jpg"
+   ]
+  },
+  {
+   "codigo": "EQ-0006",
+   "tipo": "condensadora",
+   "tipo_nome": "Unidade condensadora",
+   "titulo": "Condensadora Carrier 24.000 BTU/h",
+   "marca": "Carrier",
+   "modelo": "38KCK024515MC",
+   "capacidade_btu": 24000,
+   "fluido": "R-410A",
+   "alimentacao": "220 V, monofásico, 60 Hz",
+   "peso_kg": 38,
+   "estado": "nao_testado",
+   "situacao": "estoque",
+   "preco": null,
+   "fotos": [
+    "/fotos/EQ-0006-1.jpg",
+    "/fotos/EQ-0006-2.jpg"
+   ]
+  },
+  {
+   "codigo": "EQ-0007",
+   "tipo": "condensadora",
+   "tipo_nome": "Unidade condensadora",
+   "titulo": "Condensadora Carrier 24.000 BTU/h",
+   "marca": "Carrier",
+   "modelo": "38KCK024515MC",
+   "capacidade_btu": 24000,
+   "fluido": "R-410A",
+   "alimentacao": "220 V, monofásico, 60 Hz",
+   "peso_kg": 38,
+   "estado": "nao_testado",
+   "situacao": "estoque",
+   "preco": null,
+   "fotos": [
+    "/fotos/EQ-0007-1.jpg",
+    "/fotos/EQ-0007-2.jpg"
+   ]
+  },
+  {
+   "codigo": "EQ-0008",
+   "tipo": "condensadora",
+   "tipo_nome": "Unidade condensadora",
+   "titulo": "Condensadora Carrier 36.000 BTU/h",
+   "marca": "Carrier",
+   "modelo": "38CCVB36515MC",
+   "capacidade_btu": 36000,
+   "fluido": "R-410A",
+   "alimentacao": "220 V, monofásico, 60 Hz",
+   "peso_kg": 42,
+   "estado": "nao_testado",
+   "situacao": "estoque",
+   "preco": null,
+   "fotos": [
+    "/fotos/EQ-0008-1.jpg",
+    "/fotos/EQ-0008-2.jpg"
+   ]
+  },
+  {
+   "codigo": "EQ-0009",
+   "tipo": "condensadora",
+   "tipo_nome": "Unidade condensadora",
+   "titulo": "Condensadora Trane 18.000 BTU/h",
+   "marca": "Trane",
+   "modelo": "4TXK1618A1",
+   "capacidade_btu": 18000,
+   "fluido": "R-410A",
+   "alimentacao": "220 V, monofásico, 60 Hz",
+   "peso_kg": 13.5,
+   "estado": "nao_testado",
+   "situacao": "estoque",
+   "preco": null,
+   "fotos": [
+    "/fotos/EQ-0009-1.jpg",
+    "/fotos/EQ-0009-2.jpg"
+   ]
+  },
+  {
+   "codigo": "EQ-0010",
+   "tipo": "split_hiwall",
+   "tipo_nome": "Split hi-wall",
+   "titulo": "Split hi-wall Agratto 18.000 BTU/h",
+   "marca": "Agratto",
+   "modelo": "LCST18FI-02I",
+   "capacidade_btu": 18000,
+   "fluido": "R-32",
+   "alimentacao": "220 V, monofásico, 60 Hz",
+   "peso_kg": 10.2,
+   "estado": "nao_testado",
+   "situacao": "estoque",
+   "preco": null,
+   "fotos": [
+    "/fotos/EQ-0010-1.jpg"
+   ]
+  },
+  {
+   "codigo": "EQ-0011",
+   "tipo": "split_hiwall",
+   "tipo_nome": "Split hi-wall",
+   "titulo": "Split hi-wall Trane 12.000 BTU/h",
+   "marca": "Trane",
+   "modelo": "4MYW1612D100BAR",
+   "capacidade_btu": 12000,
+   "fluido": "R-410A",
+   "alimentacao": "220 V, monofásico, 60 Hz",
+   "peso_kg": 9.3,
+   "estado": "nao_testado",
+   "situacao": "estoque",
+   "preco": null,
+   "fotos": [
+    "/fotos/EQ-0011-1.jpg",
+    "/fotos/EQ-0011-2.jpg"
+   ]
+  },
+  {
+   "codigo": "EQ-0012",
+   "tipo": "split_hiwall",
+   "tipo_nome": "Split hi-wall",
+   "titulo": "Split hi-wall Trane 18.000 BTU/h",
+   "marca": "Trane",
+   "modelo": "4MYW1618D100BAR",
+   "capacidade_btu": 18000,
+   "fluido": "R-410A",
+   "alimentacao": "220 V, monofásico, 60 Hz",
+   "peso_kg": null,
+   "estado": "nao_testado",
+   "situacao": "estoque",
+   "preco": null,
+   "fotos": [
+    "/fotos/EQ-0012-1.jpg",
+    "/fotos/EQ-0012-2.jpg"
+   ]
+  },
+  {
+   "codigo": "EQ-0013",
+   "tipo": "split_hiwall",
+   "tipo_nome": "Split hi-wall",
+   "titulo": "Split hi-wall Trane 12.000 BTU/h",
+   "marca": "Trane",
+   "modelo": "4MYW1612D100BAR",
+   "capacidade_btu": 12000,
+   "fluido": "R-410A",
+   "alimentacao": "220 V, monofásico, 60 Hz",
+   "peso_kg": 9.3,
+   "estado": "nao_testado",
+   "situacao": "estoque",
+   "preco": 2000,
+   "fotos": [
+    "/fotos/EQ-0013-1.jpg",
+    "/fotos/EQ-0013-2.jpg"
+   ]
+  },
+  {
+   "codigo": "EQ-0014",
+   "tipo": "split_hiwall",
+   "tipo_nome": "Split hi-wall",
+   "titulo": "Split hi-wall Midea 18.000 BTU/h",
+   "marca": "Midea",
+   "modelo": "42MFCB18M5",
+   "capacidade_btu": 18000,
+   "fluido": "R-410A",
+   "alimentacao": "220 V, monofásico, 60 Hz",
+   "peso_kg": null,
+   "estado": "nao_testado",
+   "situacao": "estoque",
+   "preco": 3000,
+   "fotos": [
+    "/fotos/EQ-0014-1.jpg",
+    "/fotos/EQ-0014-2.jpg"
+   ]
+  },
+  {
+   "codigo": "EQ-0015",
+   "tipo": "split_piso_teto",
+   "tipo_nome": "Split piso-teto",
+   "titulo": "Split piso-teto Carrier 36.000 BTU/h",
+   "marca": "Carrier",
+   "modelo": "42XQL36C5",
+   "capacidade_btu": 36000,
+   "fluido": "R-410A",
+   "alimentacao": "220 V",
+   "peso_kg": 30.7,
+   "estado": "nao_testado",
+   "situacao": "estoque",
+   "preco": null,
+   "fotos": [
+    "/fotos/EQ-0015-1.jpg"
+   ]
+  },
+  {
+   "codigo": "EQ-0016",
+   "tipo": "condensadora",
+   "tipo_nome": "Unidade condensadora",
+   "titulo": "Condensadora Midea 18.000 BTU/h",
+   "marca": "Midea",
+   "modelo": "38KCV18M5",
+   "capacidade_btu": 18000,
+   "fluido": "R-410A",
+   "alimentacao": "220 V",
+   "peso_kg": 26.9,
+   "estado": "nao_testado",
+   "situacao": "estoque",
+   "preco": null,
+   "fotos": [
+    "/fotos/EQ-0016-1.jpg",
+    "/fotos/EQ-0016-2.jpg"
+   ]
+  },
+  {
+   "codigo": "EQ-0017",
+   "tipo": "condensadora",
+   "tipo_nome": "Unidade condensadora",
+   "titulo": "Condensadora Midea 18.000 BTU/h",
+   "marca": "Midea",
+   "modelo": "38KCV18M5",
+   "capacidade_btu": 18000,
+   "fluido": "R-410A",
+   "alimentacao": "220 V",
+   "peso_kg": 26.9,
+   "estado": "nao_testado",
+   "situacao": "estoque",
+   "preco": null,
+   "fotos": [
+    "/fotos/EQ-0017-1.jpg",
+    "/fotos/EQ-0017-2.jpg"
+   ]
+  },
+  {
+   "codigo": "EQ-0018",
+   "tipo": "conjunto",
+   "tipo_nome": "Conjunto de unidades",
+   "titulo": "Conjunto Trane Self Contained 15 TR (SP-01 e SP-02)",
+   "marca": "Trane",
+   "modelo": "DXSA1530D32P00BFC / DXVA1530Q00P00BFC / DXVA153QA00P00BFC",
+   "capacidade_btu": 180000,
+   "fluido": "R-22",
+   "alimentacao": "220 V, trifásica, 60 Hz",
+   "peso_kg": null,
+   "estado": "nao_testado",
+   "situacao": "estoque",
+   "preco": null,
+   "fotos": [
+    "/fotos/EQ-0018-1.jpg",
+    "/fotos/EQ-0018-2.jpg",
+    "/fotos/EQ-0018-3.jpg"
+   ]
+  },
+  {
+   "codigo": "EQ-0019",
+   "tipo": "split_piso_teto",
+   "tipo_nome": "Split piso-teto",
+   "titulo": "Piso-Teto Hitachi PrimAiry 36.000 BTU/h, só frio, 220 V",
+   "marca": "Hitachi",
+   "modelo": "RAP36F3L",
+   "capacidade_btu": 36000,
+   "fluido": "R-410A",
+   "alimentacao": "220 V, monofásica, 60 Hz",
+   "peso_kg": 51,
+   "estado": "nao_testado",
+   "situacao": "estoque",
+   "preco": 5000,
+   "fotos": [
+    "/fotos/EQ-0019-1.jpg"
+   ]
+  },
+  {
+   "codigo": "EQ-0020",
+   "tipo": "split_piso_teto",
+   "tipo_nome": "Split piso-teto",
+   "titulo": "Condensadora Fujitsu Inverter 23.000 BTU/h, quente/frio, 220 V",
+   "marca": "Fujitsu",
+   "modelo": "AOBG24LBCB",
+   "capacidade_btu": 23000,
+   "fluido": "R-410A",
+   "alimentacao": "220 V, monofásica, 60 Hz",
+   "peso_kg": 42,
+   "estado": "nao_testado",
+   "situacao": "estoque",
+   "preco": 5000,
+   "fotos": [
+    "/fotos/EQ-0020-1.jpg"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,82 @@
+{
+ "EQ-0001": {
+  "preco": 3800,
+  "mercado": 4500,
+  "fonte": "Aparelhos 60.000 BTU usados na OLX: R$ 1.800 a R$ 6.999 (mediana ~R$ 4.500)"
+ },
+ "EQ-0002": {
+  "preco": 1700,
+  "mercado": 2000,
+  "fonte": "Condensadoras 60.000 BTU usadas na OLX SP: R$ 1.150, R$ 2.000, R$ 4.200"
+ },
+ "EQ-0003": {
+  "preco": 1700,
+  "mercado": 2000,
+  "fonte": "Idem EQ-0002"
+ },
+ "EQ-0004": {
+  "preco": 5100,
+  "mercado": 6000,
+  "fonte": "Splitão Carrier 15 TR novo completo: R$ 33.932 (Fast Shop). Módulo evaporador usado sozinho: estimativa"
+ },
+ "EQ-0005": {
+  "preco": 2550,
+  "mercado": 3000,
+  "fonte": "Conjunto novo 42ZQVF36M5C: R$ 8.776 (KaBuM). Item é só a evaporadora, na caixa: estimativa ~35% do conjunto"
+ },
+ "EQ-0006": {
+  "preco": 700,
+  "mercado": 850,
+  "fonte": "Condensadoras 24.000 BTU usadas na OLX: R$ 400, R$ 800, R$ 850 (nova Elgin R$ 1.900)"
+ },
+ "EQ-0007": {
+  "preco": 700,
+  "mercado": 850,
+  "fonte": "Idem EQ-0006"
+ },
+ "EQ-0008": {
+  "preco": 1300,
+  "mercado": 1500,
+  "fonte": "Entre condensadora 24k (~R$ 850) e 60k (~R$ 2.000); é inverter"
+ },
+ "EQ-0009": {
+  "preco": 600,
+  "mercado": 700,
+  "fonte": "Condensadora 18.000 BTU usada na OLX: R$ 700"
+ },
+ "EQ-0010": {
+  "preco": 1950,
+  "mercado": 2300,
+  "fonte": "Splits 18.000 BTU usados na OLX: R$ 800 a R$ 4.100 (mediana ~R$ 2.300)"
+ },
+ "EQ-0011": {
+  "preco": 1350,
+  "mercado": 1600,
+  "fonte": "Splits 12.000 BTU usados na OLX SP: R$ 520 a R$ 2.200"
+ },
+ "EQ-0012": {
+  "preco": 1700,
+  "mercado": 2000,
+  "fonte": "Splits 18.000 BTU usados (não inverter) na OLX: R$ 1.100 a R$ 2.600"
+ },
+ "EQ-0015": {
+  "preco": 1300,
+  "mercado": 1500,
+  "fonte": "Piso-teto 36.000 completo usado: R$ 2.200 a R$ 2.800. Item é a evaporadora 42XQL36 sozinha"
+ },
+ "EQ-0016": {
+  "preco": 600,
+  "mercado": 700,
+  "fonte": "Condensadora 18.000 BTU usada na OLX: R$ 700"
+ },
+ "EQ-0017": {
+  "preco": 600,
+  "mercado": 700,
+  "fonte": "Idem EQ-0016"
+ },
+ "EQ-0018": {
+  "preco": 8500,
+  "mercado": 10000,
+  "fonte": "Splitão 15 TR novo: R$ 33.932. Usado, gás R-22 (fora de linha), 2 conjuntos: estimativa"
+ }
+}
