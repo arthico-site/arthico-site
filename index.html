@@ -5,33 +5,33 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Arthico | Ar-condicionado novo e usado em São Paulo com preço abaixo do mercado</title>
 <meta name="description" content="Ar-condicionado split, piso-teto, cassete, condensadoras e self contained, novos e usados, com preço abaixo do mercado em São Paulo. Fale com a Arthico pelo WhatsApp (11) 5614-4306.">
-<link rel="canonical" href="https://www.arthico.com.br/">
+<link rel="canonical" href="https://arthico.com.br/">
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#0b3d5c">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:site_name" content="Arthico Climatização">
-<meta property="og:url" content="https://www.arthico.com.br/">
+<meta property="og:url" content="https://arthico.com.br/">
 <meta property="og:title" content="Arthico Climatização · Ar-condicionado com preço abaixo do mercado">
 <meta property="og:description" content="Ar-condicionado e equipamentos de climatização, novos e usados, em São Paulo. Compre pelo WhatsApp (11) 5614-4306.">
-<meta property="og:image" content="https://www.arthico.com.br/og-image.png">
+<meta property="og:image" content="https://arthico.com.br/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Logo da Arthico: ar-condicionado com preço abaixo do mercado">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Arthico Climatização · Ar-condicionado com preço abaixo do mercado">
 <meta name="twitter:description" content="Ar-condicionado novo e usado em São Paulo. Compre pelo WhatsApp (11) 5614-4306.">
-<meta name="twitter:image" content="https://www.arthico.com.br/og-image.png">
+<meta name="twitter:image" content="https://arthico.com.br/og-image.png">
 <!-- GOOGLE_VERIFICACAO: cole aqui a meta tag google-site-verification do Search Console -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "HVACBusiness",
-  "@id": "https://www.arthico.com.br/#empresa",
+  "@id": "https://arthico.com.br/#empresa",
   "name": "Arthico Climatização",
-  "url": "https://www.arthico.com.br/",
-  "logo": "https://www.arthico.com.br/logo.png",
-  "image": "https://www.arthico.com.br/og-image.png",
+  "url": "https://arthico.com.br/",
+  "logo": "https://arthico.com.br/logo.png",
+  "image": "https://arthico.com.br/og-image.png",
   "description": "Venda de ar-condicionado e equipamentos de climatização novos e usados com preço abaixo do mercado, instalação e manutenção em São Paulo.",
   "telephone": "+55-11-5614-4306",
   "priceRange": "$$",
@@ -248,7 +248,7 @@ function dadosProdutos() {
     const foto = e.fotos?.[0] ? new URL(e.fotos[0], location.origin).href : undefined
     const p = { '@type': 'Product', name: e.titulo, sku: e.codigo, brand: e.marca ? { '@type': 'Brand', name: e.marca } : undefined, model: e.modelo || undefined, image: foto, category: e.tipo_nome,
       itemCondition: condicao(e) === 'novo' ? 'https://schema.org/NewCondition' : 'https://schema.org/UsedCondition' }
-    if (e.preco) p.offers = { '@type': 'Offer', price: e.preco, priceCurrency: 'BRL', availability: e.situacao === 'reservado' ? 'https://schema.org/LimitedAvailability' : 'https://schema.org/InStock', itemCondition: p.itemCondition, seller: { '@id': 'https://www.arthico.com.br/#empresa' } }
+    if (e.preco) p.offers = { '@type': 'Offer', price: e.preco, priceCurrency: 'BRL', availability: e.situacao === 'reservado' ? 'https://schema.org/LimitedAvailability' : 'https://schema.org/InStock', itemCondition: p.itemCondition, seller: { '@id': 'https://arthico.com.br/#empresa' } }
     return { '@type': 'ListItem', position: i + 1, item: p }
   }) }
   const s = document.createElement('script'); s.type = 'application/ld+json'; s.textContent = JSON.stringify(ld); document.head.appendChild(s)
