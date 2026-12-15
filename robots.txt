@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.arthico.com.br/sitemap.xml
+Sitemap: https://arthico.com.br/sitemap.xml
