@@ -1,0 +1,10 @@
+{
+  "name": "arthico-site",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Site da Arthico Climatização",
+  "scripts": {
+    "build": "echo 'site estático, sem build'"
+  }
+}
