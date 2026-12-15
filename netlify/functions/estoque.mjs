@@ -1,6 +1,7 @@
 // Estoque para o site: lê o ArkhonERP (API /api/v1/equipamentos_usados) quando a chave está configurada
 // (variáveis ARKHON_API_URL e ARKHON_API_KEY no Netlify). Sem chave, ou se a API falhar, usa o estoque.json do site.
 // Preço: o do ERP; se o ERP não tiver preço, usa o precos.json (pesquisa de mercado −15%).
+// Condição (novo/usado): "condicao": "novo" no precos.json marca o item como novo; o padrão é usado.
 const TIPOS = { split_hiwall: 'Split hi-wall', split_piso_teto: 'Split piso-teto', split_cassete: 'Split cassete', split_duto: 'Split duto', multi_split: 'Multi split', janela: 'Janela', portatil: 'Portátil', vrf_condensadora: 'VRF condensadora', vrf_evaporadora: 'VRF evaporadora', self_contained: 'Self contained', fancoil: 'Fancoil', chiller: 'Chiller', rooftop: 'Rooftop', torre_resfriamento: 'Torre de resfriamento', cortina_ar: 'Cortina de ar', exaustor: 'Exaustor', condensadora: 'Unidade condensadora', evaporadora: 'Evaporadora', conjunto: 'Conjunto de unidades', outro: 'Outro' }
 
 const resposta = (corpo, maxAge = 300) => new Response(JSON.stringify(corpo), {
@@ -10,7 +11,7 @@ const resposta = (corpo, maxAge = 300) => new Response(JSON.stringify(corpo), {
 export default async (req) => {
   const base = new URL(req.url).origin
   const precos = await fetch(`${base}/precos.json`).then((r) => r.json()).catch(() => ({}))
-  const comPreco = (i) => ({ ...i, preco: Number(i.preco) > 0 ? Number(i.preco) : precos[i.codigo]?.preco ?? null })
+  const comPreco = (i) => ({ ...i, condicao: precos[i.codigo]?.condicao || i.condicao || 'usado', preco: Number(i.preco) > 0 ? Number(i.preco) : precos[i.codigo]?.preco ?? null })
   const url = (Netlify.env.get('ARKHON_API_URL') || '').replace(/\/$/, ''), chave = Netlify.env.get('ARKHON_API_KEY')
   if (url && chave) {
     try {

@@ -22,7 +22,9 @@ header.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);bac
 .top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
 .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;letter-spacing:-.02em;text-decoration:none}
 .logo img{height:44px;width:auto}.logo small{display:block;font-weight:500;font-size:11.5px;color:var(--muted);letter-spacing:.04em;text-transform:uppercase;margin-top:-3px}
-nav.menu{display:flex;gap:22px;font-size:15px}nav.menu a{text-decoration:none;color:var(--muted)}nav.menu a:hover{color:var(--ink)}
+nav.menu{display:flex;gap:22px;font-size:15px;align-items:center}.dd{position:relative}.dd>a:after{content:' ▾';font-size:11px}.dd .sub{display:none;position:absolute;left:-12px;top:100%;padding-top:10px;min-width:190px}.dd:hover .sub,.dd:focus-within .sub{display:block}.dd.fecha .sub{display:none!important}.dd .sub div{background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 30px rgba(14,34,48,.12);padding:6px}.dd .sub a{display:block;padding:9px 12px;border-radius:8px;color:var(--ink)}.dd .sub a:hover{background:var(--bg)}.dd .sub small{display:block;color:var(--muted);font-size:12.5px}
+.cond{display:inline-flex;background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px;gap:2px}.cond button{border:0;background:none;border-radius:999px;padding:7px 14px;font:600 14px/1 inherit;cursor:pointer;color:var(--muted)}.cond button.on{background:var(--brand);color:#fff}
+.tag.novo{left:auto;right:10px;background:#e7f7ee;color:var(--ok)}nav.menu a{text-decoration:none;color:var(--muted)}nav.menu a:hover{color:var(--ink)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;padding:11px 18px;font:600 15px/1 inherit;cursor:pointer;text-decoration:none;white-space:nowrap}
 .btn.wa{background:#25d366;color:#fff}.btn.wa:hover{background:#1ebe5b}
 .btn.ghost{background:#fff;border:1px solid var(--line);color:var(--ink)}
@@ -103,7 +105,7 @@ dialog::backdrop{background:rgba(8,20,30,.6)}
 <body>
 <header class="top"><div class="wrap">
   <a class="logo" href="#"><img src="/logo.png" alt="Arthico" width="486" height="132"></a>
-  <nav class="menu"><a href="#estoque">Equipamentos</a><a href="#como">Como comprar</a><a href="#servicos">Serviços</a><a href="#contato">Contato</a></nav>
+  <nav class="menu"><div class="dd"><a href="#estoque">Equipamentos</a><div class="sub"><div><a href="#novos">Novos<small>Na caixa, com garantia</small></a><a href="#usados">Usados<small>Preço abaixo do mercado</small></a><a href="#todos">Ver todos</a></div></div></div><a href="#como">Como comprar</a><a href="#servicos">Serviços</a><a href="#contato">Contato</a></nav>
   <a class="btn wa js-wa" href="#" data-msg="Olá! Vim pelo site da Arthico e quero falar sobre os equipamentos à venda."><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.6 11.6 0 0 0 4.4 3.9c1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg><span>WhatsApp</span></a>
 </div></header>
 
@@ -133,6 +135,7 @@ dialog::backdrop{background:rgba(8,20,30,.6)}
   <h2 class="sec">Equipamentos à venda</h2>
   <p class="sub" id="sub-estoque">Carregando o estoque…</p>
   <div class="filtros">
+    <div class="cond" id="f-cond"><button data-c="" class="on">Todos</button><button data-c="novo">Novos</button><button data-c="usado">Usados</button></div>
     <div class="chips" id="f-tipo"></div>
     <select id="f-btu" aria-label="Capacidade"><option value="">Todas as capacidades</option><option value="0-18000">Até 18.000 BTU/h</option><option value="18001-36000">De 18.001 a 36.000 BTU/h</option><option value="36001-">Acima de 36.000 BTU/h</option></select>
     <select id="f-marca" aria-label="Marca"><option value="">Todas as marcas</option></select>
@@ -140,7 +143,7 @@ dialog::backdrop{background:rgba(8,20,30,.6)}
     <input id="f-busca" type="search" placeholder="Buscar marca, modelo, código…">
   </div>
   <div class="grid" id="lista"></div>
-  <p class="aviso">Equipamentos usados, vendidos no estado em que se encontram (a maioria não foi testada). Retirada no local, combinada pelo WhatsApp. Preços e disponibilidade sujeitos a alteração sem aviso.</p>
+  <p class="aviso">Equipamentos usados são vendidos no estado em que se encontram (a maioria não foi testada); novos têm garantia de fábrica. Retirada no local, combinada pelo WhatsApp. Preços e disponibilidade sujeitos a alteração sem aviso.</p>
 </div></section>
 
 <section id="como" style="background:#fff;border-block:1px solid var(--line)"><div class="wrap">
@@ -187,23 +190,27 @@ const msgItem = (e) => `Olá! Tenho interesse no equipamento ${e.codigo} – ${e
 document.querySelectorAll('.js-wa').forEach((a) => { a.href = wa(a.dataset.msg); a.target = '_blank'; a.rel = 'noopener' })
 document.getElementById('ano').textContent = new Date().getFullYear()
 
-let itens = [], tipo = ''
+let itens = [], tipo = '', cond = ''
+const condicao = (e) => e.condicao === 'novo' ? 'novo' : 'usado'
 const $ = (id) => document.getElementById(id)
 
 function filtrar() {
   const q = $('f-busca').value.trim().toLowerCase(), m = $('f-marca').value, [a, b] = ($('f-btu').value || '-').split('-')
-  let l = itens.filter((e) => (!tipo || e.tipo_nome === tipo) && (!m || e.marca === m)
+  let l = itens.filter((e) => (!cond || condicao(e) === cond) && (!tipo || e.tipo_nome === tipo) && (!m || e.marca === m)
     && (!$('f-btu').value || (e.capacidade_btu && e.capacidade_btu >= Number(a || 0) && (!b || e.capacidade_btu <= Number(b))))
     && (!q || [e.codigo, e.titulo, e.marca, e.modelo, e.tipo_nome].join(' ').toLowerCase().includes(q)))
   const o = $('f-ordem').value
   l.sort((x, y) => o === 'pmenor' ? (x.preco || 1e12) - (y.preco || 1e12) : o === 'pmaior' ? (y.preco || 0) - (x.preco || 0) : o === 'btu' ? (y.capacidade_btu || 0) - (x.capacidade_btu || 0) : x.codigo.localeCompare(y.codigo))
-  $('lista').innerHTML = l.length ? l.map(card).join('') : '<div class="vazio">Nenhum equipamento com esses filtros. <a class="js" href="' + wa('Olá! Procuro um equipamento que não encontrei no site.') + '" target="_blank" rel="noopener">Fale com a gente</a>.</div>'
+  const vazioNovo = cond === 'novo' && !itens.some((e) => condicao(e) === 'novo')
+  $('lista').innerHTML = l.length ? l.map(card).join('') : vazioNovo
+    ? '<div class="vazio" style="grid-column:1/-1"><b style="display:block;color:var(--ink);font-size:18px;margin-bottom:6px">Aparelhos novos sob encomenda</b>Trabalhamos com as principais marcas (Carrier, Midea, Springer, Trane, LG, Samsung, Daikin e outras). Diga o modelo ou a capacidade e mandamos o orçamento com instalação.<br><br><a class="btn wa" href="' + wa('Olá! Quero um orçamento de ar-condicionado NOVO. Capacidade/modelo: ') + '" target="_blank" rel="noopener">Pedir orçamento de novo pelo WhatsApp</a></div>'
+    : '<div class="vazio" style="grid-column:1/-1">Nenhum equipamento com esses filtros. <a href="' + wa('Olá! Procuro um equipamento que não encontrei no site.') + '" target="_blank" rel="noopener">Fale com a gente</a>.</div>'
 }
 
 function card(e) {
-  const f = e.fotos?.[0], specs = [btu(e.capacidade_btu), e.fluido, e.alimentacao?.split(',').slice(0, 2).join(','), ESTADO[e.estado]].filter(Boolean)
+  const f = e.fotos?.[0], specs = [condicao(e) === 'novo' ? 'Novo' : 'Usado', btu(e.capacidade_btu), e.fluido, e.alimentacao?.split(',').slice(0, 2).join(','), condicao(e) === 'novo' ? '' : ESTADO[e.estado]].filter(Boolean)
   return `<article class="card">
-    <div class="ph" data-cod="${esc(e.codigo)}">${f ? `<img loading="lazy" src="${esc(f)}" alt="${esc(e.titulo)}">` : ''}<span class="tag">${esc(e.tipo_nome)}</span>${e.situacao === 'reservado' ? '<span class="tag res">Reservado</span>' : ''}${e.fotos?.length > 1 ? `<span class="n">${e.fotos.length} fotos</span>` : ''}</div>
+    <div class="ph" data-cod="${esc(e.codigo)}">${f ? `<img loading="lazy" src="${esc(f)}" alt="${esc(e.titulo)}">` : ''}<span class="tag">${esc(e.tipo_nome)}</span>${e.situacao === 'reservado' ? '<span class="tag res">Reservado</span>' : condicao(e) === 'novo' ? '<span class="tag novo">Novo</span>' : ''}${e.fotos?.length > 1 ? `<span class="n">${e.fotos.length} fotos</span>` : ''}</div>
     <div class="cb"><span class="cod">${esc(e.codigo)} · ${esc(e.marca || '')}</span><h3>${esc(e.titulo)}</h3>
       <div class="specs">${specs.map((s) => `<span>${esc(s)}</span>`).join('')}</div>
       <div class="preco">${e.preco ? `<b>${brl(e.preco)}</b>` : '<b style="font-size:18px">Consulte</b>'}</div>
@@ -214,7 +221,7 @@ function card(e) {
 let atual = null, fi = 0
 function abrir(cod) {
   atual = itens.find((e) => e.codigo === cod); if (!atual) return; fi = 0
-  const e = atual, rows = [['Código', e.codigo], ['Tipo', e.tipo_nome], ['Marca', e.marca], ['Modelo', e.modelo], ['Capacidade', btu(e.capacidade_btu)], ['Gás', e.fluido], ['Alimentação', e.alimentacao], ['Peso', e.peso_kg ? `${String(e.peso_kg).replace('.', ',')} kg` : ''], ['Estado', ESTADO[e.estado]]].filter(([, v]) => v)
+  const e = atual, rows = [['Código', e.codigo], ['Condição', condicao(e) === 'novo' ? 'Novo' : 'Usado'], ['Tipo', e.tipo_nome], ['Marca', e.marca], ['Modelo', e.modelo], ['Capacidade', btu(e.capacidade_btu)], ['Gás', e.fluido], ['Alimentação', e.alimentacao], ['Peso', e.peso_kg ? `${String(e.peso_kg).replace('.', ',')} kg` : ''], ['Estado', ESTADO[e.estado]]].filter(([, v]) => v)
   $('d-info').innerHTML = `<span class="cod">${esc(e.codigo)}</span><h3>${esc(e.titulo)}</h3>
     <div class="preco" style="margin:0">${e.preco ? `<b>${brl(e.preco)}</b>` : '<b>Consulte</b>'}</div>
     <dl>${rows.map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}</dl>
@@ -241,7 +248,7 @@ async function carregar() {
   try { d = await fetch('/api/estoque').then((r) => { if (!r.ok) throw 0; return r.json() }) }
   catch {
     const [snap, pr] = await Promise.all([fetch('/estoque.json').then((r) => r.json()), fetch('/precos.json').then((r) => r.json()).catch(() => ({}))])
-    d = { ...snap, itens: snap.itens.map((e) => ({ ...e, preco: e.preco || pr[e.codigo]?.preco || null })) }
+    d = { ...snap, itens: snap.itens.map((e) => ({ ...e, condicao: pr[e.codigo]?.condicao || e.condicao || 'usado', preco: e.preco || pr[e.codigo]?.preco || null })) }
   }
   itens = d.itens || []
   const tipos = [...new Set(itens.map((e) => e.tipo_nome))].sort(), marcas = [...new Set(itens.map((e) => e.marca).filter(Boolean))].sort()
@@ -253,7 +260,12 @@ async function carregar() {
   $('sub-estoque').textContent = `${itens.length} equipamento(s) disponível(is). Clique na foto para ver detalhes.`
   filtrar()
 }
-carregar()
+function setCond(c) { cond = c; $('f-cond').querySelectorAll('button').forEach((b) => b.classList.toggle('on', b.dataset.c === c)); filtrar() }
+$('f-cond').onclick = (ev) => { const b = ev.target.closest('button'); if (b) setCond(b.dataset.c) }
+function rota() { const h = location.hash.slice(1); if (['novos', 'usados', 'todos'].includes(h)) { setCond(h === 'novos' ? 'novo' : h === 'usados' ? 'usado' : ''); $('estoque').scrollIntoView() } }
+window.addEventListener('hashchange', rota)
+document.querySelectorAll('.dd .sub a').forEach((a) => a.addEventListener('click', () => { const d = a.closest('.dd'); d.classList.add('fecha'); a.blur(); d.addEventListener('mouseleave', () => d.classList.remove('fecha'), { once: true }) }))
+carregar().then(rota)
 </script>
 </body>
 </html>
