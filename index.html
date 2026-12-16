@@ -457,7 +457,7 @@ const TIPOS_KIT = {
   splitao: { ico: 'self', v: 'v5', d: 'Galpões, indústrias e grandes áreas.' },
 }
 let kits = [], kTipos = {}, kTipo = '', kf = { marcas: new Set(), btus: new Set(), ciclo: '', wifi: false, pmin: null, pmax: null }
-const kNome = (k) => `${['splitao', 'multi-split'].includes(k.tipo) ? '' : k.tipo_nome + ' '}${k.marca} ${k.linha} ${Number(k.btu).toLocaleString('pt-BR')} BTUs`
+const kNome = (k) => `${['splitao', 'multi-split'].includes(k.tipo) ? '' : k.tipo_nome + ' '}${k.marca} ${k.linha} ${k.config ? k.config + (k.tipo === 'splitao' ? '' : ' BTUs') : Number(k.btu).toLocaleString('pt-BR') + ' BTUs'}`
 const kMsg = (k) => `Olá! Quero o kit instalado ${k.sku} – ${kNome(k)} (${k.a_partir_de ? 'a partir de ' : ''}${brl(k.preco_kit)}). Meu bairro/CEP: `
 const kVis = (k) => k.foto ? `<img loading="lazy" src="${esc(k.foto)}" alt="${esc(kNome(k))}">` : ICO[TIPOS_KIT[k.tipo]?.ico] || ''
 const kSpecs = (k) => [['❄', k.ciclo === 'quente e frio' ? 'Quente e frio' : 'Frio'], ['⚡', k.tensao], k.inverter && ['⇄', 'Inverter'], k.wifi && ['◉', 'Wi-Fi'], k.evaporadoras && ['▦', `${k.evaporadoras} ambientes`]].filter(Boolean)

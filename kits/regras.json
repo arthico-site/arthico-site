@@ -8,7 +8,7 @@
   "hi-wall":     { "faixas": [ { "ate_btu": 12000, "preco": 650 }, { "ate_btu": 24000, "preco": 850 }, { "ate_btu": null, "preco": 1100 } ] },
   "piso-teto":   { "faixas": [ { "ate_btu": 36000, "preco": 1300 }, { "ate_btu": 60000, "preco": 1700 }, { "ate_btu": null, "preco": 2100 } ] },
   "cassete":     { "faixas": [ { "ate_btu": 24000, "preco": 1500 }, { "ate_btu": 48000, "preco": 1900 }, { "ate_btu": null, "preco": 2300 } ] },
-  "duto":        { "faixas": [ { "ate_btu": 36000, "preco": 1900 }, { "ate_btu": 60000, "preco": 2500 }, { "ate_btu": null, "preco": 2900 } ] },
+  "duto":        { "faixas": [ { "ate_btu": 36000, "preco": 1900 }, { "ate_btu": 60000, "preco": 2500 }, { "ate_btu": null, "preco": 2900 } ], "a_partir_de": true },
   "multi-split": { "base": 600, "por_evaporadora": 650 },
   "splitao":     { "por_tr": 550, "a_partir_de": true }
  }
