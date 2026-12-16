@@ -1,0 +1,29 @@
+-- Importa o estoque atual do site (20 itens vindos da Globe, com os preços de pesquisa de mercado −15%).
+-- Itens com preço já entram publicados no site; os sem preço ficam ocultos até você colocar o preço.
+-- Não duplica: itens com o mesmo código são ignorados.
+insert into equipamentos (codigo, tipo, titulo, marca, modelo, capacidade_btu, fluido, alimentacao, peso_kg, condicao, estado, preco, publicado, origem, origem_ref, fotos)
+values
+  ('EQ-0001', 'self_contained', 'Self-contained Carrier 60.000 BTU/h', 'Carrier', '40BZB16226TP', 60000, 'R-407C', '220 V, trifásico, 60 Hz', 355, 'usado', 'nao_testado', 3800, true, 'globe', 'EQ-0001', array['/fotos/EQ-0001-1.jpg','/fotos/EQ-0001-2.jpg']::text[]),
+  ('EQ-0002', 'condensadora', 'Condensadora Elgin 60.000 BTU/h', 'Elgin', 'KEQF60B2NA', 60000, 'R-410A', '220 V, trifásico, 60 Hz', 98, 'usado', 'nao_testado', 1700, true, 'globe', 'EQ-0002', array['/fotos/EQ-0002-1.jpg','/fotos/EQ-0002-2.jpg']::text[]),
+  ('EQ-0003', 'condensadora', 'Condensadora Elgin 60.000 BTU/h', 'Elgin', 'KEQF60B2NA', 60000, 'R-410A', '220 V, trifásico, 60 Hz', 98, 'usado', 'nao_testado', 1700, true, 'globe', 'EQ-0003', array['/fotos/EQ-0003-1.jpg','/fotos/EQ-0003-2.jpg']::text[]),
+  ('EQ-0004', 'self_contained', 'Self-contained Carrier 40BVA (módulo evaporador) 15 TR', 'Carrier', '40BVA16236VH', null, null, '220/380 V, trifásico, 60 Hz', 125, 'usado', 'nao_testado', 5100, true, 'globe', 'EQ-0004', array['/fotos/EQ-0004-1.jpg','/fotos/EQ-0004-2.jpg']::text[]),
+  ('EQ-0005', 'split_piso_teto', 'Split piso-teto Midea 36.000 BTU/h', 'Midea', '42ZQVF36M5C', 36000, 'R-32', '220 V, monofásico, 60 Hz', 28.7, 'usado', 'nao_testado', 2550, true, 'globe', 'EQ-0005', array['/fotos/EQ-0005-1.jpg','/fotos/EQ-0005-2.jpg']::text[]),
+  ('EQ-0006', 'condensadora', 'Condensadora Carrier 24.000 BTU/h', 'Carrier', '38KCK024515MC', 24000, 'R-410A', '220 V, monofásico, 60 Hz', 38, 'usado', 'nao_testado', 700, true, 'globe', 'EQ-0006', array['/fotos/EQ-0006-1.jpg','/fotos/EQ-0006-2.jpg']::text[]),
+  ('EQ-0007', 'condensadora', 'Condensadora Carrier 24.000 BTU/h', 'Carrier', '38KCK024515MC', 24000, 'R-410A', '220 V, monofásico, 60 Hz', 38, 'usado', 'nao_testado', 700, true, 'globe', 'EQ-0007', array['/fotos/EQ-0007-1.jpg','/fotos/EQ-0007-2.jpg']::text[]),
+  ('EQ-0008', 'condensadora', 'Condensadora Carrier 36.000 BTU/h', 'Carrier', '38CCVB36515MC', 36000, 'R-410A', '220 V, monofásico, 60 Hz', 42, 'usado', 'nao_testado', 1300, true, 'globe', 'EQ-0008', array['/fotos/EQ-0008-1.jpg','/fotos/EQ-0008-2.jpg']::text[]),
+  ('EQ-0009', 'condensadora', 'Condensadora Trane 18.000 BTU/h', 'Trane', '4TXK1618A1', 18000, 'R-410A', '220 V, monofásico, 60 Hz', 13.5, 'usado', 'nao_testado', 600, true, 'globe', 'EQ-0009', array['/fotos/EQ-0009-1.jpg','/fotos/EQ-0009-2.jpg']::text[]),
+  ('EQ-0010', 'split_hiwall', 'Split hi-wall Agratto 18.000 BTU/h', 'Agratto', 'LCST18FI-02I', 18000, 'R-32', '220 V, monofásico, 60 Hz', 10.2, 'usado', 'nao_testado', 1950, true, 'globe', 'EQ-0010', array['/fotos/EQ-0010-1.jpg']::text[]),
+  ('EQ-0011', 'split_hiwall', 'Split hi-wall Trane 12.000 BTU/h', 'Trane', '4MYW1612D100BAR', 12000, 'R-410A', '220 V, monofásico, 60 Hz', 9.3, 'usado', 'nao_testado', 1350, true, 'globe', 'EQ-0011', array['/fotos/EQ-0011-1.jpg','/fotos/EQ-0011-2.jpg']::text[]),
+  ('EQ-0012', 'split_hiwall', 'Split hi-wall Trane 18.000 BTU/h', 'Trane', '4MYW1618D100BAR', 18000, 'R-410A', '220 V, monofásico, 60 Hz', null, 'usado', 'nao_testado', 1700, true, 'globe', 'EQ-0012', array['/fotos/EQ-0012-1.jpg','/fotos/EQ-0012-2.jpg']::text[]),
+  ('EQ-0013', 'split_hiwall', 'Split hi-wall Trane 12.000 BTU/h', 'Trane', '4MYW1612D100BAR', 12000, 'R-410A', '220 V, monofásico, 60 Hz', 9.3, 'usado', 'nao_testado', 2000, true, 'globe', 'EQ-0013', array['/fotos/EQ-0013-1.jpg','/fotos/EQ-0013-2.jpg']::text[]),
+  ('EQ-0014', 'split_hiwall', 'Split hi-wall Midea 18.000 BTU/h', 'Midea', '42MFCB18M5', 18000, 'R-410A', '220 V, monofásico, 60 Hz', null, 'usado', 'nao_testado', 3000, true, 'globe', 'EQ-0014', array['/fotos/EQ-0014-1.jpg','/fotos/EQ-0014-2.jpg']::text[]),
+  ('EQ-0015', 'split_piso_teto', 'Split piso-teto Carrier 36.000 BTU/h', 'Carrier', '42XQL36C5', 36000, 'R-410A', '220 V', 30.7, 'usado', 'nao_testado', 1300, true, 'globe', 'EQ-0015', array['/fotos/EQ-0015-1.jpg']::text[]),
+  ('EQ-0016', 'condensadora', 'Condensadora Midea 18.000 BTU/h', 'Midea', '38KCV18M5', 18000, 'R-410A', '220 V', 26.9, 'usado', 'nao_testado', 600, true, 'globe', 'EQ-0016', array['/fotos/EQ-0016-1.jpg','/fotos/EQ-0016-2.jpg']::text[]),
+  ('EQ-0017', 'condensadora', 'Condensadora Midea 18.000 BTU/h', 'Midea', '38KCV18M5', 18000, 'R-410A', '220 V', 26.9, 'usado', 'nao_testado', 600, true, 'globe', 'EQ-0017', array['/fotos/EQ-0017-1.jpg','/fotos/EQ-0017-2.jpg']::text[]),
+  ('EQ-0018', 'conjunto', 'Conjunto Trane Self Contained 15 TR (SP-01 e SP-02)', 'Trane', 'DXSA1530D32P00BFC / DXVA1530Q00P00BFC / DXVA153QA00P00BFC', 180000, 'R-22', '220 V, trifásica, 60 Hz', null, 'usado', 'nao_testado', 8500, true, 'globe', 'EQ-0018', array['/fotos/EQ-0018-1.jpg','/fotos/EQ-0018-2.jpg','/fotos/EQ-0018-3.jpg']::text[]),
+  ('EQ-0019', 'split_piso_teto', 'Piso-Teto Hitachi PrimAiry 36.000 BTU/h, só frio, 220 V', 'Hitachi', 'RAP36F3L', 36000, 'R-410A', '220 V, monofásica, 60 Hz', 51, 'usado', 'nao_testado', 5000, true, 'globe', 'EQ-0019', array['/fotos/EQ-0019-1.jpg']::text[]),
+  ('EQ-0020', 'split_piso_teto', 'Condensadora Fujitsu Inverter 23.000 BTU/h, quente/frio, 220 V', 'Fujitsu', 'AOBG24LBCB', 23000, 'R-410A', '220 V, monofásica, 60 Hz', 42, 'usado', 'nao_testado', 5000, true, 'globe', 'EQ-0020', array['/fotos/EQ-0020-1.jpg']::text[])
+on conflict (codigo) do nothing;
+
+-- O próximo item cadastrado continua a numeração (EQ-0021, EQ-0022...)
+select setval('equipamentos_codigo', greatest((select max(substring(codigo from 4)::int) from equipamentos where codigo ~ '^EQ-[0-9]+$'), 1));
