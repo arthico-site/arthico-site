@@ -11,6 +11,29 @@ P = [
        ('Quantos metros quadrados 12.000 BTUs refrigeram?','Cerca de 15 a 20 m² em condições normais. Com sol da tarde, muitas pessoas ou cozinha, a área atendida diminui.'),
        ('Comprar mais BTUs do que preciso é ruim?','Um aparelho muito grande liga e desliga demais e controla pior a umidade. Muito pequeno, fica ligado no máximo o tempo todo e não gela. Escolha o tamanho mais próximo acima do cálculo.'),
        ('Inverter vale a pena?','Sim, para quem usa o ar várias horas por dia. O inverter ajusta a velocidade do compressor e gasta menos energia do que o convencional.')]),
+ dict(slug='quanto-custa-instalar-ar-condicionado', tipo=None, corpo='instalar', titulo='Quanto custa instalar ar-condicionado em São Paulo? | Arthico',
+  desc='Entenda o que muda o preço da instalação de ar-condicionado em São Paulo e veja kits com aparelho novo e instalação num preço só. Orçamento pelo WhatsApp.',
+  h1='Quanto custa instalar ar-condicionado em São Paulo', curto='Quanto custa instalar',
+  intro='O preço da instalação depende do tipo e da capacidade do aparelho, da distância entre as unidades, da parte elétrica e do acesso. Veja o que considerar e como ter o valor fechado antes de comprar.',
+  faq=[('A instalação padrão inclui o quê?','Mão de obra, suporte da condensadora, tubulação de cobre e cabos até a metragem padrão, dreno e teste de funcionamento. O que passar disso é combinado antes, no orçamento.'),
+       ('Quanto tempo leva para instalar?','Um split hi-wall costuma ser instalado no mesmo dia. Piso-teto, cassete, duto e multi split podem levar mais, dependendo da obra.')]),
+ dict(slug='inverter-ou-convencional', tipo=None, corpo='inverter', titulo='Ar-condicionado inverter ou convencional: quanto economiza na conta de luz? | Arthico',
+  desc='Simule quanto o ar-condicionado inverter economiza na conta de luz em relação ao convencional e veja quando vale a pena trocar.',
+  h1='Inverter ou convencional: quanto economiza na conta de luz', curto='Inverter ou convencional',
+  intro='Coloque a capacidade do aparelho, quantas horas por dia você usa e a tarifa da sua conta. O simulador mostra quanto cada tipo gasta por mês e quanto o inverter economiza por ano.',
+  faq=[('O inverter gela mais rápido?','Ele chega na temperatura com o compressor em alta e depois reduz a velocidade. Na prática, gela tão rápido quanto o convencional e mantém a temperatura mais estável.'),
+       ('Posso deixar o inverter ligado o dia todo?','Pode. Ele foi feito para trabalhar de forma contínua em baixa rotação, que é quando mais economiza.')]),
+ dict(slug='qual-ar-condicionado-escolher', tipo=None, corpo='tipos', titulo='Qual ar-condicionado escolher: split, piso-teto, cassete, duto ou multi split? | Arthico',
+  desc='Compare os tipos de ar-condicionado (hi-wall, piso-teto, cassete, duto, multi split e splitão) e descubra qual é o ideal para sua casa ou empresa.',
+  h1='Qual ar-condicionado escolher para cada espaço', curto='Qual tipo escolher',
+  intro='Hi-wall, piso-teto, cassete, duto, multi split ou splitão: cada tipo serve melhor para um espaço. Veja a comparação e escolha com segurança.',
+  faq=[('Qual o ar-condicionado mais econômico?','Em geral, o split inverter com selo A do Procel. O tipo importa menos do que o tamanho certo e a tecnologia inverter.')]),
+ dict(slug='limpeza-manutencao-ar-condicionado', tipo=None, corpo='limpeza', titulo='Limpeza e manutenção de ar-condicionado: de quanto em quanto tempo? | Arthico',
+  desc='Saiba de quanto em quanto tempo limpar o filtro, higienizar e revisar o ar-condicionado, os sinais de que precisa de manutenção e o que é PMOC. Atendimento em São Paulo.',
+  h1='Limpeza e manutenção de ar-condicionado: o guia completo', curto='Limpeza e manutenção',
+  intro='Ar-condicionado limpo gela melhor, gasta menos energia e faz bem à saúde. Veja a frequência de cada cuidado e quando chamar um técnico.',
+  faq=[('Posso limpar o ar-condicionado sozinho?','A limpeza dos filtros, sim. A higienização interna e a revisão de gás e parte elétrica devem ser feitas por técnico, para não danificar o aparelho.'),
+       ('A Arthico faz manutenção em São Paulo?','Sim, em casas e empresas, incluindo PMOC. Peça o orçamento pelo WhatsApp.')]),
  dict(slug='ar-condicionado-usado-sao-paulo', tipo='', titulo='Ar-condicionado usado em São Paulo com preço abaixo do mercado',
   desc='Ar-condicionado usado em São Paulo: splits, piso-teto, condensadoras e self contained com preço abaixo do mercado. Retirada no Jardim Consórcio, zona sul. WhatsApp (11) 5614-4306.',
   h1='Ar-condicionado usado em São Paulo', curto='Ar-condicionado usado',
@@ -139,6 +162,80 @@ CSS_CALC = """.calc .com{border:1px solid var(--line);border-radius:16px;padding
 .calc .acoes{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0 0}.calc .nota{font-size:13.5px;color:var(--muted)}.calc .dica{background:#e8f4ff}
 """
 
+CORPO = {}
+CORPO['instalar'] = """<section><div class="wrap texto">
+<h2>O que entra no preço da instalação</h2>
+<p>O valor de instalar um ar-condicionado muda bastante de um lugar para outro. Antes de comparar orçamentos, veja o que está incluso em cada um:</p>
+<ul><li><b>Capacidade do aparelho</b>: quanto maior o BTU, mais pesada a condensadora e mais grossa a tubulação.</li>
+<li><b>Tipo de ar-condicionado</b>: hi-wall é o mais simples; piso-teto, cassete, duto e multi split exigem mais trabalho e material.</li>
+<li><b>Distância entre as unidades</b>: a instalação padrão costuma prever alguns metros de tubulação. Metros extras são cobrados à parte.</li>
+<li><b>Ponto elétrico e dreno</b>: se não houver tomada ou disjuntor próprio, ou se o dreno precisar de bomba, o custo sobe.</li>
+<li><b>Acesso</b>: condensadora em fachada alta, telhado ou sem acesso fácil pode exigir andaime ou equipamento de altura.</li>
+<li><b>Acabamento</b>: canaleta, embutir tubulação na parede e suporte da condensadora.</li></ul>
+<h2>Kit instalado: aparelho e instalação num preço só</h2>
+<p>Na Arthico, o <b>kit instalado</b> já inclui o aparelho novo, o frete e a instalação padrão em São Paulo. Assim você sabe o total antes de fechar e não tem surpresa. <a href="/#kits">Veja os kits e os preços</a> ou <a href="/calculadora-btu/">calcule a capacidade certa para o seu cômodo</a>.</p>
+<h2>Já tem o aparelho?</h2>
+<p>Também instalamos aparelhos comprados em outro lugar. Mande pelo WhatsApp o modelo, a foto do local onde vai a evaporadora e da área da condensadora, e a distância aproximada entre elas. Respondemos com o orçamento fechado.</p>
+</div></section>"""
+CORPO['inverter'] = """<section><div class="wrap texto">
+<h2>Simule a sua conta de luz</h2>
+<div class="sim">
+<label>Capacidade do aparelho<select id="s-btu"><option>9000</option><option selected>12000</option><option>18000</option><option>24000</option><option>30000</option></select></label>
+<label>Horas de uso por dia<input id="s-h" type="number" min="1" max="24" value="8"></label>
+<label>Dias de uso por mês<input id="s-d" type="number" min="1" max="31" value="22"></label>
+<label>Tarifa (R$ por kWh, veja na sua conta)<input id="s-t" type="number" min="0.1" step="0.01" value="0.95"></label>
+</div>
+<div class="simres" id="s-res"></div>
+<p class="nota">Estimativa: aparelho convencional com eficiência de cerca de 10 BTU por watt-hora, compressor ligado 75% do tempo, e inverter consumindo 40% menos. O gasto real depende do modelo, da temperatura escolhida, do isolamento do ambiente e do clima.</p>
+<h2>Por que o inverter gasta menos</h2>
+<p>O ar-condicionado convencional liga o compressor na potência máxima, desliga quando chega na temperatura e liga de novo quando esquenta. O inverter ajusta a velocidade do compressor e fica funcionando devagar, mantendo a temperatura estável. Sem os picos de partida, o consumo cai e o ambiente fica mais confortável e silencioso.</p>
+<h2>Quando o inverter vale a pena</h2>
+<p>Para quem usa o ar várias horas por dia, como em quarto todas as noites, home office ou comércio, a economia paga a diferença de preço com o tempo. Para uso raro, alguns dias por ano, o convencional pode ser suficiente. Todos os nossos <a href="/#kits/hi-wall">kits Hi-Wall</a> são inverter.</p>
+</div></section>
+<script>
+const brl = (v) => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })
+function sim() {
+  const g = (id) => parseFloat(document.getElementById(id).value) || 0
+  const kwhConv = g('s-btu') / 10 / 1000 * g('s-h') * g('s-d') * 0.75, kwhInv = kwhConv * 0.6, t = g('s-t')
+  document.getElementById('s-res').innerHTML = `<div><small>Convencional</small><b>${brl(kwhConv * t)}</b><span>${Math.round(kwhConv)} kWh por mês</span></div><div class="inv"><small>Inverter</small><b>${brl(kwhInv * t)}</b><span>${Math.round(kwhInv)} kWh por mês</span></div><div><small>Economia por ano</small><b>${brl((kwhConv - kwhInv) * t * 12)}</b><span>com esse uso</span></div>`
+}
+document.querySelectorAll('.sim input, .sim select').forEach((e) => e.addEventListener('input', sim)); sim()
+</script>"""
+CORPO['tipos'] = """<section><div class="wrap texto">
+<p class="lead">Use a tabela para ver qual tipo combina com o seu espaço. Na dúvida, <a href="/calculadora-btu/">calcule os BTUs</a> e fale com a gente pelo WhatsApp.</p>
+<div class="tab"><table><thead><tr><th>Tipo</th><th>Indicado para</th><th>Capacidades comuns</th><th>Pontos de atenção</th></tr></thead><tbody>
+<tr><td><a href="/#kits/hi-wall">Split Hi-Wall</a></td><td>Quartos, salas, escritórios pequenos</td><td>9.000 a 30.000 BTU/h</td><td>O mais barato e simples de instalar.</td></tr>
+<tr><td><a href="/#kits/piso-teto">Split Piso Teto</a></td><td>Salas grandes, lojas, restaurantes</td><td>30.000 a 60.000 BTU/h</td><td>Joga o ar longe; fica aparente no teto ou na parede.</td></tr>
+<tr><td><a href="/#kits/cassete">Split Cassete</a></td><td>Lojas, consultórios, escritórios com forro</td><td>18.000 a 60.000 BTU/h</td><td>Precisa de forro; distribui o ar para 4 lados e fica discreto.</td></tr>
+<tr><td><a href="/#kits/duto">Split Duto</a></td><td>Casas e escritórios com forro que querem o aparelho escondido</td><td>18.000 a 60.000 BTU/h</td><td>Atende mais de um ambiente com grelhas; precisa de projeto.</td></tr>
+<tr><td><a href="/#kits/multi-split">Multi Split</a></td><td>Apartamentos com pouco espaço para condensadoras</td><td>2 a 4 cômodos numa só condensadora</td><td>Uma condensadora só; investimento inicial maior.</td></tr>
+<tr><td><a href="/#kits/splitao">Splitão</a></td><td>Grandes áreas comerciais e industriais</td><td>60.000 BTU/h ou mais</td><td>Exige avaliação técnica e plano de manutenção.</td></tr>
+</tbody></table></div>
+<h2>Split ou piso-teto?</h2><p>Até uns 30.000 BTU/h, o hi-wall resolve com custo menor. Acima disso, ou em ambientes compridos e com pé-direito alto, o piso-teto leva o ar mais longe e distribui melhor.</p>
+<h2>Multi split vale a pena?</h2><p>Vale quando o prédio não permite várias condensadoras na fachada ou quando falta espaço na área técnica. Se cada cômodo pode ter a sua condensadora, vários hi-wall costumam sair mais em conta.</p>
+</div></section>"""
+CORPO['limpeza'] = """<section><div class="wrap texto">
+<h2>De quanto em quanto tempo fazer</h2>
+<div class="tab"><table><thead><tr><th>O que fazer</th><th>Frequência</th><th>Quem faz</th></tr></thead><tbody>
+<tr><td>Lavar os filtros da evaporadora</td><td>A cada 15 a 30 dias de uso</td><td>Você mesmo: tire, lave com água e sabão neutro, deixe secar e recoloque.</td></tr>
+<tr><td>Higienização completa (serpentina, bandeja, turbina)</td><td>A cada 6 meses em casa; com mais frequência em comércio</td><td>Técnico</td></tr>
+<tr><td>Revisão da condensadora, gás e parte elétrica</td><td>1 vez por ano</td><td>Técnico</td></tr>
+<tr><td>PMOC (Plano de Manutenção, Operação e Controle)</td><td>Obrigatório em ambientes de uso coletivo climatizados</td><td>Empresa com responsável técnico</td></tr>
+</tbody></table></div>
+<h2>Sinais de que precisa de manutenção</h2>
+<ul><li>Cheiro de mofo ou de "guardado" ao ligar.</li><li>Pingando água dentro do ambiente.</li><li>Demora para gelar ou não gela mais como antes.</li><li>Barulho diferente, gelo na tubulação ou conta de luz subindo.</li></ul>
+<h2>Por que vale a pena</h2>
+<p>Filtro e serpentina sujos fazem o aparelho trabalhar mais, gastar mais energia e espalhar fungos e bactérias pelo ar. A manutenção em dia aumenta a vida útil do equipamento e evita consertos caros.</p>
+<h2>PMOC para empresas</h2>
+<p>Pela Lei 13.589/2018, edifícios de uso público e coletivo com ar-condicionado precisam manter um PMOC. A Arthico faz o plano e a manutenção para lojas, escritórios, clínicas e condomínios em São Paulo.</p>
+</div></section>"""
+CSS_TEXTO = """.texto{max-width:860px}.texto h2{margin-top:34px}.texto ul{padding-left:20px}.texto li{margin:6px 0}.lead{font-size:18px}
+.tab{overflow-x:auto}.tab table{border-collapse:collapse;width:100%;font-size:15px}.tab th,.tab td{border-bottom:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}.tab th{background:var(--bg)}
+.sim{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px;margin:10px 0 18px}.sim label{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--muted)}.sim input,.sim select{font:inherit;font-size:15px;padding:9px 10px;border:1px solid var(--line);border-radius:10px;color:var(--ink)}
+.simres{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.simres div{background:var(--bg);border-radius:14px;padding:16px}.simres .inv{background:#e7f7ee}.simres small{display:block;color:var(--muted)}.simres b{display:block;font-size:26px}.simres span{font-size:13.5px;color:var(--muted)}
+.nota{font-size:13.5px;color:var(--muted)}@media(max-width:700px){.simres{grid-template-columns:1fr}}
+"""
+
 WA = '551156144306'
 def pagina(p):
     url = f'{BASE}/{p["slug"]}/'
@@ -147,7 +244,7 @@ def pagina(p):
     bc = json.dumps({"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
         {"@type":"ListItem","position":1,"name":"Início","item":BASE+"/"},{"@type":"ListItem","position":2,"name":p['curto'],"item":url}]}, ensure_ascii=False)
     msg = f'Olá! Vim pela página "{p["curto"]}" do site da Arthico.'
-    estoque = (CALC if p.get('extra') == 'CALC' else '') if p['tipo'] is None else f'''<section><div class="wrap"><h2>{html.escape(p["curto"])} à pronta entrega</h2><p id="status">Carregando o estoque…</p><div class="grid" id="lista"></div>
+    estoque = (CALC if p.get('extra') == 'CALC' else CORPO.get(p.get('corpo'), '')) if p['tipo'] is None else f'''<section><div class="wrap"><h2>{html.escape(p["curto"])} à pronta entrega</h2><p id="status">Carregando o estoque…</p><div class="grid" id="lista"></div>
 <p style="margin-top:22px"><a class="btn line" href="/#usados">Ver todo o estoque com filtros</a></p></div></section>
 <script>
 const TIPO = {json.dumps(p["tipo"], ensure_ascii=False)}, W = '{WA}'
@@ -176,7 +273,7 @@ const brl = (v) => v.toLocaleString('pt-BR', {{ style: 'currency', currency: 'BR
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 <script type="application/ld+json">{bc}</script>
-<style>{CSS}{CSS_CALC if p.get('extra') == 'CALC' else ''}</style>
+<style>{CSS}{CSS_CALC if p.get('extra') == 'CALC' else ''}{CSS_TEXTO if p.get('corpo') else ''}</style>
 </head>
 <body>
 <!-- Página gerada por scripts/paginas.py: edite o script, não este arquivo. -->
