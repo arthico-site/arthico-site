@@ -7,3 +7,10 @@
   for = "/fotos/*"
   [headers.values]
     Cache-Control = "public, max-age=86400"
+
+# Painel administrativo: fora do Google e sempre na versão mais nova
+[[headers]]
+  for = "/admin/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+    Cache-Control = "no-cache"
