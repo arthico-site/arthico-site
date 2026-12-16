@@ -105,7 +105,7 @@
    "inverter": true,
    "wifi": false,
    "preco_kit": 13150,
-   "foto": null
+   "foto": "/fotos/kits/KIT-CS-001.jpg"
   },
   {
    "sku": "KIT-PT-002",
@@ -131,7 +131,7 @@
    "inverter": true,
    "wifi": true,
    "preco_kit": 17150,
-   "foto": null
+   "foto": "/fotos/kits/KIT-CS-002.jpg"
   }
  ]
 }
