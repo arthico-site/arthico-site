@@ -3,6 +3,14 @@ root = sys.argv[1]
 BASE = 'https://arthico.com.br'
 MAPS = 'https://www.google.com/maps/search/?api=1&amp;query=Rua+Pl%C3%A1cido+Nunes+Vieira+102+S%C3%A3o+Paulo+04436-040'
 P = [
+ dict(slug='calculadora-btu', tipo=None, extra='CALC', titulo='Calculadora de BTU: quantos BTUs preciso para cada cômodo? | Arthico',
+  desc='Calcule grátis quantos BTUs de ar-condicionado você precisa para quarto, sala, escritório ou loja. Veja o aparelho recomendado e o kit instalado em São Paulo.',
+  h1='Calculadora de BTU: qual ar-condicionado comprar para cada cômodo', curto='Calculadora de BTU',
+  intro='Coloque as medidas de cada cômodo, quantas pessoas ficam nele e se bate sol da tarde. A calculadora mostra quantos BTUs você precisa, o tamanho de aparelho certo e o kit com instalação que atende.',
+  faq=[('Quantos BTUs para um quarto de 12 m²?','Em geral, 9.000 BTU/h atendem um quarto de até 12 m² com 1 ou 2 pessoas e sem sol da tarde. Com sol da tarde ou mais aparelhos ligados, o ideal é 12.000 BTU/h.'),
+       ('Quantos metros quadrados 12.000 BTUs refrigeram?','Cerca de 15 a 20 m² em condições normais. Com sol da tarde, muitas pessoas ou cozinha, a área atendida diminui.'),
+       ('Comprar mais BTUs do que preciso é ruim?','Um aparelho muito grande liga e desliga demais e controla pior a umidade. Muito pequeno, fica ligado no máximo o tempo todo e não gela. Escolha o tamanho mais próximo acima do cálculo.'),
+       ('Inverter vale a pena?','Sim, para quem usa o ar várias horas por dia. O inverter ajusta a velocidade do compressor e gasta menos energia do que o convencional.')]),
  dict(slug='ar-condicionado-usado-sao-paulo', tipo='', titulo='Ar-condicionado usado em São Paulo com preço abaixo do mercado',
   desc='Ar-condicionado usado em São Paulo: splits, piso-teto, condensadoras e self contained com preço abaixo do mercado. Retirada no Jardim Consórcio, zona sul. WhatsApp (11) 5614-4306.',
   h1='Ar-condicionado usado em São Paulo', curto='Ar-condicionado usado',
@@ -60,6 +68,77 @@ section{padding:48px 0}h2{font-size:28px;margin:0 0 18px;letter-spacing:-.01em}
 .links{display:flex;flex-wrap:wrap;gap:10px}.links a{border:1px solid var(--line);border-radius:999px;padding:8px 14px;text-decoration:none;color:var(--ink)}
 footer{background:var(--bg);border-top:1px solid var(--line);padding:28px 0;font-size:14px;color:var(--muted)}footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}footer a{color:inherit}
 """
+
+CALC = """<section><div class="wrap calc">
+<div id="comodos"></div>
+<p><button class="btn line" type="button" id="add">+ Adicionar outro cômodo</button></p>
+<div id="res"></div>
+<p class="nota">Estimativa para ambientes com pé-direito de até 3 m: 600 BTU/h por m² (800 com sol da tarde), mais 600 por pessoa além da primeira e 600 por aparelho que esquenta (TV, computador, geladeira). Cozinhas ganham 20%. Para lojas, escritórios grandes ou pé-direito alto, peça uma avaliação técnica gratuita.</p>
+</div></section>
+<script>
+const W = '551156144306', TAM = [9000, 12000, 18000, 24000, 30000, 36000, 48000, 55000, 60000]
+const NOMES = { 'hi-wall': 'Split Hi-Wall', 'piso-teto': 'Split Piso Teto', cassete: 'Split Cassete', 'multi-split': 'Multi Split', splitao: 'Splitão', duto: 'Split Duto' }
+const brl = (v) => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 })
+const fmt = (v) => v.toLocaleString('pt-BR')
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]))
+let kits = []
+fetch('/api/kits').then((r) => r.ok ? r.json() : { kits: [] }).then((d) => { kits = d.kits || []; calcular() }).catch(() => {})
+let n = 0
+function comodo(nome) {
+  const i = ++n, el = document.createElement('fieldset'); el.className = 'com'; el.dataset.i = i
+  el.innerHTML = `<legend><input class="nome" value="${esc(nome || 'Cômodo ' + i)}" aria-label="Nome do cômodo"></legend>
+  <label>Tipo<select class="tipo"><option value="quarto">Quarto</option><option value="sala">Sala</option><option value="escritorio">Escritório</option><option value="cozinha">Cozinha</option><option value="loja">Loja / comércio</option></select></label>
+  <label>Largura (m)<input class="lar" type="number" min="1" step="0.1" inputmode="decimal" value="3"></label>
+  <label>Comprimento (m)<input class="com_" type="number" min="1" step="0.1" inputmode="decimal" value="4"></label>
+  <label>Pessoas<input class="pes" type="number" min="1" step="1" value="2"></label>
+  <label>Aparelhos que esquentam<input class="ele" type="number" min="0" step="1" value="1"></label>
+  <label>Sol<select class="sol"><option value="manha">Sem sol / sol da manhã</option><option value="tarde">Sol da tarde</option></select></label>
+  ${i > 1 ? '<button type="button" class="rm" aria-label="Remover cômodo">Remover</button>' : ''}`
+  document.getElementById('comodos').appendChild(el); calcular()
+}
+function btuDe(f) {
+  const v = (c) => Math.max(0, parseFloat(f.querySelector(c).value.replace(',', '.')) || 0)
+  const area = v('.lar') * v('.com_'), tipo = f.querySelector('.tipo').value
+  let b = area * (f.querySelector('.sol').value === 'tarde' ? 800 : 600) + Math.max(0, v('.pes') - 1) * 600 + v('.ele') * 600
+  if (tipo === 'cozinha') b *= 1.2
+  return { nome: f.querySelector('.nome').value, area, tipo, btu: Math.round(b), tam: TAM.find((t) => t >= b) || null }
+}
+function sugestao(c) {
+  if (!c.tam) return { tipo: 'splitao', txt: 'Acima de 60.000 BTU/h: o ideal é splitão ou mais de um aparelho. Fazemos a avaliação técnica sem custo.' }
+  if (c.tam <= 30000) return { tipo: 'hi-wall', txt: `Um Split Hi-Wall de ${fmt(c.tam)} BTU/h atende bem este cômodo.` }
+  return { tipo: c.tipo === 'loja' ? 'cassete' : 'piso-teto', txt: `Para ${fmt(c.tam)} BTU/h, o mais indicado é ${c.tipo === 'loja' ? 'cassete ou piso-teto' : 'piso-teto ou cassete'}.` }
+}
+function kitsPara(tipo, btu) {
+  const l = kits.filter((k) => k.tipo === tipo && (!btu || k.btu >= btu)).sort((a, b) => a.btu - b.btu || a.preco_kit - b.preco_kit)
+  return l.filter((k) => k.btu === (l[0] && l[0].btu)).slice(0, 2)
+}
+function calcular() {
+  const cs = [...document.querySelectorAll('.com')].map(btuDe)
+  const html = cs.map((c) => {
+    const s = sugestao(c), ks = kitsPara(s.tipo, c.tam)
+    const msg = `Olá! Usei a calculadora do site. ${c.nome}: ${c.area.toFixed(1).replace('.', ',')} m², deu ${fmt(c.btu)} BTU/h. Quero um orçamento.`
+    return `<div class="r"><h3>${esc(c.nome)}</h3><p class="big">${c.area ? fmt(c.btu) + ' BTU/h' : '–'}<small>${c.area.toFixed(1).replace('.', ',')} m² · aparelho recomendado: <b>${c.tam ? fmt(c.tam) + ' BTU/h' : 'acima de 60.000 BTU/h'}</b></small></p><p>${s.txt}</p>
+    ${ks.map((k) => `<div class="kit">${k.foto ? `<img src="${esc(k.foto)}" alt="" loading="lazy">` : ''}<div><b>Kit instalado ${esc(NOMES[k.tipo] || k.tipo)} ${esc(k.marca)} ${fmt(k.btu)} BTU/h</b><small>${esc(k.linha || '')}${k.inverter ? ' · Inverter' : ''} · aparelho novo + instalação padrão</small><span>${k.a_partir_de ? 'a partir de ' : ''}${brl(k.preco_kit)}</span></div></div>`).join('')}
+    <p class="acoes"><a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/${W}?text=${encodeURIComponent(msg)}">Pedir orçamento no WhatsApp</a><a class="btn line" href="/#kits/${s.tipo}">Ver todos os kits ${esc(NOMES[s.tipo])}</a></p></div>`
+  }).join('')
+  const multi = cs.length >= 2 && cs.length <= 4 && cs.every((c) => c.tam && c.tam <= 18000)
+    ? `<div class="r dica"><b>Dica:</b> com ${cs.length} cômodos pequenos, um <b>Multi Split</b> usa uma só condensadora para todos. <a href="/#kits/multi-split">Ver kits Multi Split</a></div>` : ''
+  document.getElementById('res').innerHTML = html + multi
+}
+document.getElementById('comodos').addEventListener('input', calcular)
+document.getElementById('comodos').addEventListener('click', (e) => { if (e.target.classList.contains('rm')) { e.target.closest('.com').remove(); calcular() } })
+document.getElementById('add').onclick = () => comodo()
+comodo('Quarto')
+</script>"""
+CSS_CALC = """.calc .com{border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:0 0 14px;display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px;position:relative}
+.calc legend{padding:0 6px}.calc legend input{font:600 17px inherit;border:0;border-bottom:1px dashed var(--line);padding:2px 0;width:200px;color:var(--ink)}
+.calc label{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--muted)}.calc select,.calc input[type=number]{font:inherit;font-size:15px;padding:9px 10px;border:1px solid var(--line);border-radius:10px;color:var(--ink);background:#fff}
+.calc .rm{position:absolute;top:-12px;right:14px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:4px 12px;cursor:pointer;color:var(--muted)}
+.calc .r{background:var(--bg);border-radius:16px;padding:18px 20px;margin:14px 0}.calc .r h3{margin:0 0 4px}.calc .big{font-size:30px;font-weight:700;margin:0 0 8px;color:var(--brand)}.calc .big small{display:block;font-size:14px;font-weight:400;color:var(--muted)}
+.calc .kit{display:flex;gap:14px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px;margin:8px 0}.calc .kit img{width:84px;height:64px;object-fit:contain}.calc .kit small{display:block;color:var(--muted)}.calc .kit span{font-weight:700;font-size:18px}
+.calc .acoes{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0 0}.calc .nota{font-size:13.5px;color:var(--muted)}.calc .dica{background:#e8f4ff}
+"""
+
 WA = '551156144306'
 def pagina(p):
     url = f'{BASE}/{p["slug"]}/'
@@ -68,7 +147,7 @@ def pagina(p):
     bc = json.dumps({"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
         {"@type":"ListItem","position":1,"name":"Início","item":BASE+"/"},{"@type":"ListItem","position":2,"name":p['curto'],"item":url}]}, ensure_ascii=False)
     msg = f'Olá! Vim pela página "{p["curto"]}" do site da Arthico.'
-    estoque = '' if p['tipo'] is None else f'''<section><div class="wrap"><h2>{html.escape(p["curto"])} à pronta entrega</h2><p id="status">Carregando o estoque…</p><div class="grid" id="lista"></div>
+    estoque = (CALC if p.get('extra') == 'CALC' else '') if p['tipo'] is None else f'''<section><div class="wrap"><h2>{html.escape(p["curto"])} à pronta entrega</h2><p id="status">Carregando o estoque…</p><div class="grid" id="lista"></div>
 <p style="margin-top:22px"><a class="btn line" href="/#usados">Ver todo o estoque com filtros</a></p></div></section>
 <script>
 const TIPO = {json.dumps(p["tipo"], ensure_ascii=False)}, W = '{WA}'
@@ -97,7 +176,7 @@ const brl = (v) => v.toLocaleString('pt-BR', {{ style: 'currency', currency: 'BR
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 <script type="application/ld+json">{bc}</script>
-<style>{CSS}</style>
+<style>{CSS}{CSS_CALC if p.get('extra') == 'CALC' else ''}</style>
 </head>
 <body>
 <!-- Página gerada por scripts/paginas.py: edite o script, não este arquivo. -->
@@ -115,6 +194,7 @@ for p in P:
     os.makedirs(os.path.join(root, p['slug']), exist_ok=True)
     open(os.path.join(root, p['slug'], 'index.html'), 'w').write(pagina(p))
 urls = [('', '1.0', 'daily')] + [(p['slug'] + '/', '0.8', 'daily' if p['tipo'] is not None else 'monthly') for p in P]
+urls = [(u, '0.9' if u == 'calculadora-btu/' else pr, f) for u, pr, f in urls]
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(
     f'  <url>\n    <loc>{BASE}/{u}</loc>\n    <lastmod>2026-12-16</lastmod>\n    <changefreq>{f}</changefreq>\n    <priority>{pr}</priority>\n  </url>\n' for u, pr, f in urls) + '</urlset>\n'
 open(os.path.join(root, 'sitemap.xml'), 'w').write(sm)
