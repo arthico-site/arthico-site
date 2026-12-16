@@ -1,7 +1,8 @@
 // Kits "aparelho novo + instalação padrão" para o site: /api/kits
 // O preço do kit é calculado aqui, no servidor, para o custo do aparelho e a margem nunca chegarem ao navegador.
 // Preço do kit = custo × (1 + margem) + instalação padrão (por tipo e faixa de BTU), arredondado para cima.
-// Dados: kits/modelos.json (aparelhos e custo, virá da tabela da Denteck) e kits/regras.json (margem e instalação).
+// Dados: kits/modelos.json. Com "preco_kit" o preço vem pronto (calculado fora do repositório, que é público);
+// sem ele, usa "custo" + margem de kits/modelos.json (aparelhos e custo) e kits/regras.json (margem e instalação).
 // A pasta /kits não é servida pelo site (ver netlify.toml). Quando o Painel Arthico tiver a tabela de kits, esta função passa a ler de lá.
 import catalogo from '../../kits/modelos.json' with { type: 'json' }
 import regras from '../../kits/regras.json' with { type: 'json' }
@@ -23,10 +24,10 @@ export function precoKit(m, r = regras) {
 }
 
 export function montar(cat = catalogo, r = regras) {
-  const kits = (cat.modelos || []).filter((m) => Number(m.custo) > 0 && TIPOS[m.tipo]).map((m) => ({
+  const kits = (cat.modelos || []).filter((m) => (Number(m.preco_kit) > 0 || Number(m.custo) > 0) && TIPOS[m.tipo]).map((m) => ({
     sku: m.sku, tipo: m.tipo, tipo_nome: TIPOS[m.tipo], marca: m.marca, linha: m.linha, btu: m.btu, ciclo: m.ciclo, tensao: m.tensao,
     inverter: !!m.inverter, wifi: !!m.wifi, evaporadoras: m.evaporadoras || null, foto: m.foto || null,
-    preco_kit: precoKit(m, r), a_partir_de: !!r.instalacao?.[m.tipo]?.a_partir_de,
+    preco_kit: Number(m.preco_kit) > 0 ? Number(m.preco_kit) : precoKit(m, r), a_partir_de: !!r.instalacao?.[m.tipo]?.a_partir_de,
   }))
   return { atualizado_em: cat.atualizado_em, exemplo: cat.fonte === 'exemplo', tipos: TIPOS, kits }
 }
