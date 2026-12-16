@@ -26,7 +26,7 @@ export function precoKit(m, r = regras) {
 export function montar(cat = catalogo, r = regras) {
   const kits = (cat.modelos || []).filter((m) => (Number(m.preco_kit) > 0 || Number(m.custo) > 0) && TIPOS[m.tipo]).map((m) => ({
     sku: m.sku, tipo: m.tipo, tipo_nome: TIPOS[m.tipo], marca: m.marca, linha: m.linha, btu: m.btu, ciclo: m.ciclo, tensao: m.tensao,
-    inverter: !!m.inverter, wifi: !!m.wifi, evaporadoras: m.evaporadoras || null, foto: m.foto || null,
+    inverter: !!m.inverter, wifi: !!m.wifi, evaporadoras: m.evaporadoras || null, config: m.config || null, foto: m.foto || null,
     preco_kit: Number(m.preco_kit) > 0 ? Number(m.preco_kit) : precoKit(m, r), a_partir_de: !!r.instalacao?.[m.tipo]?.a_partir_de,
   }))
   return { atualizado_em: cat.atualizado_em, exemplo: cat.fonte === 'exemplo', tipos: TIPOS, kits }
