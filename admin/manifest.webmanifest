@@ -1,0 +1,10 @@
+{
+  "name": "Painel Arthico",
+  "short_name": "Arthico",
+  "start_url": "/admin/",
+  "scope": "/admin/",
+  "display": "standalone",
+  "background_color": "#f4f7fb",
+  "theme_color": "#0a2342",
+  "icons": [{ "src": "/favicon-192.png", "sizes": "192x192", "type": "image/png" }]
+}
