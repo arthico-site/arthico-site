@@ -14,7 +14,7 @@
    "inverter": true,
    "wifi": false,
    "preco_kit": 3770,
-   "foto": null
+   "foto": "/fotos/kits/KIT-HW-001.jpg"
   },
   {
    "sku": "KIT-HW-002",
@@ -27,7 +27,7 @@
    "inverter": true,
    "wifi": false,
    "preco_kit": 3770,
-   "foto": null
+   "foto": "/fotos/kits/KIT-HW-002.jpg"
   },
   {
    "sku": "KIT-HW-003",
@@ -40,7 +40,7 @@
    "inverter": true,
    "wifi": false,
    "preco_kit": 5470,
-   "foto": null
+   "foto": "/fotos/kits/KIT-HW-003.jpg"
   },
   {
    "sku": "KIT-HW-004",
@@ -53,7 +53,7 @@
    "inverter": true,
    "wifi": false,
    "preco_kit": 6520,
-   "foto": null
+   "foto": "/fotos/kits/KIT-HW-004.jpg"
   },
   {
    "sku": "KIT-HW-005",
@@ -66,7 +66,7 @@
    "inverter": true,
    "wifi": false,
    "preco_kit": 6620,
-   "foto": null
+   "foto": "/fotos/kits/KIT-HW-005.jpg"
   },
   {
    "sku": "KIT-HW-006",
@@ -79,7 +79,7 @@
    "inverter": true,
    "wifi": false,
    "preco_kit": 7420,
-   "foto": null
+   "foto": "/fotos/kits/KIT-HW-006.jpg"
   },
   {
    "sku": "KIT-PT-001",
@@ -92,7 +92,7 @@
    "inverter": true,
    "wifi": false,
    "preco_kit": 11150,
-   "foto": null
+   "foto": "/fotos/kits/KIT-PT-001.jpg"
   },
   {
    "sku": "KIT-CS-001",
@@ -118,7 +118,7 @@
    "inverter": true,
    "wifi": false,
    "preco_kit": 14150,
-   "foto": null
+   "foto": "/fotos/kits/KIT-PT-002.jpg"
   },
   {
    "sku": "KIT-CS-002",
