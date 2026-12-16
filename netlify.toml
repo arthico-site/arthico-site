@@ -3,6 +3,13 @@
   publish = "."
   functions = "netlify/functions"
 
+# Tabela de custo e margem dos kits: só a função /api/kits lê; o site não serve esses arquivos
+[[redirects]]
+  from = "/kits/*"
+  to = "/404"
+  status = 404
+  force = true
+
 [[headers]]
   for = "/fotos/*"
   [headers.values]
