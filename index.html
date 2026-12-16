@@ -465,7 +465,7 @@ const kSpecs = (k) => [['❄', k.ciclo === 'quente e frio' ? 'Quente e frio' : '
 function kHome() {
   $('k-tipos').innerHTML = Object.entries(kTipos).map(([t, nome]) => {
     const l = kits.filter((k) => k.tipo === t), c = TIPOS_KIT[t] || {}, min = l.length ? Math.min(...l.map((k) => k.preco_kit)) : 0
-    return `<article class="pc kt rev in"><div class="vis ${c.v}">${ICO[c.ico] || ''}<span class="tg">${l.length} modelo${l.length === 1 ? '' : 's'}</span><span class="tg tg2">Novo + instalação</span></div>
+    return `<article class="pc kt rev in"><div class="vis ${c.v}">${ICO[c.ico] || ''}<span class="tg">${l.length ? `${l.length} modelo${l.length === 1 ? '' : 's'}` : 'Sob consulta'}</span><span class="tg tg2">Novo + instalação</span></div>
       <div class="bd"><span class="k">Kit instalado</span><h3>${esc(nome)}</h3><span class="m">${c.d || ''}</span>
         <div class="pr">${min ? `<small class="ap">a partir de</small><b>${brl(min)}</b>` : 'Sob consulta'}<small>Aparelho novo + instalação padrão</small></div>
         <a class="btn pri" href="#kits/${t}">Ver modelos</a></div></article>`
@@ -497,6 +497,7 @@ function kLista() {
       <div class="preco"><small>Kit instalado${k.a_partir_de ? ', a partir de' : ''}</small><b>${brl(k.preco_kit)}</b><small>aparelho + instalação padrão</small></div>
       <a class="btn wa" target="_blank" rel="noopener" href="${wa(kMsg(k))}">Quero este kit · WhatsApp</a>
       <button class="btn ghost" data-sku="${esc(k.sku)}">O que está incluso</button></div></article>`).join('')
+    : !kits.some((k) => k.tipo === kTipo) ? `<div class="vazio" style="grid-column:1/-1"><b style="display:block;color:var(--ink);font-size:18px;margin-bottom:6px">${esc(kTipos[kTipo])} sob consulta</b>Montamos o kit com aparelho novo e instalação para o seu ambiente.<br><br><a class="btn wa" href="${wa(`Olá! Quero um orçamento de kit instalado ${kTipos[kTipo]}. Ambiente / capacidade: `)}" target="_blank" rel="noopener">Pedir orçamento pelo WhatsApp</a></div>`
     : `<div class="vazio" style="grid-column:1/-1">Nenhum modelo com esses filtros. <a href="${wa(`Olá! Procuro um ${kTipos[kTipo] || 'ar-condicionado'} que não encontrei no site.`)}" target="_blank" rel="noopener">Fale com a gente</a>.</div>`
 }
 
