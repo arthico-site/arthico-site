@@ -284,7 +284,7 @@ const brl = (v) => v.toLocaleString('pt-BR', {{ style: 'currency', currency: 'BR
 {estoque}
 <section style="background:var(--bg)"><div class="wrap faq"><h2>Perguntas frequentes</h2>{faq}</div></section>
 <section><div class="wrap"><h2>Veja também</h2><div class="links"><a href="/">Página inicial</a>{outros}</div></div></section>
-<footer><div class="wrap"><span>© Arthico Climatização</span><a href="{MAPS}" target="_blank" rel="noopener">Rua Plácido Nunes Vieira, 102 · Jardim Consórcio · São Paulo, SP · CEP 04436-040</a><span>Seg a sex, 8h30 às 17h · WhatsApp (11) 5614-4306</span><small style="flex-basis:100%;font-size:12.5px">Arthico Climatização é uma marca de Verum Comércio e Serviços LTDA · CNPJ 69.887.611/0001-08 · R. João Ferreira de Abreu, 83, Vila Arriete, São Paulo/SP, CEP 04445-140</small></div></footer>
+<footer><div class="wrap"><span>© Arthico Climatização</span><a href="{MAPS}" target="_blank" rel="noopener">Rua Plácido Nunes Vieira, 102 · Jardim Consórcio · São Paulo, SP · CEP 04436-040</a><span>Seg a sex, 8h30 às 17h · WhatsApp (11) 5614-4306</span><small style="flex-basis:100%;font-size:12.5px">Arthico Climatização é uma marca de Globe Construction Company LTDA · CNPJ 54.389.811/0001-55 · Av. Paulista, 1471, conj. 511, sala 02, Bela Vista, São Paulo/SP, CEP 01311-927</small></div></footer>
 </body>
 </html>
 '''
