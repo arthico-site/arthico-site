@@ -21,4 +21,12 @@ Vitrine dos equipamentos à venda, com botão de WhatsApp, e o **Painel Arthico*
 4. Preencha `admin/config.js` com o Project URL e a chave anon/publishable.
 5. Abra `https://arthico.com.br/admin`, toque em “Criar acesso”: o primeiro acesso vira dono.
 
-Publicado no Netlify a cada push na main.
+## Hospedagem
+Cloudflare Pages, a cada push na main (o Netlify fica como reserva até o DNS mudar).
+- Configuração do projeto na Cloudflare: build command `npm run build:cloudflare`, output directory `dist`, raiz do repositório.
+- `scripts/build-cloudflare.mjs` copia só os arquivos públicos para `dist/` (sem `kits/`, `supabase/`, `scripts/`, código das funções) e junta `cloudflare/_headers` e `cloudflare/404.html`.
+- Funções em `functions/` (`/api/estoque`, `/api/kits`, `/api/foto/:id`). Variáveis opcionais em Settings → Variables: `SUPABASE_URL`, `SUPABASE_KEY`, `ARKHON_API_URL`, `ARKHON_API_KEY`.
+- `functions/_middleware.js` manda www.arthico.com.br para https://arthico.com.br.
+- Testar local: `npm run build:cloudflare && npx wrangler pages dev dist`.
+
+As funções em `netlify/` continuam iguais enquanto o Netlify estiver no ar.
