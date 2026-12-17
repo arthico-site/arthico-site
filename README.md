@@ -27,6 +27,7 @@ Cloudflare Pages, a cada push na main (o Netlify fica como reserva até o DNS mu
 - `scripts/build-cloudflare.mjs` copia só os arquivos públicos para `dist/` (sem `kits/`, `supabase/`, `scripts/`, código das funções) e junta `cloudflare/_headers` e `cloudflare/404.html`.
 - Funções em `functions/` (`/api/estoque`, `/api/kits`, `/api/foto/:id`). Variáveis opcionais em Settings → Variables: `SUPABASE_URL`, `SUPABASE_KEY`, `ARKHON_API_URL`, `ARKHON_API_KEY`.
 - `functions/_middleware.js` manda www.arthico.com.br para https://arthico.com.br.
+- Alternativa sem Pages (painel novo da Cloudflare só oferece Workers): `wrangler.jsonc` + `worker.js` publicam o mesmo site como Worker com static assets. Build command `npm run build:cloudflare`, deploy command `npx wrangler deploy`.
 - Testar local: `npm run build:cloudflare && npx wrangler pages dev dist`.
 
 As funções em `netlify/` continuam iguais enquanto o Netlify estiver no ar.
