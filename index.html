@@ -117,6 +117,7 @@ nav.menu{display:flex;gap:26px;font-size:15px;align-items:center}nav.menu a{text
 .pc:hover{transform:translateY(-4px);box-shadow:0 24px 50px rgba(10,31,61,.12)}
 .pc .vis{aspect-ratio:16/10;position:relative;display:grid;place-items:center;overflow:hidden}
 .pc .vis svg{width:78%;height:auto}
+.pc .vis img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:48px 20px 8px;background:#fff}
 .pc .vis .tg{position:absolute;left:14px;top:14px;background:var(--brand);color:#fff;font-size:11.5px;font-weight:700;padding:5px 10px;border-radius:6px}
 .pc .vis .tg2{left:auto;right:14px;background:#e7f7ee;color:var(--ok)}
 .v1{background:linear-gradient(160deg,#eef6ff,#d7e9fb)}.v2{background:linear-gradient(160deg,#f2f5fa,#dde6f2)}.v3{background:linear-gradient(160deg,#e9f3fb,#cfe3f5)}.v4{background:linear-gradient(160deg,#eef3fb,#dbe7f7)}.v5{background:linear-gradient(160deg,#0f2c52,#0a2342)}.v6{background:linear-gradient(160deg,#123563,#0a2342)}
@@ -475,6 +476,9 @@ const TIPOS_KIT = {
   'multi-split': { ico: 'multi', v: 'v1', d: 'Vários ambientes com uma só condensadora.' },
   splitao: { ico: 'self', v: 'v5', d: 'Galpões, indústrias e grandes áreas.' },
 }
+// Foto real da capa de cada tipo (se faltar, usa a foto do primeiro kit do tipo; sem foto nenhuma, cai no desenho)
+const CAPA = { 'hi-wall': 'KIT-HW-003', 'piso-teto': 'KIT-PT-002', cassete: 'KIT-CS-001', duto: 'KIT-DT-001', 'multi-split': 'KIT-MS-005', splitao: 'KIT-SP-001' }
+const kCapa = (t, l, nome) => { const f = (l.find((k) => k.sku === CAPA[t] && k.foto) || l.find((k) => k.foto))?.foto; return f ? `<img loading="lazy" src="${esc(f)}" alt="${esc(nome)}: foto do aparelho">` : ICO[TIPOS_KIT[t]?.ico] || '' }
 let kits = [], kTipos = {}, kTipo = '', kf = { marcas: new Set(), btus: new Set(), ciclo: '', wifi: false, pmin: null, pmax: null }
 const kNome = (k) => `${['splitao', 'multi-split'].includes(k.tipo) ? '' : k.tipo_nome + ' '}${k.marca} ${k.linha} ${k.config ? k.config + (k.tipo === 'splitao' ? '' : ' BTUs') : Number(k.btu).toLocaleString('pt-BR') + ' BTUs'}`
 const kMsg = (k) => `Olá! Quero o kit instalado ${k.sku} – ${kNome(k)} (${k.a_partir_de ? 'a partir de ' : ''}${brl(k.preco_kit)}). Meu bairro/CEP: `
@@ -484,7 +488,7 @@ const kSpecs = (k) => [['❄', k.ciclo === 'quente e frio' ? 'Quente e frio' : '
 function kHome() {
   $('k-tipos').innerHTML = Object.entries(kTipos).map(([t, nome]) => {
     const l = kits.filter((k) => k.tipo === t), c = TIPOS_KIT[t] || {}, min = l.length ? Math.min(...l.map((k) => k.preco_kit)) : 0
-    return `<article class="pc kt rev in"><div class="vis ${c.v}">${ICO[c.ico] || ''}<span class="tg">${l.length ? `${l.length} modelo${l.length === 1 ? '' : 's'}` : 'Sob consulta'}</span><span class="tg tg2">Novo + instalação</span></div>
+    return `<article class="pc kt rev in"><div class="vis ${c.v}">${kCapa(t, l, nome)}<span class="tg">${l.length ? `${l.length} modelo${l.length === 1 ? '' : 's'}` : 'Sob consulta'}</span><span class="tg tg2">Novo + instalação</span></div>
       <div class="bd"><span class="k">Kit instalado</span><h3>${esc(nome)}</h3><span class="m">${c.d || ''}</span>
         <div class="pr">${min ? `<small class="ap">a partir de</small><b>${brl(min)}</b>` : 'Sob consulta'}<small>Aparelho novo + instalação padrão</small></div>
         <a class="btn pri" href="#kits/${t}">Ver modelos</a></div></article>`
