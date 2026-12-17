@@ -34,6 +34,16 @@ P = [
   intro='Ar-condicionado limpo gela melhor, gasta menos energia e faz bem à saúde. Veja a frequência de cada cuidado e quando chamar um técnico.',
   faq=[('Posso limpar o ar-condicionado sozinho?','A limpeza dos filtros, sim. A higienização interna e a revisão de gás e parte elétrica devem ser feitas por técnico, para não danificar o aparelho.'),
        ('A Arthico faz manutenção em São Paulo?','Sim, em casas e empresas, incluindo PMOC. Peça o orçamento pelo WhatsApp.')]),
+ dict(slug='facilities-manutencao-predial-sao-paulo', tipo=None, corpo='facilities', titulo='Facilities e manutenção predial para redes de lojas e condomínios em SP | Arthico',
+  desc='Manutenção predial e de ar-condicionado com contrato mensal para redes de lojas, franquias, comércios e condomínios em São Paulo: PMOC, elétrica, hidráulica, pintura e pequenos reparos. Orçamento pelo WhatsApp.',
+  h1='Facilities para redes de lojas, comércios e condomínios em São Paulo', curto='Facilities e manutenção predial',
+  intro='Um só fornecedor para cuidar do ar-condicionado e da manutenção do seu imóvel: climatização e PMOC, elétrica, hidráulica, pintura e pequenos reparos. Atendemos lojas e redes com várias unidades, escritórios, clínicas e condomínios em São Paulo e na Grande São Paulo, com visitas programadas, chamados pelo WhatsApp e relatório de cada atendimento.',
+  faq=[('Vocês atendem várias lojas da mesma rede?','Sim. Montamos uma rota de visitas preventivas para todas as unidades, com o mesmo padrão de serviço, e cada loja abre chamados pelo WhatsApp. Você recebe o histórico por endereço.'),
+       ('O que fica de fora do contrato?','Peças, materiais e obras maiores são orçados à parte e só são feitos depois da sua aprovação. O contrato define o que é preventivo, o que é chamado e o prazo de atendimento.'),
+       ('Meu condomínio precisa de PMOC?','Se as áreas comuns têm ar-condicionado de uso coletivo, como salão de festas, academia ou portaria, sim: a Lei 13.589/2018 exige o PMOC. Fazemos o plano e as manutenções.'),
+       ('Vocês fazem a infraestrutura para os moradores instalarem ar-condicionado?','Sim. Avaliamos a carga elétrica do prédio, propomos o padrão de instalação (local das condensadoras, dreno e ponto elétrico) e instalamos os aparelhos dos moradores que quiserem.'),
+       ('Como é calculado o preço?','Depende do número de unidades, da quantidade de aparelhos, da frequência das visitas e dos serviços escolhidos. Fazemos uma visita técnica de levantamento e enviamos a proposta com valor mensal fechado.'),
+       ('Quem emite a nota fiscal?','A Arthico é uma marca da Globe Construction Company LTDA, que emite a nota fiscal de serviço.')]),
  dict(slug='ar-condicionado-usado-sao-paulo', tipo='', titulo='Ar-condicionado usado em São Paulo com preço abaixo do mercado',
   desc='Ar-condicionado usado em São Paulo: splits, piso-teto, condensadoras e self contained com preço abaixo do mercado. Retirada no Jardim Consórcio, zona sul. WhatsApp (11) 5614-4306.',
   h1='Ar-condicionado usado em São Paulo', curto='Ar-condicionado usado',
@@ -229,11 +239,40 @@ CORPO['limpeza'] = """<section><div class="wrap texto">
 <h2>PMOC para empresas</h2>
 <p>Pela Lei 13.589/2018, edifícios de uso público e coletivo com ar-condicionado precisam manter um PMOC. A Arthico faz o plano e a manutenção para lojas, escritórios, clínicas e condomínios em São Paulo.</p>
 </div></section>"""
+CORPO['facilities'] = """<section><div class="wrap texto">
+<h2>Para quem é</h2>
+<div class="planos">
+<div><h3>Redes de lojas e franquias</h3><p>Várias unidades, um só fornecedor. Rota de manutenção preventiva em todas as lojas, mesmo padrão de serviço, chamados pelo WhatsApp e histórico por endereço.</p><a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/551156144306?text=Ol%C3%A1!%20Quero%20uma%20proposta%20de%20facilities%20para%20a%20minha%20rede%20de%20lojas.">Proposta para minha rede</a></div>
+<div><h3>Lojas, escritórios e clínicas</h3><p>Ar-condicionado sempre funcionando e PMOC em dia, com elétrica, hidráulica e pequenos reparos no mesmo contrato. Menos tempo de loja parada.</p><a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/551156144306?text=Ol%C3%A1!%20Quero%20uma%20proposta%20de%20manuten%C3%A7%C3%A3o%20para%20o%20meu%20com%C3%A9rcio.">Proposta para meu comércio</a></div>
+<div><h3>Condomínios</h3><p>Manutenção das áreas comuns, PMOC do salão, academia e portaria, bombas, iluminação, pintura e reparos. Também padronizamos e instalamos o ar-condicionado dos apartamentos.</p><a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/551156144306?text=Ol%C3%A1!%20Quero%20uma%20proposta%20de%20manuten%C3%A7%C3%A3o%20para%20o%20meu%20condom%C3%ADnio.">Proposta para meu condomínio</a></div>
+</div>
+<h2>O que cuidamos</h2>
+<ul><li><b>Climatização</b>: limpeza e higienização, revisão de gás e parte elétrica, conserto, troca e instalação de aparelhos, PMOC (Lei 13.589/2018).</li>
+<li><b>Elétrica</b>: quadros, disjuntores, tomadas, iluminação e troca de lâmpadas, novos pontos para equipamentos.</li>
+<li><b>Hidráulica</b>: vazamentos, torneiras e registros, descargas, bombas e caixas d'água, drenos.</li>
+<li><b>Civil e acabamento</b>: pintura, retoques, forro, pisos e pequenas reformas de loja.</li></ul>
+<h2>Planos</h2>
+<div class="tab"><table><thead><tr><th></th><th>Climatização</th><th>Facilities completo</th><th>Sob demanda</th></tr></thead><tbody>
+<tr><td>Manutenção preventiva do ar-condicionado</td><td>✓</td><td>✓</td><td>Por visita</td></tr>
+<tr><td>PMOC</td><td>✓</td><td>✓</td><td>Opcional</td></tr>
+<tr><td>Elétrica, hidráulica e pequenos reparos</td><td>Orçado à parte</td><td>✓ (preventivo e chamados)</td><td>Por chamado</td></tr>
+<tr><td>Chamados pelo WhatsApp com prazo em contrato</td><td>Só climatização</td><td>✓</td><td>Sem prazo garantido</td></tr>
+<tr><td>Relatório e histórico por unidade</td><td>✓</td><td>✓</td><td>Por atendimento</td></tr>
+<tr><td>Cobrança</td><td>Mensal fixa</td><td>Mensal fixa</td><td>Por serviço</td></tr>
+</tbody></table></div>
+<p class="nota">Peças, materiais e obras maiores são orçados à parte e só são feitos com a sua aprovação.</p>
+<h2>Como funciona</h2>
+<ol><li><b>Levantamento</b>: visitamos o imóvel ou as unidades e listamos os aparelhos e as instalações.</li>
+<li><b>Proposta</b>: escopo, frequência das visitas, prazo de atendimento e valor mensal fechado.</li>
+<li><b>Operação</b>: visitas programadas, chamados pelo WhatsApp e relatório de cada atendimento.</li>
+<li><b>Acompanhamento</b>: revisamos o plano com você e indicamos o que vale trocar ou melhorar.</li></ol>
+</div></section>"""
 CSS_TEXTO = """.texto{max-width:860px}.texto h2{margin-top:34px}.texto ul{padding-left:20px}.texto li{margin:6px 0}.lead{font-size:18px}
 .tab{overflow-x:auto}.tab table{border-collapse:collapse;width:100%;font-size:15px}.tab th,.tab td{border-bottom:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}.tab th{background:var(--bg)}
 .sim{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px;margin:10px 0 18px}.sim label{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--muted)}.sim input,.sim select{font:inherit;font-size:15px;padding:9px 10px;border:1px solid var(--line);border-radius:10px;color:var(--ink)}
 .simres{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.simres div{background:var(--bg);border-radius:14px;padding:16px}.simres .inv{background:#e7f7ee}.simres small{display:block;color:var(--muted)}.simres b{display:block;font-size:26px}.simres span{font-size:13.5px;color:var(--muted)}
 .nota{font-size:13.5px;color:var(--muted)}@media(max-width:700px){.simres{grid-template-columns:1fr}}
+.planos{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;margin:10px 0 8px}.planos>div{border:1px solid var(--line);border-radius:16px;padding:18px 20px;display:flex;flex-direction:column}.planos h3{margin:0 0 6px}.planos p{flex:1;color:var(--muted)}.planos .btn{align-self:flex-start;white-space:normal;text-align:center}.texto ol{padding-left:20px}.texto ol li{margin:6px 0}
 """
 
 WA = '551156144306'
@@ -294,7 +333,7 @@ for p in P:
 urls = [('', '1.0', 'daily')] + [(p['slug'] + '/', '0.8', 'daily' if p['tipo'] is not None else 'monthly') for p in P]
 urls = [(u, '0.9' if u == 'calculadora-btu/' else pr, f) for u, pr, f in urls]
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(
-    f'  <url>\n    <loc>{BASE}/{u}</loc>\n    <lastmod>2026-12-16</lastmod>\n    <changefreq>{f}</changefreq>\n    <priority>{pr}</priority>\n  </url>\n' for u, pr, f in urls) + '</urlset>\n'
+    f'  <url>\n    <loc>{BASE}/{u}</loc>\n    <lastmod>2026-12-17</lastmod>\n    <changefreq>{f}</changefreq>\n    <priority>{pr}</priority>\n  </url>\n' for u, pr, f in urls) + '</urlset>\n'
 open(os.path.join(root, 'sitemap.xml'), 'w').write(sm)
 links = ' · '.join(f'<a href="/{p["slug"]}/">{html.escape(p["curto"])}</a>' for p in P)
 print(links)
