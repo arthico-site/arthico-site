@@ -1,0 +1,44 @@
+/*
+ * Rastreio de conversões (Google Ads / Google Analytics).
+ *
+ * Conta cada clique em "WhatsApp" (wa.me) e em telefone (tel:) como conversão.
+ * Enquanto os códigos abaixo estiverem vazios, este arquivo não faz nada.
+ *
+ * Como preencher (passo a passo no guia de Google Ads da Arthico):
+ *   GOOGLE_ADS_ID      -> "AW-1234567890"  (Google Ads > Metas > Conversões > configurar tag)
+ *   CONVERSAO_WHATSAPP -> "AbCdEfGh123"    (o texto depois da barra em send_to: 'AW-1234567890/AbCdEfGh123')
+ *   GA4_ID             -> "G-XXXXXXXXXX"   (opcional, Google Analytics)
+ */
+(function () {
+  var GOOGLE_ADS_ID = '';
+  var CONVERSAO_WHATSAPP = '';
+  var GA4_ID = '';
+
+  if (!GOOGLE_ADS_ID && !GA4_ID) return;
+
+  var s = document.createElement('script');
+  s.async = true;
+  s.src = 'https://www.googletagmanager.com/gtag/js?id=' + (GOOGLE_ADS_ID || GA4_ID);
+  document.head.appendChild(s);
+  window.dataLayer = window.dataLayer || [];
+  function gtag() { window.dataLayer.push(arguments); }
+  window.gtag = gtag;
+  gtag('js', new Date());
+  if (GOOGLE_ADS_ID) gtag('config', GOOGLE_ADS_ID);
+  if (GA4_ID) gtag('config', GA4_ID);
+
+  // Clique em link de WhatsApp ou telefone, inclusive em botões criados depois (catálogo, calculadora)
+  document.addEventListener('click', function (ev) {
+    var a = ev.target.closest && ev.target.closest('a[href]');
+    if (!a) return;
+    var href = a.getAttribute('href') || '';
+    var canal = /wa\.me|api\.whatsapp\.com/.test(href) ? 'whatsapp' : href.indexOf('tel:') === 0 ? 'telefone' : '';
+    if (!canal) return;
+    if (GOOGLE_ADS_ID && CONVERSAO_WHATSAPP) {
+      gtag('event', 'conversion', { send_to: GOOGLE_ADS_ID + '/' + CONVERSAO_WHATSAPP });
+    }
+    if (GA4_ID) {
+      gtag('event', 'contato_' + canal, { pagina: location.pathname, link_texto: (a.textContent || '').trim().slice(0, 60) });
+    }
+  }, true);
+})();
