@@ -5,6 +5,7 @@
   "type": "module",
   "description": "Site da Arthico Climatização",
   "scripts": {
-    "build": "echo 'site estático, sem build'"
+    "build": "echo 'site estático, sem build'",
+    "build:cloudflare": "node scripts/build-cloudflare.mjs"
   }
 }

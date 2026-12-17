@@ -1,0 +1,7 @@
+/fotos/*
+  Cache-Control: public, max-age=86400
+
+# Painel administrativo: fora do Google e sempre na versão mais nova
+/admin/*
+  X-Robots-Tag: noindex, nofollow
+  Cache-Control: no-cache
