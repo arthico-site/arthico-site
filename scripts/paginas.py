@@ -284,7 +284,7 @@ def pagina(p):
         {"@type":"ListItem","position":1,"name":"Início","item":BASE+"/"},{"@type":"ListItem","position":2,"name":p['curto'],"item":url}]}, ensure_ascii=False)
     msg = f'Olá! Vim pela página "{p["curto"]}" do site da Arthico.'
     estoque = (CALC if p.get('extra') == 'CALC' else CORPO.get(p.get('corpo'), '')) if p['tipo'] is None else f'''<section><div class="wrap"><h2>{html.escape(p["curto"])} à pronta entrega</h2><p id="status">Carregando o estoque…</p><div class="grid" id="lista"></div>
-<p style="margin-top:22px"><a class="btn line" href="/#usados">Ver todo o estoque com filtros</a></p></div></section>
+<p style="margin-top:22px"><a class="btn line" href="/seminovos/">Ver todos os seminovos com filtros</a></p></div></section>
 <script>
 const TIPO = {json.dumps(p["tipo"], ensure_ascii=False)}, W = '{WA}'
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}}[c]))
@@ -322,7 +322,7 @@ const brl = (v) => v.toLocaleString('pt-BR', {{ style: 'currency', currency: 'BR
 <a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/{WA}?text={html.escape(msg).replace(' ', '%20')}">Falar no WhatsApp</a></div></div>
 {estoque}
 <section style="background:var(--bg)"><div class="wrap faq"><h2>Perguntas frequentes</h2>{faq}</div></section>
-<section><div class="wrap"><h2>Veja também</h2><div class="links"><a href="/">Página inicial</a>{outros}</div></div></section>
+<section><div class="wrap"><h2>Veja também</h2><div class="links"><a href="/">Página inicial</a><a href="/seminovos/">Seminovos à pronta entrega</a>{outros}</div></div></section>
 <footer><div class="wrap"><span>© Arthico Climatização</span><a href="{MAPS}" target="_blank" rel="noopener">Rua Plácido Nunes Vieira, 102 · Jardim Consórcio · São Paulo, SP · CEP 04436-040</a><span>Seg a sex, 8h30 às 17h · WhatsApp (11) 5614-4306</span><small style="flex-basis:100%;font-size:12.5px">Arthico Climatização é uma marca de Globe Construction Company LTDA · CNPJ 54.389.811/0001-55 · Av. Paulista, 1471, conj. 511, sala 02, Bela Vista, São Paulo/SP, CEP 01311-927</small></div></footer>
 </body>
 </html>
@@ -330,7 +330,7 @@ const brl = (v) => v.toLocaleString('pt-BR', {{ style: 'currency', currency: 'BR
 for p in P:
     os.makedirs(os.path.join(root, p['slug']), exist_ok=True)
     open(os.path.join(root, p['slug'], 'index.html'), 'w').write(pagina(p))
-urls = [('', '1.0', 'daily')] + [(p['slug'] + '/', '0.8', 'daily' if p['tipo'] is not None else 'monthly') for p in P]
+urls = [('', '1.0', 'daily'), ('seminovos/', '0.9', 'daily')] + [(p['slug'] + '/', '0.8', 'daily' if p['tipo'] is not None else 'monthly') for p in P]
 urls = [(u, '0.9' if u == 'calculadora-btu/' else pr, f) for u, pr, f in urls]
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(
     f'  <url>\n    <loc>{BASE}/{u}</loc>\n    <lastmod>2026-12-17</lastmod>\n    <changefreq>{f}</changefreq>\n    <priority>{pr}</priority>\n  </url>\n' for u, pr, f in urls) + '</urlset>\n'
