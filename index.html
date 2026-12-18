@@ -93,15 +93,16 @@ nav.menu{display:flex;gap:26px;font-size:15px;align-items:center}nav.menu a{text
 .trust{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:40px;margin-top:44px}
 .trust div b{display:block;font-size:30px;font-weight:700;letter-spacing:-.02em}.trust div span{font-size:13.5px;color:#9fb6d6}
 .ilu{position:relative}
-.ilu svg{width:100%;height:auto;filter:drop-shadow(0 30px 60px rgba(0,0,0,.35))}
+.ilu .foto{margin:0;background:#fff;border-radius:22px;padding:22px 22px 12px;box-shadow:0 30px 70px rgba(0,0,0,.35)}
+.ilu .foto img{display:block;width:100%;max-width:340px;height:auto;margin:0 auto;aspect-ratio:1/1;object-fit:contain}
+.ilu figcaption{text-align:center;font-size:13px;color:var(--muted);margin-top:6px}
+.minis{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+.minis a{background:#fff;border-radius:14px;padding:8px 8px 10px;text-align:center;color:var(--ink);font-size:13px;font-weight:600;text-decoration:none;box-shadow:0 14px 30px rgba(0,0,0,.25);transition:transform .2s}
+.minis a:hover{transform:translateY(-3px)}
+.minis img{display:block;width:100%;aspect-ratio:4/3;object-fit:contain;margin-bottom:4px}
 .flo{position:absolute;background:rgba(255,255,255,.96);color:var(--ink);border-radius:14px;padding:14px 16px;box-shadow:0 18px 40px rgba(0,0,0,.25);font-size:13.5px;display:flex;gap:12px;align-items:center}
 .flo b{display:block;font-size:18px}.flo i{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;background:#e8f4ff;color:var(--brand);font-style:normal;font-size:18px}
-.flo.f1{left:-10px;bottom:8%}.flo.f2{right:0;top:2%}
-.air path{stroke-dasharray:14 18;animation:air 2.6s linear infinite}
-@keyframes air{to{stroke-dashoffset:-64}}
-.snow{animation:fall 6s linear infinite;opacity:.8}
-@keyframes fall{0%{transform:translateY(-10px);opacity:0}15%{opacity:.9}100%{transform:translateY(160px);opacity:0}}
-@media (prefers-reduced-motion:reduce){.air path,.snow{animation:none}}
+.flo.f1{left:-18px;top:44%}.flo.f2{right:-14px;top:4%}
 /* benefícios */
 .benef{display:grid;grid-template-columns:repeat(4,1fr);background:#fff;border:1px solid var(--line);border-radius:var(--r);margin:-56px auto 0;position:relative;z-index:2;box-shadow:0 20px 50px rgba(10,31,61,.08)}
 .benef div{padding:24px;display:flex;gap:14px;align-items:flex-start;font-size:14px;color:var(--muted)}
@@ -276,26 +277,12 @@ dialog::backdrop{background:rgba(8,20,30,.6)}
     <a class="calcl" href="/calculadora-btu/">❄ Não sabe quantos BTUs precisa? <b>Use a calculadora grátis →</b></a>
     <div class="trust"><div><b id="st-kits">–</b><span>modelos com instalação</span></div><div><b id="st-min">–</b><span>kit instalado a partir de</span></div><div><b>1 preço</b><span>aparelho + instalação</span></div></div>
   </div>
-  <div class="ilu" aria-hidden="true">
-    <svg viewBox="0 0 560 440" fill="none">
-      <defs>
-        <linearGradient id="gU" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#dfe8f3"/></linearGradient>
-        <linearGradient id="gA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a9dcff" stop-opacity=".9"/><stop offset="1" stop-color="#a9dcff" stop-opacity="0"/></linearGradient>
-        <radialGradient id="gG" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#5ab4f0" stop-opacity=".45"/><stop offset="1" stop-color="#5ab4f0" stop-opacity="0"/></radialGradient>
-      </defs>
-      <ellipse cx="290" cy="230" rx="260" ry="190" fill="url(#gG)"/>
-      <rect x="60" y="70" width="440" height="126" rx="26" fill="url(#gU)"/>
-      <rect x="60" y="150" width="440" height="46" rx="0" fill="#eef3f9"/>
-      <path d="M60 170h440v0a26 26 0 0 1-26 26H86a26 26 0 0 1-26-26Z" fill="#e3ebf5"/>
-      <rect x="96" y="174" width="368" height="8" rx="4" fill="#0a2342" opacity=".85"/>
-      <rect x="96" y="96" width="120" height="6" rx="3" fill="#c9d6e6"/>
-      <circle cx="452" cy="104" r="5" fill="#25d366"/>
-      <text x="400" y="134" font-family="Inter,Arial" font-size="22" font-weight="700" fill="#0b3d82">22°</text>
-      <g class="air" stroke="url(#gA)" stroke-width="6" stroke-linecap="round">
-        <path d="M130 200c-10 50-30 90-70 140"/><path d="M200 200c-4 60-14 110-34 170"/><path d="M280 200c0 60 0 120 0 190"/><path d="M360 200c4 60 14 110 34 170"/><path d="M430 200c10 50 30 90 70 140"/>
-      </g>
-      <g fill="#fff"><circle class="snow" cx="170" cy="230" r="3"/><circle class="snow" cx="250" cy="220" r="2.5" style="animation-delay:1.2s"/><circle class="snow" cx="330" cy="240" r="3" style="animation-delay:2.4s"/><circle class="snow" cx="400" cy="225" r="2" style="animation-delay:3.3s"/><circle class="snow" cx="300" cy="215" r="2" style="animation-delay:4.4s"/><circle class="snow" cx="210" cy="235" r="2" style="animation-delay:5.1s"/></g>
-    </svg>
+  <div class="ilu">
+    <figure class="foto">
+      <img src="/fotos/kits/KIT-HW-003.jpg" width="800" height="800" alt="Ar-condicionado split hi-wall Hitachi com condensadora e controle remoto" fetchpriority="high">
+      <figcaption>Split Hi-Wall Hitachi 18.000 BTUs · kit com instalação</figcaption>
+    </figure>
+    <div class="minis"><a href="#kits/piso-teto"><img src="/fotos/kits/KIT-PT-002.jpg" alt="Split piso teto TCL" loading="lazy"><span>Piso Teto</span></a><a href="#kits/cassete"><img src="/fotos/kits/KIT-CS-001.jpg" alt="Split cassete TCL" loading="lazy"><span>Cassete</span></a><a href="#kits/multi-split"><img src="/fotos/kits/KIT-MS-005.jpg" alt="Multi split Daikin" loading="lazy"><span>Multi Split</span></a></div>
     <div class="flo f2"><i>❄</i><div><b>Inverter</b>até 60% menos energia</div></div>
     <div class="flo f1"><i>✓</i><div><b>Instalação inclusa</b>no preço do kit</div></div>
   </div>
