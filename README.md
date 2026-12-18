@@ -32,3 +32,8 @@ Cloudflare Pages, a cada push na main (o Netlify fica como reserva até o DNS mu
 - Testar local: `npm run build:cloudflare && npx wrangler pages dev dist`.
 
 As funções em `netlify/` continuam iguais enquanto o Netlify estiver no ar.
+
+## Google Shopping (Merchant Center) e Bing
+- No build, `scripts/kits-paginas.mjs` gera em `dist/`: uma página por kit (`/kit/<nome>-<sku>/`, com dados estruturados Product/Offer), o feed `/feed-google.xml` e acrescenta os kits ao `sitemap.xml`. Tudo sai de `kits/modelos.json`, o mesmo preço do `/api/kits`.
+- O feed tem só kits novos com instalação e preço fechado. Seminovos/usados ficam fora (vendidos no estado, sem troca). Duto e Splitão ("a partir de") ficam fora do feed, mas têm página.
+- IndexNow (Bing): chave no arquivo `6bfa2e91233016e47f39b3442f6905bb.txt` na raiz; `scripts/indexnow.mjs` avisa o Bing das URLs do sitemap a cada build de produção (branch main).
