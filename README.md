@@ -4,6 +4,7 @@ Vitrine dos equipamentos à venda, com botão de WhatsApp, e o **Painel Arthico*
 
 ## Site
 - `index.html`: o site (HTML/CSS/JS, sem build).
+- `seminovos/index.html` (página /seminovos/): gerada por `scripts/seminovos.mjs` a partir do `index.html` (mesmo topo, rodapé e código; o conteúdo fica no `<template id="pg-seminovos">`). O build roda o script sozinho; não edite o arquivo gerado.
 - `netlify/functions/estoque.mjs`: `/api/estoque`. Ordem: 1) Painel (Supabase, view `vitrine`), 2) ArkhonERP (`ARKHON_API_URL`/`ARKHON_API_KEY`), 3) `estoque.json` + `precos.json`.
 - `netlify/functions/kits.mjs`: `/api/kits`, os kits "aparelho novo + instalação padrão". Calcula no servidor: custo × (1 + margem) + instalação, arredondado. O site só recebe o preço final.
 - `kits/modelos.json`: aparelhos e custo (hoje com dados de EXEMPLO; virá da tabela da Denteck). `kits/regras.json`: margem (padrão, por tipo ou por marca) e preço da instalação padrão por tipo e faixa de BTU. A pasta `/kits` não é servida pelo site.
