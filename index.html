@@ -343,8 +343,7 @@ dialog::backdrop{background:rgba(8,20,30,.6)}
 </div></section>
 
 <section class="semi-cta" id="seminovos"><div class="wrap">
-  <div class="sechead rev"><div><span class="eyebrow">Pronta entrega</span><h2 class="sec">Seminovos e <b>oportunidades</b></h2></div><p class="lead" id="semi-sub">Equipamentos usados com preço abaixo do mercado, fotos reais e ficha técnica. Veja todos numa página só, com filtros.</p></div>
-  <div class="semi-mini" id="semi-mini"></div>
+  <div class="sechead rev"><div><span class="eyebrow">Pronta entrega</span><h2 class="sec">Seminovos e <b>oportunidades</b></h2></div><p class="lead">Equipamentos usados com preço abaixo do mercado, fotos reais e ficha técnica. Veja todos numa página só, com filtros.</p></div>
   <div class="acoes"><a class="btn pri" href="/seminovos/">Ver todos os seminovos →</a></div>
 </div></section>
 
@@ -665,15 +664,6 @@ async function buscarEstoque() {
   }
 }
 
-// Home: só uma vitrine com alguns seminovos e o botão para a página /seminovos/
-async function carregarMini() {
-  try {
-    const todos = (await buscarEstoque()).itens || [], l = todos.filter((e) => e.fotos?.[0])
-    $('semi-mini').innerHTML = l.slice(0, 4).map((e) => `<a href="/seminovos/#${esc(e.codigo)}"><img loading="lazy" src="${esc(e.fotos[0])}" alt="${esc(e.titulo)}"><span>${esc(e.titulo)}</span><b>${e.preco ? brl(e.preco) : 'Consulte'}</b></a>`).join('')
-    if (todos.length) $('semi-sub').textContent = `${todos.length} equipamentos usados com preço abaixo do mercado, fotos reais e ficha técnica. Veja todos numa página só, com filtros.`
-  } catch {}
-}
-
 async function carregar() {
   const d = await buscarEstoque()
   itens = d.itens || []
@@ -694,7 +684,7 @@ function rota() {
 }
 window.addEventListener('hashchange', rota)
 document.querySelectorAll('.dd .sub a').forEach((a) => a.addEventListener('click', () => { const d = a.closest('.dd'); d.classList.add('fecha'); a.blur(); d.addEventListener('mouseleave', () => d.classList.remove('fecha'), { once: true }) }))
-Promise.all([HOME && carregarKits(), SEMI ? carregar() : carregarMini()]).then(rota)
+Promise.all([HOME && carregarKits(), SEMI && carregar()]).then(rota)
 </script>
 </body>
 </html>
