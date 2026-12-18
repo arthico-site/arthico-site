@@ -104,6 +104,9 @@ nav.menu{display:flex;gap:26px;font-size:15px;align-items:center}nav.menu a{text
 .flo b{display:block;font-size:18px}.flo i{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;background:#e8f4ff;color:var(--brand);font-style:normal;font-size:18px}
 .selos{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
 /* benefícios */
+.clientes{padding:44px 0 8px}.clientes .ct{text-align:center;margin-bottom:22px}.clientes .ct small{display:block;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--brand);font-weight:700}.clientes .ct b{display:block;font-size:26px;font-weight:700;letter-spacing:-.02em;color:var(--ink);margin-top:6px}.clientes .ct span{display:block;color:var(--muted);font-size:14.5px;margin-top:6px}
+.logos{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;list-style:none;margin:0;padding:0}.logos li{background:#fff;border:1px solid var(--line);border-radius:var(--r);height:176px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:18px;box-shadow:0 10px 28px rgba(10,31,61,.06)}.logos img{max-height:110px;max-width:100%;width:auto;height:auto;object-fit:contain}.logos li.lg img{max-height:52px}.logos li span{font-size:12px;color:var(--muted);font-weight:600}
+@media (max-width:720px){.logos{grid-template-columns:1fr 1fr}.logos li{height:130px}.logos img{max-height:72px}}
 .benef{display:grid;grid-template-columns:repeat(4,1fr);background:#fff;border:1px solid var(--line);border-radius:var(--r);margin:-56px auto 0;position:relative;z-index:2;box-shadow:0 20px 50px rgba(10,31,61,.08)}
 .benef div{padding:24px;display:flex;gap:14px;align-items:flex-start;font-size:14px;color:var(--muted)}
 .benef div+div{border-left:1px solid var(--line)}
@@ -298,6 +301,16 @@ dialog::backdrop{background:rgba(8,20,30,.6)}
   <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4Z"/></svg><span><b>Instalação profissional</b>Equipe técnica para casa, comércio e indústria.</span></div>
   <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg><span><b>Compra segura</b>Empresa com endereço em São Paulo e nota fiscal.</span></div>
 </div></div>
+
+<section class="clientes" id="clientes" aria-labelledby="clientes-tit"><div class="wrap">
+  <div class="ct"><small>Quem confia na Arthico</small><b id="clientes-tit">Alguns dos nossos clientes</b><span>Instituições e empresas que já contam com a nossa equipe de climatização.</span></div>
+  <ul class="logos">
+    <li><img src="/fotos/clientes/banco-do-brasil.png" alt="Banco do Brasil" width="269" height="269" loading="lazy"><span>Banco do Brasil</span></li>
+    <li class="lg"><img src="/fotos/clientes/caixa.png" alt="Caixa Econômica Federal" width="244" height="56" loading="lazy"><span>Caixa Econômica Federal</span></li>
+    <li><img src="/fotos/clientes/denteck.png" alt="Denteck Climatização" width="239" height="236" loading="lazy"><span>Denteck Climatização</span></li>
+    <li><img src="/fotos/clientes/prefeitura-taubate.png" alt="Prefeitura de Taubaté" width="225" height="205" loading="lazy"><span>Prefeitura de Taubaté</span></li>
+  </ul>
+</div></section>
 
 <section id="kits"><div class="wrap">
   <div id="k-home">
