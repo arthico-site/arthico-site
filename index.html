@@ -499,6 +499,8 @@ const CAPA = { 'hi-wall': 'KIT-HW-003', 'piso-teto': 'KIT-PT-002', cassete: 'KIT
 const kCapa = (t, l, nome) => { const f = (l.find((k) => k.sku === CAPA[t] && k.foto) || l.find((k) => k.foto))?.foto; return f ? `<img loading="lazy" src="${esc(f)}" alt="${esc(nome)}: foto do aparelho">` : ICO[TIPOS_KIT[t]?.ico] || '' }
 let kits = [], kTipos = {}, kTipo = '', kf = { marcas: new Set(), btus: new Set(), ciclo: '', wifi: false, pmin: null, pmax: null }
 const kNome = (k) => `${['splitao', 'multi-split'].includes(k.tipo) ? '' : k.tipo_nome + ' '}${k.marca} ${k.linha} ${k.config ? k.config + (k.tipo === 'splitao' ? '' : ' BTUs') : Number(k.btu).toLocaleString('pt-BR') + ' BTUs'}`
+// Página própria de cada kit (gerada no build por scripts/kits-paginas.mjs: mesma regra de endereço)
+const kUrl = (k) => `/kit/${`${kNome(k)} ${k.sku}`.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}/`
 const kMsg = (k) => `Olá! Quero o kit instalado ${k.sku} – ${kNome(k)} (${k.a_partir_de ? 'a partir de ' : ''}${brl(k.preco_kit)}). Meu bairro/CEP: `
 const kVis = (k) => k.foto ? `<img loading="lazy" src="${esc(k.foto)}" alt="${esc(kNome(k))}">` : ICO[TIPOS_KIT[k.tipo]?.ico] || ''
 const kSpecs = (k) => [['❄', k.ciclo === 'quente e frio' ? 'Quente e frio' : 'Frio'], ['⚡', k.tensao], k.inverter && ['⇄', 'Inverter'], k.wifi && ['◉', 'Wi-Fi'], k.evaporadoras && ['▦', `${k.evaporadoras} ambientes`]].filter(Boolean)
@@ -534,7 +536,7 @@ function kLista() {
   $('k-grid').innerHTML = l.length ? l.map((k) => `<article class="card kc">
     <div class="ph ${TIPOS_KIT[k.tipo]?.v || ''}" data-sku="${esc(k.sku)}">${kVis(k)}<span class="tag">Kit instalado</span><span class="tag novo">Novo</span></div>
     <div class="cb"><div class="ispecs">${kSpecs(k).map(([i, t]) => `<span><i>${i}</i>${esc(t)}</span>`).join('')}</div>
-      <h3>${esc(kNome(k))}</h3><span class="cod">${esc(k.sku)}</span>
+      <h3><a href="${kUrl(k)}" style="color:inherit;text-decoration:none">${esc(kNome(k))}</a></h3><span class="cod">${esc(k.sku)}</span>
       <div class="preco"><small>Kit instalado${k.a_partir_de ? ', a partir de' : ''}</small><b>${brl(k.preco_kit)}</b><small>aparelho + instalação padrão</small></div>
       <a class="btn wa" target="_blank" rel="noopener" href="${wa(kMsg(k))}">Quero este kit · WhatsApp</a>
       <button class="btn ghost" data-sku="${esc(k.sku)}">O que está incluso</button></div></article>`).join('')
@@ -549,7 +551,8 @@ function kAbrir(sku) {
     <div class="preco" style="margin:0"><b>${k.a_partir_de ? '<small style="font-size:14px;color:var(--muted)">a partir de </small>' : ''}${brl(k.preco_kit)}</b><small style="color:var(--muted)">aparelho novo + instalação padrão</small></div>
     <dl>${rows.map(([a, b]) => `<dt>${a}</dt><dd>${esc(b)}</dd>`).join('')}</dl>
     ${$('incluso').outerHTML.replace('id="incluso"', '').replace(' rev', '')}
-    <a class="btn wa" target="_blank" rel="noopener" href="${wa(kMsg(k))}">Quero este kit · WhatsApp</a>`
+    <a class="btn wa" target="_blank" rel="noopener" href="${wa(kMsg(k))}">Quero este kit · WhatsApp</a>
+    <a class="btn ghost" href="${kUrl(k)}">Ver página do kit</a>`
   $('kdet').showModal()
 }
 
@@ -593,11 +596,8 @@ async function carregarKits() {
 }
 
 function dadosKits() {
-  const v = new Date(); v.setDate(v.getDate() + 30)
-  const ld = { '@context': 'https://schema.org', '@type': 'ItemList', name: 'Kits de ar-condicionado com instalação na Arthico', itemListElement: kits.map((k, i) => ({ '@type': 'ListItem', position: i + 1, item: {
-    '@type': 'Product', name: `Kit instalado ${kNome(k)}`, sku: k.sku, brand: { '@type': 'Brand', name: k.marca }, category: k.tipo_nome, image: k.foto || undefined,
-    description: `${kNome(k)} novo com instalação padrão (até 3 m de tubulação, suporte, dreno e mão de obra). Arthico Climatização, São Paulo.`,
-    offers: { '@type': 'Offer', price: k.preco_kit, priceCurrency: 'BRL', priceValidUntil: v.toISOString().slice(0, 10), url: `${location.origin}/#kits/${k.tipo}`, availability: 'https://schema.org/PreOrder', itemCondition: 'https://schema.org/NewCondition', seller: { '@id': 'https://arthico.com.br/#empresa' } } } })) }
+  const ld = { '@context': 'https://schema.org', '@type': 'ItemList', name: 'Kits de ar-condicionado com instalação na Arthico',
+    itemListElement: kits.map((k, i) => ({ '@type': 'ListItem', position: i + 1, url: `https://arthico.com.br${kUrl(k)}` })) }
   const s = document.createElement('script'); s.type = 'application/ld+json'; s.textContent = JSON.stringify(ld); document.head.appendChild(s)
 }
 const io = 'IntersectionObserver' in window ? new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target) } }), { threshold: .12 }) : null
