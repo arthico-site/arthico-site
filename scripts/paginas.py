@@ -94,7 +94,7 @@ P = [
        ('O ar-condicionado já foi instalado. Ainda posso desistir?','Sim, dentro dos 7 dias. Nós retiramos o aparelho sem custo e devolvemos o valor pago. Por isso recomendamos conferir o modelo e a capacidade (BTUs) com a nossa equipe antes da instalação.'),
        ('Quem paga o frete e a retirada na devolução?','Na desistência em 7 dias e em caso de defeito, a Arthico paga a coleta ou a retirada. Em trocas por preferência fora desse prazo, o custo de transporte é combinado antes.'),
        ('Em quanto tempo recebo o dinheiro de volta?','Pix ou transferência em até 10 dias úteis depois que recebemos o aparelho. No cartão, pedimos o estorno à operadora no mesmo prazo, e ele aparece na fatura conforme as regras do cartão.'),
-       ('Seminovo tem garantia?','Cada seminovo é vendido no estado descrito no anúncio e no recibo, inclusive quando ele não foi testado. Você pode ver o aparelho na nossa loja antes de comprar. Se ele chegar diferente do que foi informado, você pode devolver.'),
+       ('Seminovo tem garantia ou troca?','Não. Seminovos e usados são vendidos no estado em que se encontram, sem garantia e sem troca, e a maioria não foi testada. Por isso recomendamos ver o aparelho na nossa loja antes de comprar. A devolução só acontece nos casos que a lei obriga, explicados no item 5.'),
        ('Posso trocar por um aparelho de outra capacidade?','Sim, dentro dos 7 dias da entrega e antes da instalação, pagando ou recebendo a diferença de preço. Depois disso, a troca depende de avaliação e é combinada caso a caso.')]),
 ]
 CSS = """:root{--ink:#0a1f3d;--navy:#0a2342;--brand:#0b3d82;--ice:#5ab4f0;--muted:#5d6b7c;--line:#e2e8ef;--bg:#f4f7fb;--ok:#1fa855}
@@ -185,7 +185,7 @@ CSS_CALC = """.calc .com{border:1px solid var(--line);border-radius:16px;padding
 CORPO = {}
 CORPO['devolucao'] = """<section><div class="wrap texto">
 <p class="lead">Esta política vale para as compras feitas com a Arthico Climatização, marca da Globe Construction Company LTDA (CNPJ 54.389.811/0001-55): kits de ar-condicionado novo com instalação, equipamentos seminovos e serviços. Ela não tira nenhum direito que a lei garante a você.</p>
-<p><b>Resumo:</b> desistência em até 7 dias da entrega com reembolso integral, frete e retirada por nossa conta em caso de desistência ou defeito, garantia de fábrica no aparelho novo e 90 dias de garantia na instalação.</p>
+<p><b>Resumo:</b> nos kits novos, desistência em até 7 dias da entrega com reembolso integral, frete e retirada por nossa conta em caso de desistência ou defeito, garantia de fábrica no aparelho e 90 dias de garantia na instalação. <b>Seminovos e usados são vendidos no estado, sem garantia e sem troca</b> (item 5).</p>
 
 <h2>1. Desistência da compra em até 7 dias</h2>
 <p>Se você comprou pelo WhatsApp, por telefone ou pelo site, pode desistir em até <b>7 dias corridos</b> contados da entrega do aparelho (ou da assinatura do pedido, no caso de serviços), sem precisar dar motivo (art. 49 do Código de Defesa do Consumidor).</p>
@@ -211,20 +211,27 @@ CORPO['devolucao'] = """<section><div class="wrap texto">
 <tr><td>Aparelho novo (kits)</td><td>Garantia de fábrica, conforme o certificado do fabricante (a garantia legal de 90 dias está incluída nela)</td><td>Assistência autorizada do fabricante, com apoio da Arthico</td></tr>
 <tr><td>Serviço de instalação</td><td>90 dias a partir da conclusão (art. 26 do CDC): vazamento de gás, de água ou falha na infraestrutura que instalamos</td><td>Arthico, sem custo</td></tr>
 <tr><td>Manutenção, limpeza e conserto</td><td>90 dias sobre o serviço feito e as peças trocadas</td><td>Arthico, sem custo</td></tr>
-<tr><td>Seminovos</td><td>Conforme o estado descrito no anúncio e no recibo (veja o item 5)</td><td>Arthico</td></tr>
+<tr><td>Seminovos e usados</td><td>Sem garantia: vendidos no estado em que se encontram (item 5)</td><td>Não se aplica</td></tr>
 </table></div>
 <p>A garantia de fábrica pode ser perdida se o aparelho for instalado, aberto ou consertado por pessoa não autorizada pelo fabricante. A instalação feita pela Arthico segue o manual do fabricante e preserva a garantia.</p>
 <p><b>A garantia não cobre:</b> mau uso, queda, quebra ou dano causado depois da entrega; oscilação ou falha da rede elétrica do imóvel; falta de limpeza dos filtros; mudança de lugar ou reinstalação feita por terceiros; e serviços extras que você contratou com outra empresa.</p>
 
-<h2>5. Equipamentos seminovos</h2>
+<h2 id="seminovos">5. Seminovos e usados: sem garantia e sem troca</h2>
+<p>Os equipamentos seminovos e usados vêm de desmontagens e trocas de sistemas. Por isso têm preço bem abaixo do novo e seguem regras diferentes:</p>
 <ul>
-<li>Cada seminovo é vendido <b>no estado em que se encontra</b>. Antes da compra informamos por escrito o estado do aparelho, inclusive se ele foi testado ou não, e essa descrição vai no recibo.</li>
-<li>Você pode ver o equipamento pessoalmente na nossa loja, no Jardim Consórcio, antes de comprar.</li>
-<li>Comprado pelo WhatsApp ou pelo site, o seminovo também tem os <b>7 dias para desistir</b>, desde que volte nas mesmas condições em que foi entregue.</li>
-<li>Se o aparelho chegar diferente do que foi descrito (outro modelo, capacidade, peça faltando ou defeito que não foi informado), você pode devolver e recebe o valor integral, com a retirada por nossa conta.</li>
+<li><b>Vendidos no estado em que se encontram.</b> A maioria <b>não foi testada</b>. O estado de cada aparelho (não testado, funcionando, revisado, com defeito ou para peças) aparece no anúncio e é escrito no recibo, que o comprador assina.</li>
+<li><b>Sem garantia.</b> A Arthico não dá garantia de funcionamento, desempenho ou vida útil para seminovos e usados. Falhas de funcionamento de um aparelho vendido como não testado não são consideradas defeito oculto, porque essa condição foi informada e aceita antes da compra.</li>
+<li><b>Sem troca.</b> Não trocamos seminovos por outro aparelho, nem por arrependimento depois de retirado na loja.</li>
+<li><b>Veja antes de comprar.</b> Recomendamos visitar a loja, no Jardim Consórcio, e examinar o equipamento antes de pagar. Na compra feita pessoalmente na loja não há prazo de desistência.</li>
+<li><b>Compras de empresas</b> (CNPJ) para revenda, peças ou uso na atividade: venda definitiva, sem devolução.</li>
+</ul>
+<p><b>Únicas exceções, porque a lei obriga:</b></p>
+<ul>
+<li><b>Compra à distância por pessoa física</b> (WhatsApp ou site, sem ver o aparelho na loja): o comprador pode desistir em até 7 dias do recebimento (art. 49 do CDC), devolvendo o aparelho nas mesmas condições, sem uso, desmontagem ou instalação.</li>
+<li><b>Aparelho diferente do anunciado</b> (outro modelo, outra capacidade ou peça que constava no anúncio e não veio): devolução com reembolso.</li>
 </ul>
 
-<h2>6. Trocas por preferência</h2>
+<h2>6. Trocas por preferência (kits novos)</h2>
 <p>Quer outro modelo ou outra capacidade? Dentro dos 7 dias da entrega e antes da instalação, trocamos pagando ou devolvendo a diferença de preço. Depois desse prazo, ou com o aparelho já instalado, a troca é avaliada caso a caso e combinada antes, por escrito.</p>
 
 <h2>7. Reembolso</h2>
@@ -361,6 +368,7 @@ def pagina(p):
         {"@type":"ListItem","position":1,"name":"Início","item":BASE+"/"},{"@type":"ListItem","position":2,"name":p['curto'],"item":url}]}, ensure_ascii=False)
     msg = f'Olá! Vim pela página "{p["curto"]}" do site da Arthico.'
     estoque = (CALC if p.get('extra') == 'CALC' else CORPO.get(p.get('corpo'), '')) if p['tipo'] is None else f'''<section><div class="wrap"><h2>{html.escape(p["curto"])} à pronta entrega</h2><p id="status">Carregando o estoque…</p><div class="grid" id="lista"></div>
+<p class="nota" style="margin-top:18px">Seminovos e usados são vendidos no estado em que se encontram, sem garantia e sem troca. A maioria não foi testada. <a href="/politica-de-troca-e-devolucao/#seminovos">Política de troca e devolução</a>.</p>
 <p style="margin-top:22px"><a class="btn line" href="/seminovos/">Ver todos os seminovos com filtros</a></p></div></section>
 <script>
 const TIPO = {json.dumps(p["tipo"], ensure_ascii=False)}, W = '{WA}'
@@ -372,7 +380,7 @@ const brl = (v) => v.toLocaleString('pt-BR', {{ style: 'currency', currency: 'BR
   catch {{ const [s, pr] = await Promise.all([fetch('/estoque.json').then((r) => r.json()), fetch('/precos.json').then((r) => r.json()).catch(() => ({{}}))]); d = {{ itens: s.itens.map((e) => ({{ ...e, preco: e.preco || pr[e.codigo]?.preco || null }})) }} }}
   const l = (d.itens || []).filter((e) => e.condicao !== 'novo' && (!TIPO || e.tipo_nome === TIPO))
   document.getElementById('status').textContent = l.length ? `${{l.length}} equipamento(s) disponível(is) agora.` : 'No momento não há unidades deste tipo. Chame no WhatsApp que avisamos quando chegar.'
-  document.getElementById('lista').innerHTML = l.map((e) => `<article class="card">${{e.fotos?.[0] ? `<img loading="lazy" src="${{esc(e.fotos[0])}}" alt="${{esc(e.titulo)}}">` : ''}}<div><small>${{esc(e.codigo)}} · ${{esc(e.marca || '')}}</small><h3>${{esc(e.titulo)}}</h3><b>${{e.preco ? brl(e.preco) : 'Consulte'}}</b><a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/${{W}}?text=${{encodeURIComponent(`Olá! Tenho interesse no equipamento ${{e.codigo}} – ${{e.titulo}}. Ainda está disponível?`)}}">Quero este · WhatsApp</a></div></article>`).join('')
+  document.getElementById('lista').innerHTML = l.map((e) => `<article class="card">${{e.fotos?.[0] ? `<img loading="lazy" src="${{esc(e.fotos[0])}}" alt="${{esc(e.titulo)}}">` : ''}}<div><small>${{esc(e.codigo)}} · ${{esc(e.marca || '')}}</small><h3>${{esc(e.titulo)}}</h3><b>${{e.preco ? brl(e.preco) : 'Consulte'}}</b><small>Vendido no estado · sem garantia · sem troca</small><a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/${{W}}?text=${{encodeURIComponent(`Olá! Tenho interesse no equipamento ${{e.codigo}} – ${{e.titulo}}. Ainda está disponível?`)}}">Quero este · WhatsApp</a></div></article>`).join('')
 }})()
 </script>'''
     return f'''<!DOCTYPE html>

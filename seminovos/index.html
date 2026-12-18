@@ -292,7 +292,7 @@ dialog::backdrop{background:rgba(8,20,30,.6)}
     <input id="f-busca" type="search" placeholder="Buscar marca, modelo, código…">
   </div>
   <div class="grid" id="lista"></div>
-  <p class="aviso">Seminovos e usados são vendidos no estado em que se encontram (a maioria não foi testada), sem instalação inclusa. Retirada no local, combinada pelo WhatsApp. Preços e disponibilidade sujeitos a alteração sem aviso.</p>
+  <p class="aviso"><b>Seminovos e usados são vendidos no estado em que se encontram, sem garantia e sem troca.</b> A maioria não foi testada: o estado de cada aparelho aparece no anúncio. Venha ver o equipamento na loja antes de comprar. Sem instalação inclusa. Veja a <a href="/politica-de-troca-e-devolucao/#seminovos">política de troca e devolução</a>. Retirada no local, combinada pelo WhatsApp. Preços e disponibilidade sujeitos a alteração sem aviso.</p>
 </div></section>
 
 
@@ -509,6 +509,7 @@ function card(e) {
     <div class="cb"><span class="cod">${esc(e.codigo)} · ${esc(e.marca || '')}</span><h3>${esc(e.titulo)}</h3>
       <div class="specs">${specs.map((s) => `<span>${esc(s)}</span>`).join('')}</div>
       <div class="preco">${e.preco ? `<b>${brl(e.preco)}</b>` : '<b style="font-size:18px">Consulte</b>'}</div>
+      ${condicao(e) === 'novo' ? '' : '<small style="color:var(--muted);font-size:12.5px">Vendido no estado · sem garantia · sem troca</small>'}
       <a class="btn wa" target="_blank" rel="noopener" href="${wa(msgItem(e))}">Quero este · WhatsApp</a>
       <button class="btn ghost" data-cod="${esc(e.codigo)}">Ver detalhes</button></div></article>`
 }
@@ -522,7 +523,7 @@ function abrir(cod) {
     <dl>${rows.map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}</dl>
     ${e.ficha ? `<details><summary>Ficha técnica completa</summary><pre style="white-space:pre-wrap;font-size:12.5px;color:var(--muted)">${esc(e.ficha)}</pre></details>` : ''}
     <a class="btn wa" target="_blank" rel="noopener" href="${wa(msgItem(e))}">Quero este · WhatsApp</a>
-    <small style="color:var(--muted)">Vendido no estado em que se encontra. Retirada no local. Pergunte sobre instalação.</small>`
+    <small style="color:var(--muted)">Vendido no estado em que se encontra, sem garantia e sem troca. Retirada no local. Pergunte sobre instalação. <a href="/politica-de-troca-e-devolucao/#seminovos">Política de troca e devolução</a>.</small>`
   foto(); $('det').showModal()
 }
 function foto() {
