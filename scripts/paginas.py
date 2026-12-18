@@ -86,6 +86,16 @@ P = [
   intro='A Arthico fica no Jardim Consórcio e atende a zona sul de São Paulo e região: Santo Amaro, Interlagos, Campo Grande, Cidade Ademar, Jabaquara, Pedreira, Cidade Dutra, Socorro e bairros vizinhos. Fazemos instalação, manutenção, limpeza e PMOC para casas e empresas.',
   faq=[('Vocês atendem fora da zona sul?','Sim, atendemos toda a capital e a Grande São Paulo. Consulte pelo WhatsApp.'),
        ('Instalam aparelho comprado em outro lugar?','Sim. Mande o modelo e a foto do local que enviamos o orçamento.')]),
+ dict(slug='politica-de-troca-e-devolucao', tipo=None, corpo='devolucao', titulo='Política de troca, devolução e garantia | Arthico Climatização',
+  desc='Como funcionam a desistência em 7 dias, trocas, devoluções, reembolso e garantia dos kits de ar-condicionado com instalação e dos seminovos da Arthico, conforme o Código de Defesa do Consumidor.',
+  h1='Política de troca, devolução e garantia', curto='Troca e devolução',
+  intro='Regras claras para você comprar com tranquilidade: desistência em até 7 dias nas compras feitas pelo WhatsApp ou pelo site, reembolso integral, garantia do aparelho e da instalação. Tudo de acordo com o Código de Defesa do Consumidor (Lei 8.078/1990).',
+  faq=[('Comprei pelo WhatsApp. Tenho direito aos 7 dias?','Sim. Compras feitas por WhatsApp, telefone ou site são compras fora da loja, e você pode desistir em até 7 dias corridos depois de receber o aparelho, sem precisar explicar o motivo.'),
+       ('O ar-condicionado já foi instalado. Ainda posso desistir?','Sim, dentro dos 7 dias. Nós retiramos o aparelho sem custo e devolvemos o valor pago. Por isso recomendamos conferir o modelo e a capacidade (BTUs) com a nossa equipe antes da instalação.'),
+       ('Quem paga o frete e a retirada na devolução?','Na desistência em 7 dias e em caso de defeito, a Arthico paga a coleta ou a retirada. Em trocas por preferência fora desse prazo, o custo de transporte é combinado antes.'),
+       ('Em quanto tempo recebo o dinheiro de volta?','Pix ou transferência em até 10 dias úteis depois que recebemos o aparelho. No cartão, pedimos o estorno à operadora no mesmo prazo, e ele aparece na fatura conforme as regras do cartão.'),
+       ('Seminovo tem garantia?','Cada seminovo é vendido no estado descrito no anúncio e no recibo, inclusive quando ele não foi testado. Você pode ver o aparelho na nossa loja antes de comprar. Se ele chegar diferente do que foi informado, você pode devolver.'),
+       ('Posso trocar por um aparelho de outra capacidade?','Sim, dentro dos 7 dias da entrega e antes da instalação, pagando ou recebendo a diferença de preço. Depois disso, a troca depende de avaliação e é combinada caso a caso.')]),
 ]
 CSS = """:root{--ink:#0a1f3d;--navy:#0a2342;--brand:#0b3d82;--ice:#5ab4f0;--muted:#5d6b7c;--line:#e2e8ef;--bg:#f4f7fb;--ok:#1fa855}
 *{box-sizing:border-box}body{margin:0;font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:#fff}
@@ -173,6 +183,73 @@ CSS_CALC = """.calc .com{border:1px solid var(--line);border-radius:16px;padding
 """
 
 CORPO = {}
+CORPO['devolucao'] = """<section><div class="wrap texto">
+<p class="lead">Esta política vale para as compras feitas com a Arthico Climatização, marca da Globe Construction Company LTDA (CNPJ 54.389.811/0001-55): kits de ar-condicionado novo com instalação, equipamentos seminovos e serviços. Ela não tira nenhum direito que a lei garante a você.</p>
+<p><b>Resumo:</b> desistência em até 7 dias da entrega com reembolso integral, frete e retirada por nossa conta em caso de desistência ou defeito, garantia de fábrica no aparelho novo e 90 dias de garantia na instalação.</p>
+
+<h2>1. Desistência da compra em até 7 dias</h2>
+<p>Se você comprou pelo WhatsApp, por telefone ou pelo site, pode desistir em até <b>7 dias corridos</b> contados da entrega do aparelho (ou da assinatura do pedido, no caso de serviços), sem precisar dar motivo (art. 49 do Código de Defesa do Consumidor).</p>
+<ul>
+<li><b>Antes da instalação:</b> o aparelho deve estar sem uso, de preferência na embalagem original, com manual e acessórios. Agendamos a coleta sem custo.</li>
+<li><b>Depois da instalação:</b> fazemos a desinstalação e a retirada sem custo, e devolvemos o valor integral, incluindo a instalação.</li>
+<li><b>Compra na loja:</b> quando você vê e compra o equipamento pessoalmente na nossa loja, o direito de 7 dias não se aplica, mas as garantias abaixo continuam valendo.</li>
+</ul>
+
+<h2>2. Aparelho com defeito</h2>
+<p>Se o aparelho novo apresentar defeito, fale com a gente pelo WhatsApp com fotos ou vídeo e o número do pedido.</p>
+<ul>
+<li><b>Até 7 dias da entrega:</b> trocamos o aparelho por outro igual ou devolvemos o valor, como você preferir.</li>
+<li><b>Depois de 7 dias:</b> o aparelho é avaliado pela assistência técnica autorizada do fabricante, que tem até <b>30 dias</b> para consertar. Se o problema não for resolvido nesse prazo, você escolhe entre a troca por outro aparelho, a devolução do valor pago ou um abatimento no preço (art. 18 do CDC). A Arthico acompanha o atendimento junto ao fabricante para você.</li>
+</ul>
+
+<h2>3. Entrega e avaria no transporte</h2>
+<p>Confira a embalagem na entrega. Se ela estiver amassada, molhada ou violada, você pode recusar o recebimento ou anotar a avaria no comprovante de entrega e nos avisar no mesmo dia. Nesse caso enviamos outro aparelho sem custo.</p>
+
+<h2>4. Garantia</h2>
+<div class="tab"><table>
+<tr><th>O que</th><th>Garantia</th><th>Quem atende</th></tr>
+<tr><td>Aparelho novo (kits)</td><td>Garantia de fábrica, conforme o certificado do fabricante (a garantia legal de 90 dias está incluída nela)</td><td>Assistência autorizada do fabricante, com apoio da Arthico</td></tr>
+<tr><td>Serviço de instalação</td><td>90 dias a partir da conclusão (art. 26 do CDC): vazamento de gás, de água ou falha na infraestrutura que instalamos</td><td>Arthico, sem custo</td></tr>
+<tr><td>Manutenção, limpeza e conserto</td><td>90 dias sobre o serviço feito e as peças trocadas</td><td>Arthico, sem custo</td></tr>
+<tr><td>Seminovos</td><td>Conforme o estado descrito no anúncio e no recibo (veja o item 5)</td><td>Arthico</td></tr>
+</table></div>
+<p>A garantia de fábrica pode ser perdida se o aparelho for instalado, aberto ou consertado por pessoa não autorizada pelo fabricante. A instalação feita pela Arthico segue o manual do fabricante e preserva a garantia.</p>
+<p><b>A garantia não cobre:</b> mau uso, queda, quebra ou dano causado depois da entrega; oscilação ou falha da rede elétrica do imóvel; falta de limpeza dos filtros; mudança de lugar ou reinstalação feita por terceiros; e serviços extras que você contratou com outra empresa.</p>
+
+<h2>5. Equipamentos seminovos</h2>
+<ul>
+<li>Cada seminovo é vendido <b>no estado em que se encontra</b>. Antes da compra informamos por escrito o estado do aparelho, inclusive se ele foi testado ou não, e essa descrição vai no recibo.</li>
+<li>Você pode ver o equipamento pessoalmente na nossa loja, no Jardim Consórcio, antes de comprar.</li>
+<li>Comprado pelo WhatsApp ou pelo site, o seminovo também tem os <b>7 dias para desistir</b>, desde que volte nas mesmas condições em que foi entregue.</li>
+<li>Se o aparelho chegar diferente do que foi descrito (outro modelo, capacidade, peça faltando ou defeito que não foi informado), você pode devolver e recebe o valor integral, com a retirada por nossa conta.</li>
+</ul>
+
+<h2>6. Trocas por preferência</h2>
+<p>Quer outro modelo ou outra capacidade? Dentro dos 7 dias da entrega e antes da instalação, trocamos pagando ou devolvendo a diferença de preço. Depois desse prazo, ou com o aparelho já instalado, a troca é avaliada caso a caso e combinada antes, por escrito.</p>
+
+<h2>7. Reembolso</h2>
+<ul>
+<li><b>Pix, transferência ou boleto:</b> devolvemos na conta do titular da compra em até 10 dias úteis depois de recebermos o aparelho.</li>
+<li><b>Cartão de crédito:</b> pedimos o estorno à operadora no mesmo prazo. O crédito aparece na fatura atual ou na seguinte, conforme o banco.</li>
+<li>Na desistência em 7 dias, o reembolso é do valor total pago, incluindo frete e instalação.</li>
+</ul>
+
+<h2>8. Como pedir troca, devolução ou garantia</h2>
+<ol>
+<li>Chame no WhatsApp <a href="https://wa.me/551156144306?text=Ol%C3%A1!%20Quero%20pedir%20troca%2C%20devolu%C3%A7%C3%A3o%20ou%20garantia.">(11) 5614-4306</a> ou escreva para <a href="mailto:contato@arthico.com.br">contato@arthico.com.br</a> com o número do pedido ou a nota fiscal, o motivo e fotos ou vídeo, se for defeito.</li>
+<li>Respondemos em até 1 dia útil com o protocolo e o próximo passo.</li>
+<li>Agendamos a coleta, a retirada ou a visita técnica no seu endereço.</li>
+<li>Depois de recebermos o aparelho, fazemos a troca ou o reembolso nos prazos acima.</li>
+</ol>
+<p>Atendimento de segunda a sexta, das 8h30 às 17h. Endereço para devolução e retirada na loja: Rua Plácido Nunes Vieira, 102, Jardim Consórcio, São Paulo/SP, CEP 04436-040.</p>
+
+<h2>9. Compras de empresas</h2>
+<p>Para empresas que compram equipamentos para revenda ou para uso em sua atividade, valem as condições da proposta comercial assinada. Na falta delas, vale esta política.</p>
+
+<p class="nota">Política atualizada em 18 de dezembro de 2026. Se houver diferença entre esta página e a lei, vale o que for mais favorável a você.</p>
+</div></section>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","@id":"https://arthico.com.br/#empresa","name":"Arthico Climatização","url":"https://arthico.com.br/","hasMerchantReturnPolicy":{"@type":"MerchantReturnPolicy","applicableCountry":"BR","returnPolicyCountry":"BR","returnPolicyCategory":"https://schema.org/MerchantReturnFiniteReturnWindow","merchantReturnDays":7,"returnMethod":"https://schema.org/ReturnByMail","returnFees":"https://schema.org/FreeReturn","refundType":"https://schema.org/FullRefund","merchantReturnLink":"https://arthico.com.br/politica-de-troca-e-devolucao/"}}</script>
+"""
 CORPO['instalar'] = """<section><div class="wrap texto">
 <h2>O que entra no preço da instalação</h2>
 <p>O valor de instalar um ar-condicionado muda bastante de um lugar para outro. Antes de comparar orçamentos, veja o que está incluso em cada um:</p>
@@ -323,7 +400,7 @@ const brl = (v) => v.toLocaleString('pt-BR', {{ style: 'currency', currency: 'BR
 {estoque}
 <section style="background:var(--bg)"><div class="wrap faq"><h2>Perguntas frequentes</h2>{faq}</div></section>
 <section><div class="wrap"><h2>Veja também</h2><div class="links"><a href="/">Página inicial</a><a href="/seminovos/">Seminovos à pronta entrega</a>{outros}</div></div></section>
-<footer><div class="wrap"><span>© Arthico Climatização</span><a href="{MAPS}" target="_blank" rel="noopener">Rua Plácido Nunes Vieira, 102 · Jardim Consórcio · São Paulo, SP · CEP 04436-040</a><span>Seg a sex, 8h30 às 17h · WhatsApp (11) 5614-4306</span><small style="flex-basis:100%;font-size:12.5px">Arthico Climatização é uma marca de Globe Construction Company LTDA · CNPJ 54.389.811/0001-55 · Av. Paulista, 1471, conj. 511, sala 02, Bela Vista, São Paulo/SP, CEP 01311-927</small></div></footer>
+<footer><div class="wrap"><span>© Arthico Climatização</span><a href="{MAPS}" target="_blank" rel="noopener">Rua Plácido Nunes Vieira, 102 · Jardim Consórcio · São Paulo, SP · CEP 04436-040</a><span>Seg a sex, 8h30 às 17h · WhatsApp (11) 5614-4306</span><small style="flex-basis:100%;font-size:12.5px"><a href="/politica-de-troca-e-devolucao/">Troca, devolução e garantia</a> · Arthico Climatização é uma marca de Globe Construction Company LTDA · CNPJ 54.389.811/0001-55 · Av. Paulista, 1471, conj. 511, sala 02, Bela Vista, São Paulo/SP, CEP 01311-927</small></div></footer>
 </body>
 </html>
 '''
