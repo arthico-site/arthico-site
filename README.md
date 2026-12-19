@@ -10,6 +10,12 @@ Vitrine dos equipamentos à venda, com botão de WhatsApp, e o **Painel Arthico*
 - `kits/modelos.json`: aparelhos e custo (hoje com dados de EXEMPLO; virá da tabela da Denteck). `kits/regras.json`: margem (padrão, por tipo ou por marca) e preço da instalação padrão por tipo e faixa de BTU. A pasta `/kits` não é servida pelo site.
 - `netlify/functions/foto.mjs`: `/api/foto/:id`, fotos vindas do ERP.
 
+## Busca e "Informe seu CEP"
+- `busca.js` (em todas as páginas, no topo): busca kits (`/api/kits`), seminovos (`/api/estoque`) e páginas do site; e o campo de CEP, sem cadastro.
+- O CEP é consultado no ViaCEP e comparado com as regras de `atendimento.json` (regiões atendidas, taxa de deslocamento, textos). Edite esse arquivo para mudar as regiões.
+- O CEP fica só no navegador do cliente (localStorage) e entra sozinho nas mensagens de WhatsApp do site.
+- Páginas novas: basta `<script src="/busca.js" defer></script>`; sem `<div id="bc">`, a busca entra no `<header>` antes do botão do WhatsApp.
+
 ## Painel (`/admin`)
 - Preact + htm sem etapa de build (`admin/js/vendor.js` já vem empacotado: preact 10.29.8, htm 3.1.1, @supabase/supabase-js 2.120.1).
 - Banco, login e fotos no Supabase. Endereço e chave pública em `admin/config.js` (ou variáveis `SUPABASE_URL`/`SUPABASE_KEY` no Netlify para a função do site).

@@ -1,0 +1,31 @@
+{
+  "_leia": "Regras do 'Informe seu CEP' do site (busca.js). Edite aqui. Cada região: nome, uf, cidades (nome como nos Correios), atende (true/false), taxa (número em reais; 0 = sem taxa; null = não mostrar valor), titulo e texto que o cliente vê. faixas_cep só é usado se o ViaCEP estiver fora do ar. A primeira região que bater vale. 'fora' vale para o resto do Brasil.",
+  "regioes": [
+    {
+      "nome": "São Paulo (capital)",
+      "uf": "SP",
+      "cidades": ["São Paulo"],
+      "faixas_cep": [["01000000", "05999999"], ["08000000", "08499999"]],
+      "atende": true,
+      "taxa": 0,
+      "titulo": "Atendemos a sua região",
+      "texto": "Instalação padrão já inclusa no preço do kit."
+    },
+    {
+      "nome": "Grande São Paulo",
+      "uf": "SP",
+      "cidades": ["Arujá", "Barueri", "Biritiba-Mirim", "Caieiras", "Cajamar", "Carapicuíba", "Cotia", "Diadema", "Embu das Artes", "Embu-Guaçu", "Ferraz de Vasconcelos", "Francisco Morato", "Franco da Rocha", "Guararema", "Guarulhos", "Itapecerica da Serra", "Itapevi", "Itaquaquecetuba", "Jandira", "Juquitiba", "Mairiporã", "Mauá", "Mogi das Cruzes", "Osasco", "Pirapora do Bom Jesus", "Poá", "Ribeirão Pires", "Rio Grande da Serra", "Salesópolis", "Santa Isabel", "Santana de Parnaíba", "Santo André", "São Bernardo do Campo", "São Caetano do Sul", "São Lourenço da Serra", "Suzano", "Taboão da Serra", "Vargem Grande Paulista"],
+      "faixas_cep": [["06000000", "09999999"]],
+      "atende": true,
+      "taxa": null,
+      "titulo": "Atendemos a sua região",
+      "texto": "Pode haver taxa de deslocamento, informada no orçamento antes de fechar."
+    }
+  ],
+  "fora": {
+    "nome": "Outras regiões",
+    "atende": false,
+    "titulo": "Consulte o atendimento",
+    "texto": "Ainda não instalamos nessa região de forma regular. Fale com a gente: os seminovos podem ser retirados no nosso endereço ou enviados por transportadora."
+  }
+}
