@@ -28,12 +28,18 @@ P = [
   h1='Qual ar-condicionado escolher para cada espaço', curto='Qual tipo escolher',
   intro='Hi-wall, piso-teto, cassete, duto, multi split ou splitão: cada tipo serve melhor para um espaço. Veja a comparação e escolha com segurança.',
   faq=[('Qual o ar-condicionado mais econômico?','Em geral, o split inverter com selo A do Procel. O tipo importa menos do que o tamanho certo e a tecnologia inverter.')]),
- dict(slug='limpeza-manutencao-ar-condicionado', tipo=None, corpo='limpeza', titulo='Limpeza e manutenção de ar-condicionado: de quanto em quanto tempo? | Arthico',
-  desc='Saiba de quanto em quanto tempo limpar o filtro, higienizar e revisar o ar-condicionado, os sinais de que precisa de manutenção e o que é PMOC. Atendimento em São Paulo.',
-  h1='Limpeza e manutenção de ar-condicionado: o guia completo', curto='Limpeza e manutenção',
-  intro='Ar-condicionado limpo gela melhor, gasta menos energia e faz bem à saúde. Veja a frequência de cada cuidado e quando chamar um técnico.',
-  faq=[('Posso limpar o ar-condicionado sozinho?','A limpeza dos filtros, sim. A higienização interna e a revisão de gás e parte elétrica devem ser feitas por técnico, para não danificar o aparelho.'),
-       ('A Arthico faz manutenção em São Paulo?','Sim, em casas e empresas, incluindo PMOC. Peça o orçamento pelo WhatsApp.')]),
+ dict(slug='limpeza-manutencao-ar-condicionado', tipo=None, corpo='limpeza', mod='2026-12-21', titulo='Limpeza e manutenção de ar-condicionado em São Paulo | Arthico',
+  desc='Limpeza, higienização e manutenção de ar-condicionado em São Paulo e Grande SP, para casas e empresas. Garantia de 90 dias no serviço. Orçamento pelo WhatsApp (11) 5614-4306.',
+  h1='Limpeza e manutenção de ar-condicionado em São Paulo', curto='Limpeza e manutenção',
+  intro='Seu ar está com cheiro ruim, pingando ou demorando para gelar? A Arthico faz a higienização, a revisão e o conserto em casas e empresas de São Paulo e da Grande São Paulo. Mande uma foto do aparelho pelo WhatsApp e receba o orçamento antes de marcar.',
+  faq=[('Quanto custa a limpeza de ar-condicionado?','Depende do tipo e da capacidade do aparelho, da quantidade e do acesso à unidade externa. Mande as fotos pelo WhatsApp e enviamos o valor antes de marcar a visita. Se houver taxa de deslocamento na Grande São Paulo, ela já aparece no orçamento.'),
+       ('Quanto tempo demora?','Varia com o tipo de aparelho, a quantidade e o nível de sujeira. Informamos o tempo previsto ao agendar.'),
+       ('Limpeza e higienização são a mesma coisa?','Não. A limpeza dos filtros você mesmo pode fazer em casa. A higienização é feita por técnico e alcança a serpentina, a turbina e a bandeja, onde se acumulam mofo e poeira.'),
+       ('Posso limpar o ar-condicionado sozinho?','Os filtros, sim. A higienização interna e a revisão de gás e parte elétrica devem ser feitas por técnico, para não danificar o aparelho nem correr risco de choque.'),
+       ('Preciso colocar gás todo ano?','Não. O gás circula em um circuito fechado e não se gasta com o uso. Se está faltando, há vazamento, e ele precisa ser encontrado e consertado antes da recarga.'),
+       ('Meu ar está pingando dentro de casa. O que pode ser?','Na maioria das vezes é o dreno entupido ou a bandeja suja. Também pode ser instalação fora de nível ou gelo na serpentina. Desligue o aparelho e mande um vídeo pelo WhatsApp.'),
+       ('Vocês atendem aparelho comprado ou instalado por outra empresa?','Sim. Mande a marca, o modelo e uma foto das duas unidades.'),
+       ('O serviço tem garantia?','Sim, 90 dias sobre o serviço feito e as peças trocadas.')]),
  dict(slug='facilities-manutencao-predial-sao-paulo', tipo=None, corpo='facilities', titulo='Facilities e manutenção predial para redes de lojas e condomínios em SP | Arthico',
   desc='Manutenção predial e de ar-condicionado com contrato mensal para redes de lojas, franquias, comércios e condomínios em São Paulo: PMOC, elétrica, hidráulica, pintura e pequenos reparos. Orçamento pelo WhatsApp.',
   h1='Facilities para redes de lojas, comércios e condomínios em São Paulo', curto='Facilities e manutenção predial',
@@ -270,6 +276,8 @@ CORPO['instalar'] = """<section><div class="wrap texto">
 <p>Na Arthico, o <b>kit instalado</b> já inclui o aparelho novo, o frete e a instalação padrão em São Paulo. Assim você sabe o total antes de fechar e não tem surpresa. <a href="/#kits">Veja os kits e os preços</a> ou <a href="/calculadora-btu/">calcule a capacidade certa para o seu cômodo</a>.</p>
 <h2>Já tem o aparelho?</h2>
 <p>Também instalamos aparelhos comprados em outro lugar. Mande pelo WhatsApp o modelo, a foto do local onde vai a evaporadora e da área da condensadora, e a distância aproximada entre elas. Respondemos com o orçamento fechado.</p>
+<h2>Depois de instalar</h2>
+<p>Para o aparelho durar mais e não pesar na conta de luz, lave os filtros a cada 15 a 30 dias e programe a <a href="/limpeza-manutencao-ar-condicionado/">limpeza e manutenção do ar-condicionado</a> com um técnico.</p>
 </div></section>"""
 CORPO['inverter'] = """<section><div class="wrap texto">
 <h2>Simule a sua conta de luz</h2>
@@ -309,19 +317,47 @@ CORPO['tipos'] = """<section><div class="wrap texto">
 <h2>Multi split vale a pena?</h2><p>Vale quando o prédio não permite várias condensadoras na fachada ou quando falta espaço na área técnica. Se cada cômodo pode ter a sua condensadora, vários hi-wall costumam sair mais em conta.</p>
 </div></section>"""
 CORPO['limpeza'] = """<section><div class="wrap texto">
+<h2>De qual serviço você precisa?</h2>
+<div class="planos">
+<div><h3>Higienização</h3><p>Para cheiro de mofo, poeira ou aparelho há mais de 6 meses sem limpeza interna.</p><a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/551156144306?text=Ol%C3%A1!%20Quero%20um%20or%C3%A7amento%20de%20higieniza%C3%A7%C3%A3o%20de%20ar-condicionado.">Orçar higienização</a></div>
+<div><h3>Manutenção e conserto</h3><p>Para aparelho que não gela, pinga, faz barulho, forma gelo ou desliga sozinho.</p><a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/551156144306?text=Ol%C3%A1!%20Meu%20ar-condicionado%20est%C3%A1%20com%20problema%20e%20quero%20um%20or%C3%A7amento%20de%20conserto.">Contar o problema</a></div>
+<div><h3>Contrato para empresas</h3><p>Visitas programadas e PMOC para lojas, escritórios, clínicas e condomínios.</p><a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/551156144306?text=Ol%C3%A1!%20Quero%20uma%20proposta%20de%20manuten%C3%A7%C3%A3o%20de%20ar-condicionado%20e%20PMOC%20para%20a%20minha%20empresa.">Pedir proposta</a></div>
+</div>
+<h2>O que está incluído</h2>
+<div class="tab"><table><thead><tr><th>Serviço</th><th>O que fazemos</th></tr></thead><tbody>
+<tr><td><b>Higienização</b></td><td>Limpeza dos filtros, da serpentina, da turbina e da bandeja da unidade interna, desobstrução do dreno e teste de funcionamento.</td></tr>
+<tr><td><b>Manutenção preventiva</b></td><td>Limpeza da condensadora, conferência do gás e da parte elétrica, medição da temperatura do ar e verificação de ruídos e vazamentos.</td></tr>
+<tr><td><b>Conserto</b></td><td>Diagnóstico do defeito e orçamento. Peças e recarga de gás são cobradas à parte e só são feitas com a sua aprovação.</td></tr>
+</tbody></table></div>
+<p>Atendemos split hi-wall, piso-teto, cassete, duto, multi split, splitão e self contained. O serviço tem <a href="/politica-de-troca-e-devolucao/">90 dias de garantia</a>.</p>
+<h2>Como funciona</h2>
+<ol><li><b>Você manda as fotos</b>: unidade interna, unidade externa e etiqueta com o modelo. Conte o que está acontecendo e informe o seu bairro.</li>
+<li><b>Enviamos o orçamento</b>: com o que está incluído, antes de marcar.</li>
+<li><b>Fazemos o serviço</b>: no dia combinado, com o aparelho testado na sua frente ao final.</li>
+<li><b>Você sabe o que vem depois</b>: avisamos se algo precisa de conserto e quando fazer a próxima limpeza.</li></ol>
+<h2>Sintomas e causas mais comuns</h2>
+<div class="tab"><table><thead><tr><th>O que acontece</th><th>Causa provável</th><th>O que fazer</th></tr></thead><tbody>
+<tr><td>Cheiro de mofo ao ligar</td><td>Fungos na serpentina, na turbina ou na bandeja</td><td>Higienização</td></tr>
+<tr><td>Pinga água dentro do ambiente</td><td>Dreno entupido ou bandeja suja</td><td>Desligue e peça a limpeza do dreno</td></tr>
+<tr><td>Demora para gelar</td><td>Filtro sujo, condensadora suja ou falta de gás</td><td>Lave o filtro; se continuar, chame um técnico</td></tr>
+<tr><td>Gelo na tubulação</td><td>Pouca passagem de ar ou vazamento de gás</td><td>Desligue e chame um técnico</td></tr>
+<tr><td>Barulho diferente</td><td>Turbina suja, peça solta ou motor com desgaste</td><td>Manutenção</td></tr>
+<tr><td>Desliga sozinho ou derruba o disjuntor</td><td>Problema elétrico ou superaquecimento</td><td>Não religue; chame um técnico</td></tr>
+</tbody></table></div>
+<p class="nota">As causas são as mais frequentes. O diagnóstico certo depende da avaliação do aparelho.</p>
 <h2>De quanto em quanto tempo fazer</h2>
 <div class="tab"><table><thead><tr><th>O que fazer</th><th>Frequência</th><th>Quem faz</th></tr></thead><tbody>
-<tr><td>Lavar os filtros da evaporadora</td><td>A cada 15 a 30 dias de uso</td><td>Você mesmo: tire, lave com água e sabão neutro, deixe secar e recoloque.</td></tr>
-<tr><td>Higienização completa (serpentina, bandeja, turbina)</td><td>A cada 6 meses em casa; com mais frequência em comércio</td><td>Técnico</td></tr>
-<tr><td>Revisão da condensadora, gás e parte elétrica</td><td>1 vez por ano</td><td>Técnico</td></tr>
-<tr><td>PMOC (Plano de Manutenção, Operação e Controle)</td><td>Obrigatório em ambientes de uso coletivo climatizados</td><td>Empresa com responsável técnico</td></tr>
+<tr><td>Lavar os filtros da unidade interna</td><td>A cada 15 a 30 dias de uso</td><td>Você mesmo: tire, lave com água e sabão neutro, deixe secar à sombra e recoloque.</td></tr>
+<tr><td>Higienização completa</td><td>A cada 6 meses em casa; com mais frequência em comércio</td><td>Técnico</td></tr>
+<tr><td>Revisão da condensadora, do gás e da parte elétrica</td><td>1 vez por ano</td><td>Técnico</td></tr>
 </tbody></table></div>
-<h2>Sinais de que precisa de manutenção</h2>
-<ul><li>Cheiro de mofo ou de "guardado" ao ligar.</li><li>Pingando água dentro do ambiente.</li><li>Demora para gelar ou não gela mais como antes.</li><li>Barulho diferente, gelo na tubulação ou conta de luz subindo.</li></ul>
-<h2>Por que vale a pena</h2>
-<p>Filtro e serpentina sujos fazem o aparelho trabalhar mais, gastar mais energia e espalhar fungos e bactérias pelo ar. A manutenção em dia aumenta a vida útil do equipamento e evita consertos caros.</p>
+<p>Quem tem animais em casa, alergia ou mora perto de avenida movimentada costuma precisar de limpezas mais próximas.</p>
+<h2>Regiões atendidas</h2>
+<p>Ficamos no Jardim Consórcio, na <a href="/instalacao-ar-condicionado-zona-sul-sp/">zona sul de São Paulo</a>, perto de Interlagos, Santo Amaro, Campo Grande, Cidade Ademar, Jabaquara e Socorro. Atendemos toda a capital e também a Grande São Paulo, como Diadema, São Bernardo do Campo, Santo André, Osasco, Taboão da Serra e Guarulhos. Fora da capital pode haver taxa de deslocamento, informada no orçamento.</p>
 <h2>PMOC para empresas</h2>
-<p>Pela Lei 13.589/2018, edifícios de uso público e coletivo com ar-condicionado precisam manter um PMOC. A Arthico faz o plano e a manutenção para lojas, escritórios, clínicas e condomínios em São Paulo.</p>
+<p>PMOC é o Plano de Manutenção, Operação e Controle do ar-condicionado. A <a href="https://planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13589.htm" target="_blank" rel="noopener">Lei 13.589/2018</a> exige esse plano em edifícios de uso público e coletivo com ambientes climatizados. A Arthico faz o plano e as manutenções. Se você também precisa de elétrica, hidráulica e pequenos reparos, veja os <a href="/facilities-manutencao-predial-sao-paulo/">contratos de facilities</a>.</p>
+<h2>Limpar, consertar ou trocar?</h2>
+<p>Se o aparelho é antigo, usa gás R-22 e precisa de uma peça cara, como o compressor, compare o conserto com a troca. Veja <a href="/inverter-ou-convencional/">quanto um inverter economiza</a> na conta de luz e o preço dos <a href="/#kits/hi-wall">kits novos com instalação</a>.</p>
 </div></section>"""
 CORPO['facilities'] = """<section><div class="wrap texto">
 <h2>Para quem é</h2>
@@ -331,7 +367,7 @@ CORPO['facilities'] = """<section><div class="wrap texto">
 <div><h3>Condomínios</h3><p>Manutenção das áreas comuns, PMOC do salão, academia e portaria, bombas, iluminação, pintura e reparos. Também padronizamos e instalamos o ar-condicionado dos apartamentos.</p><a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/551156144306?text=Ol%C3%A1!%20Quero%20uma%20proposta%20de%20manuten%C3%A7%C3%A3o%20para%20o%20meu%20condom%C3%ADnio.">Proposta para meu condomínio</a></div>
 </div>
 <h2>O que cuidamos</h2>
-<ul><li><b>Climatização</b>: limpeza e higienização, revisão de gás e parte elétrica, conserto, troca e instalação de aparelhos, PMOC (Lei 13.589/2018).</li>
+<ul><li><b>Climatização</b>: <a href="/limpeza-manutencao-ar-condicionado/">limpeza e higienização de ar-condicionado</a>, revisão de gás e parte elétrica, conserto, troca e instalação de aparelhos, PMOC (Lei 13.589/2018).</li>
 <li><b>Elétrica</b>: quadros, disjuntores, tomadas, iluminação e troca de lâmpadas, novos pontos para equipamentos.</li>
 <li><b>Hidráulica</b>: vazamentos, torneiras e registros, descargas, bombas e caixas d'água, drenos.</li>
 <li><b>Civil e acabamento</b>: pintura, retoques, forro, pisos e pequenas reformas de loja.</li></ul>
@@ -417,8 +453,9 @@ for p in P:
     open(os.path.join(root, p['slug'], 'index.html'), 'w').write(pagina(p))
 urls = [('', '1.0', 'daily'), ('seminovos/', '0.9', 'daily')] + [(p['slug'] + '/', '0.8', 'daily' if p['tipo'] is not None else 'monthly') for p in P]
 urls = [(u, '0.9' if u == 'calculadora-btu/' else pr, f) for u, pr, f in urls]
+MOD = {p['slug'] + '/': p['mod'] for p in P if p.get('mod')}  # data da última mudança de conteúdo da página
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(
-    f'  <url>\n    <loc>{BASE}/{u}</loc>\n    <lastmod>2026-12-17</lastmod>\n    <changefreq>{f}</changefreq>\n    <priority>{pr}</priority>\n  </url>\n' for u, pr, f in urls) + '</urlset>\n'
+    f'  <url>\n    <loc>{BASE}/{u}</loc>\n    <lastmod>{MOD.get(u, '2026-12-17')}</lastmod>\n    <changefreq>{f}</changefreq>\n    <priority>{pr}</priority>\n  </url>\n' for u, pr, f in urls) + '</urlset>\n'
 open(os.path.join(root, 'sitemap.xml'), 'w').write(sm)
 links = ' · '.join(f'<a href="/{p["slug"]}/">{html.escape(p["curto"])}</a>' for p in P)
 print(links)
