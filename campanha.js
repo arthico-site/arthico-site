@@ -10,8 +10,8 @@
  *   taxas          -> taxa da maquininha, em %, para cada número de parcelas
  *   repassar       -> true: a taxa entra no preço do cartão (a Arthico recebe o mesmo valor do Pix)
  *                     false: cartão pelo mesmo preço do Pix (a Arthico paga a taxa)
- *   taxasDeExemplo -> true enquanto as taxas não forem as reais. Em arthico.com.br, valores de exemplo NUNCA aparecem:
- *                     o site só diz "até 6x no cartão", sem simulador. Ao preencher as taxas reais, mude para false.
+ *   taxasDeExemplo -> true enquanto as taxas não forem as reais. No site publicado, valores de exemplo NUNCA
+ *                     aparecem: o kit diz "até 6x no cartão" e convida a simular pelo WhatsApp. Ao preencher as taxas reais, mude para false.
  */
 (function () {
   var CONFIG = {
@@ -38,8 +38,9 @@
   C.botao = 'Quero no preço de verão';
   C.selo = 'Preço de verão';
 
-  var producao = /(^|\.)arthico\.com\.br$/.test(location.hostname);
-  var mostraValores = !(CONFIG.taxasDeExemplo && producao);
+  // Taxa de exemplo só aparece em teste: computador local e prévia de PR do Netlify
+  var teste = /^(localhost|127\.0\.0\.1|deploy-preview-\d+--arthico-site\.netlify\.app)$/.test(location.hostname);
+  var mostraValores = !CONFIG.taxasDeExemplo || teste;
   var ex = CONFIG.taxasDeExemplo ? ' (exemplo)' : '';
   var escapa = function (t) { return String(t == null ? '' : t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); };
 
@@ -52,7 +53,7 @@
 
   // Texto do cartão de um kit, com o botão do simulador
   C.cartao = function (k) {
-    if (!mostraValores) return 'ou em até <strong>' + n + 'x no cartão</strong><br>valor confirmado antes de fechar';
+    if (!mostraValores) return 'ou em até <strong>' + n + 'x no cartão</strong>, na maquininha<br><a class="camp-sim" target="_blank" rel="noopener" href="' + escapa(link(C.msgSimular(k))) + '">Simular no WhatsApp</a>';
     var s = C.simular(k.preco, n);
     return 'ou <strong>' + n + 'x de ' + reais(s.parcela, 2) + '</strong> no cartão' + ex + '<br>total no cartão: ' + reais(s.total, 2)
       + '<br><button type="button" class="camp-sim" data-camp-sim="' + escapa(JSON.stringify(k)) + '">Simular no cartão</button>';
@@ -60,6 +61,9 @@
   C.msg = function (k, s) {
     return 'Olá! Quero no preço de verão o kit instalado ' + k.sku + ' – ' + k.nome + ' (' + (k.apd ? 'a partir de ' : '') + reais(k.preco, 0) + ' no Pix). '
       + (s ? 'Quero pagar no cartão em ' + s.vezes + 'x' + (CONFIG.taxasDeExemplo ? '' : ' de ' + reais(s.parcela, 2) + ' (total ' + reais(s.total, 2) + ')') + '. ' : '') + 'Meu bairro/CEP: ';
+  };
+  C.msgSimular = function (k) {
+    return 'Olá! Quero simular no cartão, em até ' + n + 'x, o kit instalado ' + k.sku + ' – ' + k.nome + ' (' + (k.apd ? 'a partir de ' : '') + reais(k.preco, 0) + ' no Pix). Meu bairro/CEP: ';
   };
   var link = function (msg) { return 'https://wa.me/551156144306?text=' + encodeURIComponent(msg); };
 
@@ -72,7 +76,7 @@
     + '.camp-pg{background:#fff8e1;border:1px solid #f3dc9a;border-radius:14px;padding:14px 18px;margin:0 0 26px;font-size:15px}'
     + '.camp-kits .card img{object-fit:contain;background:#fff;padding:10px}.camp-kits .card .btn{white-space:normal;text-align:center}'
     + '.kc .btn.wa,.kit .btn.wa{white-space:normal;text-align:center;line-height:1.25}'
-    + '.camp-sim{border:1px solid var(--brand);border-radius:999px;background:#fff;margin-top:8px;padding:8px 14px;font-weight:600;font-size:13.5px;line-height:1.3;font-family:inherit;color:var(--brand);cursor:pointer}'
+    + '.camp-sim{display:inline-block;text-decoration:none;border:1px solid var(--brand);border-radius:999px;background:#fff;margin-top:8px;padding:8px 14px;font-weight:600;font-size:13.5px;line-height:1.3;font-family:inherit;color:var(--brand);cursor:pointer}'
     + '#camp-dlg{border:0;border-radius:18px;padding:0;width:calc(100% - 24px);max-width:440px;color:#0a1f3d;box-shadow:0 30px 80px rgba(0,0,0,.35)}#camp-dlg::backdrop{background:rgba(8,20,30,.6)}'
     + '#camp-dlg form{padding:24px;margin:0}#camp-dlg h3{margin:0 44px 2px 0;font-size:20px;line-height:1.3}#camp-dlg p{margin:0 0 14px;font-size:14.5px;color:#5d6b7c}'
     + '#camp-dlg .x{position:absolute;right:12px;top:12px;width:40px;height:40px;border:0;border-radius:50%;background:#f4f7fb;font-size:17px;cursor:pointer;color:inherit}'
@@ -85,7 +89,7 @@
 
   C.condicoes = '<b>' + CONFIG.nome + ': durante todo o verão, até ' + ate + '.</b> O preço anunciado é no Pix, com aparelho novo e instalação padrão. '
     + 'Se preferir, pague em até ' + n + 'x no cartão, na maquininha'
-    + (!mostraValores ? ': informamos o valor das parcelas e o total antes de fechar.' : !CONFIG.repassar ? ', pelo mesmo preço.' : ': simule as parcelas em cada kit e veja o total.');
+    + (!mostraValores ? ': peça a simulação pelo WhatsApp e receba o valor das parcelas e o total antes de fechar.' : !CONFIG.repassar ? ', pelo mesmo preço.' : ': simule as parcelas em cada kit e veja o total.');
 
   // Simulador: uma janela só, aberta por qualquer botão "Simular no cartão" (inclusive os criados depois)
   function abrirSimulador(k) {

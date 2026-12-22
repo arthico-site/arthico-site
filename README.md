@@ -18,7 +18,7 @@ Vitrine dos equipamentos à venda, com botão de WhatsApp, e o **Painel Arthico*
 
 ## Campanha dos kits
 - `campanha.js` (carregado sem defer em todas as páginas): faixa no topo, "no Pix" e parcelas no cartão em cada kit, simulador de parcelas e botão da campanha. Tudo se muda no bloco `CONFIG`: data final, taxas da maquininha, repassar ou não a taxa, ligar/desligar. Depois da data final a campanha some sozinha.
-- Taxas de exemplo (`taxasDeExemplo: true`) nunca aparecem em arthico.com.br. Preencha as reais antes de publicar.
+- Taxas de exemplo (`taxasDeExemplo: true`) só aparecem em teste (localhost e prévia de PR). No site publicado, o kit convida a simular pelo WhatsApp até as taxas reais serem preenchidas.
 - Seminovos não entram na campanha.
 
 ## Painel (`/admin`)
