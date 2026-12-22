@@ -8,6 +8,7 @@
  *   fim            -> último dia da campanha (AAAA-MM-DD, horário de São Paulo). Depois dele a campanha some sozinha
  *   parcelas       -> máximo de vezes no cartão
  *   taxas          -> taxa da maquininha, em %, para cada número de parcelas
+ *                     Hoje: tabela padrão do PagBank (Visa e Mastercard, vendas acima de R$ 2.000/mês), não a promocional de 30 dias.
  *   repassar       -> true: a taxa entra no preço do cartão (a Arthico recebe o mesmo valor do Pix)
  *                     false: cartão pelo mesmo preço do Pix (a Arthico paga a taxa)
  *   taxasDeExemplo -> true enquanto as taxas não forem as reais. No site publicado, valores de exemplo NUNCA
@@ -19,8 +20,8 @@
     nome: 'Verão Arthico',
     fim: '2027-03-20',
     parcelas: 6,
-    taxas: { 1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6 },
-    taxasDeExemplo: true,
+    taxas: { 1: 3.49, 2: 4.97, 3: 6.45, 4: 7.92, 5: 9.40, 6: 10.88 },
+    taxasDeExemplo: false,
     repassar: true
   };
 
@@ -106,7 +107,7 @@
       + opcoes.map(function (s) {
         return '<label><input type="radio" name="vezes" value="' + s.vezes + '"' + (s.vezes === n ? ' checked' : '') + '><span><b>' + s.vezes + 'x de ' + reais(s.parcela, 2) + '</b></span><small>total ' + reais(s.total, 2) + '</small></label>';
       }).join('')
-      + '<p style="margin-top:14px">Isto é uma simulação. O pagamento é feito na maquininha.' + (k.apd ? ' Neste tipo de kit o valor final sai na visita técnica, e as parcelas mudam junto.' : ' Adicionais de instalação, se precisar, são orçados antes.') + '</p>'
+      + '<p style="margin-top:14px">Isto é uma simulação. O pagamento é feito na maquininha, com Visa ou Mastercard. Outras bandeiras podem ter outro valor.' + (k.apd ? ' Neste tipo de kit o valor final sai na visita técnica, e as parcelas mudam junto.' : ' Adicionais de instalação, se precisar, são orçados antes.') + '</p>'
       + '<a class="btn wa" target="_blank" rel="noopener"></a></form>';
     var botao = d.querySelector('a.btn');
     var escolher = function () {
