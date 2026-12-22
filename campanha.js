@@ -17,7 +17,7 @@
   var CONFIG = {
     ativa: true,
     nome: 'Verão Arthico',
-    fim: '2027-01-31',
+    fim: '2027-03-20',
     parcelas: 6,
     taxas: { 1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6 },
     taxasDeExemplo: true,
@@ -83,7 +83,7 @@
     + '@media(max-width:600px){.camp-faixa div{padding:8px 10px}.camp-faixa,.camp-faixa b{font-size:13.5px}.camp-faixa u{display:none}}';
   document.head.appendChild(css);
 
-  C.condicoes = '<b>' + CONFIG.nome + ', até ' + ate + '.</b> O preço anunciado é no Pix, com aparelho novo e instalação padrão. '
+  C.condicoes = '<b>' + CONFIG.nome + ': durante todo o verão, até ' + ate + '.</b> O preço anunciado é no Pix, com aparelho novo e instalação padrão. '
     + 'Se preferir, pague em até ' + n + 'x no cartão, na maquininha'
     + (!mostraValores ? ': informamos o valor das parcelas e o total antes de fechar.' : !CONFIG.repassar ? ', pelo mesmo preço.' : ': simule as parcelas em cada kit e veja o total.');
 
