@@ -17,56 +17,56 @@
    "foto": "/fotos/kits/KIT-HW-001.jpg"
   },
   {
-   "sku": "KIT-HW-002",
+   "sku": "KIT-HW-007",
    "tipo": "hi-wall",
    "marca": "TCL",
-   "linha": "Elite GV",
+   "linha": "Breezein AI",
    "btu": 12000,
    "ciclo": "frio",
    "tensao": "220 V",
    "inverter": true,
-   "wifi": false,
-   "preco_kit": 3770,
-   "foto": "/fotos/kits/KIT-HW-002.jpg"
+   "wifi": true,
+   "preco_kit": 3690,
+   "foto": "/fotos/kits/KIT-HW-007.jpg"
   },
   {
-   "sku": "KIT-HW-003",
+   "sku": "KIT-HW-008",
    "tipo": "hi-wall",
-   "marca": "Hitachi",
-   "linha": "Airhome 600",
+   "marca": "Agratto",
+   "linha": "Liv Top",
    "btu": 18000,
    "ciclo": "frio",
    "tensao": "220 V",
    "inverter": true,
    "wifi": false,
-   "preco_kit": 5470,
-   "foto": "/fotos/kits/KIT-HW-003.jpg"
+   "preco_kit": 5040,
+   "foto": "/fotos/kits/KIT-HW-008.jpg"
   },
   {
-   "sku": "KIT-HW-004",
+   "sku": "KIT-HW-009",
    "tipo": "hi-wall",
-   "marca": "Hitachi",
-   "linha": "Airhome 600",
+   "marca": "Agratto",
+   "linha": "Zen Top",
    "btu": 24000,
    "ciclo": "frio",
    "tensao": "220 V",
    "inverter": true,
    "wifi": false,
-   "preco_kit": 6520,
-   "foto": "/fotos/kits/KIT-HW-004.jpg"
+   "preco_kit": 5360,
+   "foto": "/fotos/kits/KIT-HW-009.jpg"
   },
   {
-   "sku": "KIT-HW-005",
+   "sku": "KIT-HW-010",
    "tipo": "hi-wall",
-   "marca": "TCL",
-   "linha": "T-Pro 2.0",
+   "marca": "Agratto",
+   "linha": "Liv Top",
    "btu": 24000,
    "ciclo": "quente e frio",
    "tensao": "220 V",
    "inverter": true,
    "wifi": false,
-   "preco_kit": 6620,
-   "foto": "/fotos/kits/KIT-HW-005.jpg"
+   "preco_kit": 5990,
+   "foto": "/fotos/kits/KIT-HW-010.jpg"
   },
   {
    "sku": "KIT-HW-006",

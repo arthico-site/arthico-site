@@ -385,7 +385,7 @@ const TIPOS_KIT = {
   splitao: { ico: 'self', v: 'v5', d: 'Galpões, indústrias e grandes áreas.' },
 }
 // Foto real da capa de cada tipo (se faltar, usa a foto do primeiro kit do tipo; sem foto nenhuma, cai no desenho)
-const CAPA = { 'hi-wall': 'KIT-HW-003', 'piso-teto': 'KIT-PT-002', cassete: 'KIT-CS-001', duto: 'KIT-DT-001', 'multi-split': 'KIT-MS-005', splitao: 'KIT-SP-001' }
+const CAPA = { 'hi-wall': 'KIT-HW-007', 'piso-teto': 'KIT-PT-002', cassete: 'KIT-CS-001', duto: 'KIT-DT-001', 'multi-split': 'KIT-MS-005', splitao: 'KIT-SP-001' }
 const kCapa = (t, l, nome) => { const f = (l.find((k) => k.sku === CAPA[t] && k.foto) || l.find((k) => k.foto))?.foto; return f ? `<img loading="lazy" src="${esc(f)}" alt="${esc(nome)}: foto do aparelho">` : ICO[TIPOS_KIT[t]?.ico] || '' }
 let kits = [], kTipos = {}, kTipo = '', kf = { marcas: new Set(), btus: new Set(), ciclo: '', wifi: false, pmin: null, pmax: null }
 const kNome = (k) => `${['splitao', 'multi-split'].includes(k.tipo) ? '' : k.tipo_nome + ' '}${k.marca} ${k.linha} ${k.config ? k.config + (k.tipo === 'splitao' ? '' : ' BTUs') : Number(k.btu).toLocaleString('pt-BR') + ' BTUs'}`
