@@ -36,6 +36,7 @@
   var n = CONFIG.parcelas;
   var reais = function (v, casas) { return v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', minimumFractionDigits: casas, maximumFractionDigits: casas }); };
 
+  document.documentElement.classList.add('camp-on'); // mostra o topo de verão da home antes da primeira pintura
   C.botao = 'Quero no preço de verão';
   C.selo = 'Preço de verão';
 
@@ -50,6 +51,13 @@
     var total = CONFIG.repassar ? preco / (1 - CONFIG.taxas[vezes] / 100) : preco;
     var centavos = Math.ceil(Math.round(total * 100) / vezes);
     return { vezes: vezes, parcela: centavos / 100, total: centavos * vezes / 100 };
+  };
+
+  // Versão curta, para o topo da home
+  C.resumoCartao = function (preco) {
+    if (!mostraValores) return ' ou em até ' + n + 'x no cartão';
+    var s = C.simular(preco, n);
+    return ' ou <b>' + n + 'x de ' + reais(s.parcela, 2) + '</b> no cartão (total ' + reais(s.total, 2) + ')';
   };
 
   // Texto do cartão de um kit, com o botão do simulador
@@ -125,16 +133,22 @@
   });
 
   function pronto(f) { document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', f) : f(); }
-  pronto(function () {
-    var seminovos = /^\/seminovos(\/|$)/.test(location.pathname); // usados não entram na campanha
-    if (seminovos) return;
+  // A faixa entra assim que o <body> existe, antes da primeira pintura, para a página não pular
+  var faixa = document.createElement('a');
+  faixa.className = 'camp-faixa';
+  faixa.href = '/#kits';
+  faixa.innerHTML = '<div><b>' + CONFIG.nome + ': ar-condicionado com instalação</b><span>Preço especial no Pix ou em até ' + n + 'x no cartão, até ' + ate + '</span><u>Ver kits</u></div>';
+  var seminovos = /^\/seminovos(\/|$)/.test(location.pathname); // usados não entram na campanha
+  var porFaixa = function () { document.body.insertBefore(faixa, document.body.firstChild); };
+  if (!seminovos) {
+    if (document.body) porFaixa();
+    else new MutationObserver(function (_, o) { if (document.body) { o.disconnect(); porFaixa(); } }).observe(document.documentElement, { childList: true });
+  }
 
-    var faixa = document.createElement('a');
-    var naPagina = document.getElementById('camp-kits');
-    faixa.className = 'camp-faixa';
-    faixa.href = document.getElementById('kits') ? '#kits' : naPagina ? '#camp-kits' : '/#kits';
-    faixa.innerHTML = '<div><b>' + CONFIG.nome + ': ar-condicionado com instalação</b><span>Preço especial no Pix ou em até ' + n + 'x no cartão, até ' + ate + '</span><u>Ver kits</u></div>';
-    document.body.insertBefore(faixa, document.body.firstChild);
+  pronto(function () {
+    if (seminovos) return;
+    if (document.getElementById('kits')) faixa.href = '#kits';
+    else if (document.getElementById('camp-kits')) faixa.href = '#camp-kits';
 
     document.querySelectorAll('[data-camp-condicoes]').forEach(function (el) { el.className = 'camp-pg'; el.innerHTML = C.condicoes; el.hidden = false; });
 

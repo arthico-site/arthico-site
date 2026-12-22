@@ -401,6 +401,13 @@ const kMsg = (k) => CAMP ? CAMP.msg(kCamp(k)) : `Olá! Quero o kit instalado ${k
 const kVis = (k) => k.foto ? `<img loading="lazy" src="${esc(k.foto)}" alt="${esc(kNome(k))}">` : ICO[TIPOS_KIT[k.tipo]?.ico] || ''
 const kSpecs = (k) => [['❄', k.ciclo === 'quente e frio' ? 'Quente e frio' : 'Frio'], ['⚡', k.tensao], k.inverter && ['⇄', 'Inverter'], k.wifi && ['◉', 'Wi-Fi'], k.evaporadoras && ['▦', `${k.evaporadoras} ambientes`]].filter(Boolean)
 
+// Topo de verão: menor preço fechado, no Pix e no cartão
+function kVerao() {
+  const k = kits.filter((x) => !x.a_partir_de).sort((a, b) => a.preco_kit - b.preco_kit)[0]
+  if (!CAMP || !k) return
+  $('v-preco').innerHTML = `Ar-condicionado novo, com instalação padrão, a partir de <b>${brl(k.preco_kit)} no Pix</b>${CAMP.resumoCartao(k.preco_kit)}.`
+}
+
 function kHome() {
   $('k-tipos').innerHTML = Object.entries(kTipos).map(([t, nome]) => {
     const l = kits.filter((k) => k.tipo === t), c = TIPOS_KIT[t] || {}, min = l.length ? Math.min(...l.map((k) => k.preco_kit)) : 0
@@ -484,6 +491,7 @@ async function carregarKits() {
     kits = d.kits || []; kTipos = d.tipos || {}
     if (d.exemplo) $('k-ex').innerHTML = '<div class="exemplo">Modelos e preços de exemplo. Para o preço exato do seu ambiente, chame no WhatsApp.</div>'
     $('st-kits').textContent = kits.length; $('st-min').textContent = kits.length ? brl(Math.min(...kits.map((k) => k.preco_kit))) : '–'
+    kVerao()
     dadosKits()
   } catch {
     kTipos = { 'hi-wall': 'Split Hi-Wall', 'piso-teto': 'Split Piso Teto', cassete: 'Split Cassete', duto: 'Split Duto', 'multi-split': 'Multi Split', splitao: 'Splitão' }
