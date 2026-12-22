@@ -78,9 +78,10 @@ function pagina(k) {
   <div>
     <span class="cod">${esc(k.sku)} · Kit instalado · Novo</span>
     <h1 style="font-size:clamp(26px,3.6vw,38px);line-height:1.15;margin:6px 0 4px">Kit instalado ${esc(nome)}</h1>
-    <div class="preco"><small>${k.a_partir_de ? 'Aparelho + instalação, a partir de' : 'Aparelho + instalação padrão'}</small><b>${brl(k.preco_kit)}</b><small>Aparelho novo, frete e instalação padrão em São Paulo num preço só.</small></div>
+    <div class="preco" data-camp-kit="${esc(JSON.stringify({ sku: k.sku, nome, preco: k.preco_kit, apd: !fixo(k) }))}"><small>${k.a_partir_de ? 'Aparelho + instalação, a partir de' : 'Aparelho + instalação padrão'}</small><b>${brl(k.preco_kit)}<small data-camp-pix style="font-size:16px"></small></b><small>Aparelho novo, frete e instalação padrão em São Paulo num preço só.</small><span data-camp-cartao></span></div>
+    <p data-camp-condicoes hidden></p>
     <p class="ok">${fixo(k) ? 'Disponível · entrega e instalação agendadas pelo WhatsApp' : 'Sob projeto · valor final confirmado na visita técnica'}</p>
-    <a class="btn wa" style="width:100%;justify-content:center;white-space:normal" target="_blank" rel="noopener" href="${esc(wa)}">Quero este kit · WhatsApp</a>
+    <a class="btn wa" style="width:100%;justify-content:center;white-space:normal" data-camp-botao target="_blank" rel="noopener" href="${esc(wa)}">Quero este kit · WhatsApp</a>
     <dl>${ficha.map(([a, b]) => `<dt>${a}</dt><dd>${esc(b)}</dd>`).join('')}</dl>
   </div>
 </div>

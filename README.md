@@ -16,6 +16,11 @@ Vitrine dos equipamentos à venda, com botão de WhatsApp, e o **Painel Arthico*
 - O CEP fica só no navegador do cliente (localStorage) e entra sozinho nas mensagens de WhatsApp do site.
 - Páginas novas: basta `<script src="/busca.js" defer></script>`; sem `<div id="bc">`, a busca entra no `<header>` antes do botão do WhatsApp.
 
+## Campanha dos kits
+- `campanha.js` (carregado sem defer em todas as páginas): faixa no topo, "no Pix" e parcelas no cartão em cada kit, simulador de parcelas e botão da campanha. Tudo se muda no bloco `CONFIG`: data final, taxas da maquininha, repassar ou não a taxa, ligar/desligar. Depois da data final a campanha some sozinha.
+- Taxas de exemplo (`taxasDeExemplo: true`) nunca aparecem em arthico.com.br. Preencha as reais antes de publicar.
+- Seminovos não entram na campanha.
+
 ## Painel (`/admin`)
 - Preact + htm sem etapa de build (`admin/js/vendor.js` já vem empacotado: preact 10.29.8, htm 3.1.1, @supabase/supabase-js 2.120.1).
 - Banco, login e fotos no Supabase. Endereço e chave pública em `admin/config.js` (ou variáveis `SUPABASE_URL`/`SUPABASE_KEY` no Netlify para a função do site).
