@@ -12,7 +12,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Início", "item": "https://arthico.com.br/"}, {"@type": "ListItem", "position": 2, "name": "Ar-condicionado novo", "item": "https://arthico.com.br/ar-condicionado-novo-sao-paulo/"}]}</script>
-<script src="/rastreio.js" defer></script><script src="/busca.js" defer></script>
+<script src="/rastreio.js" defer></script><script src="/campanha.js"></script><script src="/busca.js" defer></script>
 <style>:root{--ink:#0a1f3d;--navy:#0a2342;--brand:#0b3d82;--ice:#5ab4f0;--muted:#5d6b7c;--line:#e2e8ef;--bg:#f4f7fb;--ok:#1fa855}
 *{box-sizing:border-box}body{margin:0;font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:#fff}
 a{color:var(--brand)}img{display:block;max-width:100%}.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
@@ -26,6 +26,12 @@ section{padding:48px 0}h2{font-size:28px;margin:0 0 18px;letter-spacing:-.01em}
 .faq details{border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-bottom:10px}.faq summary{font-weight:600;cursor:pointer}
 .links{display:flex;flex-wrap:wrap;gap:10px}.links a{border:1px solid var(--line);border-radius:999px;padding:8px 14px;text-decoration:none;color:var(--ink)}
 footer{background:var(--bg);border-top:1px solid var(--line);padding:28px 0;font-size:14px;color:var(--muted)}footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}footer a{color:inherit}
+.texto{max-width:860px}.texto h2{margin-top:34px}.texto ul{padding-left:20px}.texto li{margin:6px 0}.lead{font-size:18px}
+.tab{overflow-x:auto}.tab table{border-collapse:collapse;width:100%;font-size:15px}.tab th,.tab td{border-bottom:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}.tab th{background:var(--bg)}
+.sim{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px;margin:10px 0 18px}.sim label{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--muted)}.sim input,.sim select{font:inherit;font-size:15px;padding:9px 10px;border:1px solid var(--line);border-radius:10px;color:var(--ink)}
+.simres{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.simres div{background:var(--bg);border-radius:14px;padding:16px}.simres .inv{background:#e7f7ee}.simres small{display:block;color:var(--muted)}.simres b{display:block;font-size:26px}.simres span{font-size:13.5px;color:var(--muted)}
+.nota{font-size:13.5px;color:var(--muted)}@media(max-width:700px){.simres{grid-template-columns:1fr}}
+.planos{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;margin:10px 0 8px}.planos>div{border:1px solid var(--line);border-radius:16px;padding:18px 20px;display:flex;flex-direction:column}.planos h3{margin:0 0 6px}.planos p{flex:1;color:var(--muted)}.planos .btn{align-self:flex-start;white-space:normal;text-align:center}.texto ol{padding-left:20px}.texto ol li{margin:6px 0}
 </style>
 </head>
 <body>
@@ -33,7 +39,26 @@ footer{background:var(--bg);border-top:1px solid var(--line);padding:28px 0;font
 <header><div class="wrap"><a href="/"><img src="/logo.png" alt="Arthico Climatização" width="486" height="132"></a><a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/551156144306?text=Olá!%20Vim%20pela%20página%20&quot;Ar-condicionado%20novo&quot;%20do%20site%20da%20Arthico.">WhatsApp (11) 5614-4306</a></div></header>
 <div class="hero"><div class="wrap"><nav class="bc"><a href="/">Início</a> › Ar-condicionado novo</nav><h1>Ar-condicionado novo em São Paulo, com instalação</h1><p>Trabalhamos com aparelhos novos das principais marcas, como Carrier, Midea, Springer, Trane, LG, Samsung, Daikin e outras, sob encomenda e com garantia de fábrica. Diga o ambiente ou a capacidade e enviamos o orçamento do aparelho já com a instalação.</p>
 <a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/551156144306?text=Olá!%20Vim%20pela%20página%20&quot;Ar-condicionado%20novo&quot;%20do%20site%20da%20Arthico.">Falar no WhatsApp</a></div></div>
-
+<section id="camp-kits" class="camp-kits"><div class="wrap"><h2>Kits com instalação: aparelho novo e instalado</h2><p data-camp-condicoes hidden></p><div class="grid" id="lista-kits"></div>
+<p style="margin-top:18px;font-size:14px;color:var(--muted)">Instalação padrão: até 3 m de tubulação, suporte, dreno, mão de obra, vácuo e teste. Metro extra, altura e parte elétrica são orçados antes de qualquer serviço.</p>
+<p style="margin-top:18px"><a class="btn line" href="/#kits">Ver todos os kits e tipos</a></p></div></section>
+<script>
+// Split hi-wall com instalação, do menor para o maior preço (mesma fonte da home: /api/kits)
+(async () => {
+  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]))
+  const brl = (v) => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 })
+  const C = window.CAMPANHA?.ativa ? window.CAMPANHA : null
+  const d = await fetch('/api/kits').then((r) => { if (!r.ok) throw 0; return r.json() }).catch(() => ({ kits: [] }))
+  const l = d.kits.filter((k) => k.tipo === 'hi-wall').sort((a, b) => a.preco_kit - b.preco_kit)
+  if (!l.length) { document.getElementById('camp-kits').hidden = true; return }
+  document.getElementById('lista-kits').innerHTML = l.map((k) => {
+    const nome = `${k.tipo_nome} ${k.marca} ${k.linha} ${Number(k.btu).toLocaleString('pt-BR')} BTUs`
+    const c = { sku: k.sku, nome, preco: k.preco_kit, apd: !!k.a_partir_de }
+    const msg = C ? C.msg(c) : `Olá! Quero o kit instalado ${k.sku} – ${nome} (${brl(k.preco_kit)}). Meu bairro/CEP: `
+    return `<article class="card">${k.foto ? `<img loading="lazy" src="${esc(k.foto)}" alt="${esc(nome)}">` : ''}<div><small>${C ? C.selo : 'Kit instalado'} · ${esc(k.sku)}</small><h3>${esc(nome)}</h3><b>${brl(k.preco_kit)}${C ? '<small> no Pix</small>' : ''}</b><small>aparelho + instalação padrão</small>${C ? `<span class="camp-cartao" style="margin-bottom:10px">${C.cartao(c)}</span>` : ''}<a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/551156144306?text=${encodeURIComponent(msg)}">${C ? C.botao : 'Quero este kit · WhatsApp'}</a></div></article>`
+  }).join('')
+})()
+</script>
 <section style="background:var(--bg)"><div class="wrap faq"><h2>Perguntas frequentes</h2><details><summary>Quanto tempo demora a entrega?</summary><p>Depende do modelo e da marca. Informamos o prazo junto com o orçamento.</p></details><details><summary>Vocês atendem empresas?</summary><p>Sim. Fazemos projetos para escritórios, lojas, indústrias e condomínios, incluindo VRF, splitão, cassete e PMOC.</p></details></div></section>
 <section><div class="wrap"><h2>Veja também</h2><div class="links"><a href="/">Página inicial</a><a href="/seminovos/">Seminovos à pronta entrega</a><a href="/calculadora-btu/">Calculadora de BTU</a><a href="/quanto-custa-instalar-ar-condicionado/">Quanto custa instalar</a><a href="/inverter-ou-convencional/">Inverter ou convencional</a><a href="/qual-ar-condicionado-escolher/">Qual tipo escolher</a><a href="/limpeza-manutencao-ar-condicionado/">Limpeza e manutenção</a><a href="/facilities-manutencao-predial-sao-paulo/">Facilities e manutenção predial</a><a href="/ar-condicionado-usado-sao-paulo/">Ar-condicionado usado</a><a href="/condensadora-usada/">Condensadoras usadas</a><a href="/split-hi-wall-usado/">Splits hi-wall usados</a><a href="/piso-teto-usado/">Piso-teto usados</a><a href="/self-contained-usado/">Self contained usados</a><a href="/instalacao-ar-condicionado-zona-sul-sp/">Instalação na zona sul</a><a href="/politica-de-troca-e-devolucao/">Troca e devolução</a></div></div></section>
 <footer><div class="wrap"><span>© Arthico Climatização</span><a href="https://www.google.com/maps/search/?api=1&amp;query=Rua+Pl%C3%A1cido+Nunes+Vieira+102+S%C3%A3o+Paulo+04436-040" target="_blank" rel="noopener">Rua Plácido Nunes Vieira, 102 · Jardim Consórcio · São Paulo, SP · CEP 04436-040</a><span>Seg a sex, 8h30 às 17h · WhatsApp (11) 5614-4306</span><small style="flex-basis:100%;font-size:12.5px"><a href="/politica-de-troca-e-devolucao/">Troca, devolução e garantia</a> · Arthico Climatização é uma marca de Globe Construction Company LTDA · CNPJ 54.389.811/0001-55 · Av. Paulista, 1471, conj. 511, sala 02, Bela Vista, São Paulo/SP, CEP 01311-927</small></div></footer>

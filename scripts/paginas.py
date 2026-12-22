@@ -74,7 +74,7 @@ P = [
   h1='Self contained usado em São Paulo', curto='Self contained usados',
   intro='Self contained e splitão atendem grandes áreas comerciais e industriais. A Arthico tem equipamentos usados com preço abaixo do mercado e oferece orientação técnica para dimensionamento e instalação.',
   faq=[('Vocês fazem projeto e instalação de self contained?','Sim. Fazemos avaliação técnica, instalação e plano de manutenção (PMOC) para empresas em São Paulo.')]),
- dict(slug='ar-condicionado-novo-sao-paulo', tipo=None, titulo='Ar-condicionado novo em São Paulo com instalação | Arthico',
+ dict(slug='ar-condicionado-novo-sao-paulo', tipo=None, corpo='novo', titulo='Ar-condicionado novo em São Paulo com instalação | Arthico',
   desc='Orçamento de ar-condicionado novo em São Paulo: split inverter, piso-teto, cassete e VRF das principais marcas, com instalação. Peça pelo WhatsApp (11) 5614-4306.',
   h1='Ar-condicionado novo em São Paulo, com instalação', curto='Ar-condicionado novo',
   intro='Trabalhamos com aparelhos novos das principais marcas, como Carrier, Midea, Springer, Trane, LG, Samsung, Daikin e outras, sob encomenda e com garantia de fábrica. Diga o ambiente ou a capacidade e enviamos o orçamento do aparelho já com a instalação.',
@@ -351,6 +351,26 @@ CORPO['facilities'] = """<section><div class="wrap texto">
 <li><b>Operação</b>: visitas programadas, chamados pelo WhatsApp e relatório de cada atendimento.</li>
 <li><b>Acompanhamento</b>: revisamos o plano com você e indicamos o que vale trocar ou melhorar.</li></ol>
 </div></section>"""
+CORPO['novo'] = """<section id="camp-kits" class="camp-kits"><div class="wrap"><h2>Kits com instalação: aparelho novo e instalado</h2><p data-camp-condicoes hidden></p><div class="grid" id="lista-kits"></div>
+<p style="margin-top:18px;font-size:14px;color:var(--muted)">Instalação padrão: até 3 m de tubulação, suporte, dreno, mão de obra, vácuo e teste. Metro extra, altura e parte elétrica são orçados antes de qualquer serviço.</p>
+<p style="margin-top:18px"><a class="btn line" href="/#kits">Ver todos os kits e tipos</a></p></div></section>
+<script>
+// Split hi-wall com instalação, do menor para o maior preço (mesma fonte da home: /api/kits)
+(async () => {
+  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]))
+  const brl = (v) => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 })
+  const C = window.CAMPANHA?.ativa ? window.CAMPANHA : null
+  const d = await fetch('/api/kits').then((r) => { if (!r.ok) throw 0; return r.json() }).catch(() => ({ kits: [] }))
+  const l = d.kits.filter((k) => k.tipo === 'hi-wall').sort((a, b) => a.preco_kit - b.preco_kit)
+  if (!l.length) { document.getElementById('camp-kits').hidden = true; return }
+  document.getElementById('lista-kits').innerHTML = l.map((k) => {
+    const nome = `${k.tipo_nome} ${k.marca} ${k.linha} ${Number(k.btu).toLocaleString('pt-BR')} BTUs`
+    const c = { sku: k.sku, nome, preco: k.preco_kit, apd: !!k.a_partir_de }
+    const msg = C ? C.msg(c) : `Olá! Quero o kit instalado ${k.sku} – ${nome} (${brl(k.preco_kit)}). Meu bairro/CEP: `
+    return `<article class="card">${k.foto ? `<img loading="lazy" src="${esc(k.foto)}" alt="${esc(nome)}">` : ''}<div><small>${C ? C.selo : 'Kit instalado'} · ${esc(k.sku)}</small><h3>${esc(nome)}</h3><b>${brl(k.preco_kit)}${C ? '<small> no Pix</small>' : ''}</b><small>aparelho + instalação padrão</small>${C ? `<span class="camp-cartao" style="margin-bottom:10px">${C.cartao(c)}</span>` : ''}<a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/551156144306?text=${encodeURIComponent(msg)}">${C ? C.botao : 'Quero este kit · WhatsApp'}</a></div></article>`
+  }).join('')
+})()
+</script>"""
 CSS_TEXTO = """.texto{max-width:860px}.texto h2{margin-top:34px}.texto ul{padding-left:20px}.texto li{margin:6px 0}.lead{font-size:18px}
 .tab{overflow-x:auto}.tab table{border-collapse:collapse;width:100%;font-size:15px}.tab th,.tab td{border-bottom:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}.tab th{background:var(--bg)}
 .sim{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px;margin:10px 0 18px}.sim label{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--muted)}.sim input,.sim select{font:inherit;font-size:15px;padding:9px 10px;border:1px solid var(--line);border-radius:10px;color:var(--ink)}
@@ -397,7 +417,7 @@ const brl = (v) => v.toLocaleString('pt-BR', {{ style: 'currency', currency: 'BR
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 <script type="application/ld+json">{bc}</script>
-<script src="/rastreio.js" defer></script><script src="/busca.js" defer></script>
+<script src="/rastreio.js" defer></script><script src="/campanha.js"></script><script src="/busca.js" defer></script>
 <style>{CSS}{CSS_CALC if p.get('extra') == 'CALC' else ''}{CSS_TEXTO if p.get('corpo') else ''}</style>
 </head>
 <body>
