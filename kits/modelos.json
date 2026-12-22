@@ -1,7 +1,7 @@
 {
  "_leia": "Preço final do kit (aparelho + frete + instalação padrão). Custos e margem ficam fora do repositório, na planilha da Arthico.",
  "fonte": "denteck",
- "atualizado_em": "2026-12-16",
+ "atualizado_em": "2026-12-22",
  "modelos": [
   {
    "sku": "KIT-HW-001",
@@ -13,7 +13,7 @@
    "tensao": "220 V",
    "inverter": true,
    "wifi": false,
-   "preco_kit": 3770,
+   "preco_kit": 3560,
    "foto": "/fotos/kits/KIT-HW-001.jpg"
   },
   {

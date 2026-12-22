@@ -20,6 +20,7 @@ Vitrine dos equipamentos à venda, com botão de WhatsApp, e o **Painel Arthico*
 - `campanha.js` (carregado sem defer em todas as páginas): faixa no topo, "no Pix" e parcelas no cartão em cada kit, simulador de parcelas e botão da campanha. Tudo se muda no bloco `CONFIG`: data final, taxas da maquininha, repassar ou não a taxa, ligar/desligar. Depois da data final a campanha some sozinha.
 - Taxas de exemplo (`taxasDeExemplo: true`) só aparecem em teste (localhost e prévia de PR). No site publicado, o kit convida a simular pelo WhatsApp até as taxas reais serem preenchidas.
 - Seminovos não entram na campanha.
+- Topo animado da home (`#verao` no `index.html`): só aparece com a campanha em vigor (classe `camp-on` posta por `campanha.js`); depois da data final volta o topo normal. Imagens em `fotos/campanha/`.
 
 ## Painel (`/admin`)
 - Preact + htm sem etapa de build (`admin/js/vendor.js` já vem empacotado: preact 10.29.8, htm 3.1.1, @supabase/supabase-js 2.120.1).
