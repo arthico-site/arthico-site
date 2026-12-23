@@ -123,6 +123,8 @@ footer{background:var(--bg);border-top:1px solid var(--line);padding:28px 0;font
 .topbar{background:var(--navy);color:#b9cce6;font-size:13px}.topbar .wrap{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;height:52px}.topbar .wrap>span{align-self:center}.topbar .wrap>span a{text-decoration:none;color:#fff;font-weight:600}
 .publico{display:flex;gap:6px}.publico a{display:flex;align-items:center;justify-content:center;gap:9px;height:44px;padding:0 22px;border-radius:12px 12px 0 0;background:#1d4a86;color:#fff;font-size:15.5px;font-weight:600;text-decoration:none;white-space:nowrap}.publico a:hover{background:#2a5fa6}.publico a.on{background:#fff;color:var(--ink)}.publico svg{width:19px;height:19px;flex:none}.publico a:focus-visible{outline:3px solid var(--ice);outline-offset:-3px}
 @media (max-width:720px){.topbar .wrap{padding:0 10px}.topbar .wrap>span{display:none}.publico{flex:1}.publico a{flex:1;padding:0 6px;font-size:15px;gap:7px}}
+.orcl{align-self:center;margin-left:auto;color:#fff;font-size:14.5px;font-weight:600;text-underline-offset:3px;white-space:nowrap}.topbar .wrap>.orcl+span{padding-left:14px;border-left:1px solid #ffffff40}.orcl:focus-visible{outline:3px solid var(--ice);outline-offset:2px}
+@media (max-width:980px){.topbar .wrap>.orcl+span{display:none}}@media (max-width:720px){.topbar .wrap{flex-wrap:wrap;height:auto;gap:0}.orcl{order:-1;flex:1 0 100%;text-align:center;padding:9px 0;line-height:22px}}
 """
 
 CALC = """<section><div class="wrap calc">
@@ -486,7 +488,7 @@ CSS_TEXTO = """.texto{max-width:860px}.texto h2{margin-top:34px}.texto ul{paddin
 # Escolha casa/empresa no topo. A mesma barra está em index.html, orcamento-instalacao/index.html e scripts/kits-paginas.mjs.
 def topo(empresa):
     casa, emp = ('', ' class="on" aria-current="true"') if empresa else (' class="on" aria-current="true"', '')
-    return f'''<div class="topbar"><div class="wrap"><nav class="publico" aria-label="Para quem é"><a href="/"{casa}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1Z"/></svg>Para sua casa</a><a href="/empresas/"{emp}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V4a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v17M15 9h4a1 1 0 0 1 1 1v11M2 21h20M8 7h3M8 11h3M8 15h3"/></svg>Para sua empresa</a></nav><span>Seg a sex, 8h30 às 17h · São Paulo, SP</span></div></div>'''
+    return f'''<div class="topbar"><div class="wrap"><nav class="publico" aria-label="Para quem é"><a href="/"{casa}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1Z"/></svg>Para sua casa</a><a href="/empresas/"{emp}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V4a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v17M15 9h4a1 1 0 0 1 1 1v11M2 21h20M8 7h3M8 11h3M8 15h3"/></svg>Para sua empresa</a></nav><a class="orcl" href="/orcamento-instalacao/">Orçamento de instalação</a><span>Seg a sex, 8h30 às 17h · São Paulo, SP</span></div></div>'''
 
 WA = '551156144306'
 # A campanha e o pagamento são dos kits para casa: não entram na página de empresas
