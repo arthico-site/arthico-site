@@ -270,7 +270,7 @@ CORPO['instalar'] = """<section><div class="wrap texto">
 <h2>Kit instalado: aparelho e instalação num preço só</h2>
 <p>Na Arthico, o <b>kit instalado</b> já inclui o aparelho novo, o frete e a instalação padrão em São Paulo. Assim você sabe o total antes de fechar e não tem surpresa. <a href="/#kits">Veja os kits e os preços</a> ou <a href="/calculadora-btu/">calcule a capacidade certa para o seu cômodo</a>.</p>
 <h2>Já tem o aparelho?</h2>
-<p>Também instalamos aparelhos comprados em outro lugar. Mande pelo WhatsApp o modelo, a foto do local onde vai a evaporadora e da área da condensadora, e a distância aproximada entre elas. Respondemos com o orçamento fechado.</p>
+<p>Também instalamos aparelhos comprados em outro lugar. <a href="/orcamento-instalacao/">Monte o orçamento da instalação</a> com a distância entre as unidades, o ponto elétrico e o dreno, e mande fotos do local. A equipe confere e responde com o valor confirmado.</p>
 </div></section>"""
 CORPO['inverter'] = """<section><div class="wrap texto">
 <h2>Simule a sua conta de luz</h2>
@@ -441,7 +441,7 @@ const brl = (v) => v.toLocaleString('pt-BR', {{ style: 'currency', currency: 'BR
 for p in P:
     os.makedirs(os.path.join(root, p['slug']), exist_ok=True)
     open(os.path.join(root, p['slug'], 'index.html'), 'w').write(pagina(p))
-urls = [('', '1.0', 'daily'), ('seminovos/', '0.9', 'daily')] + [(p['slug'] + '/', '0.8', 'daily' if p['tipo'] is not None else 'monthly') for p in P]
+urls = [('', '1.0', 'daily'), ('seminovos/', '0.9', 'daily'), ('orcamento-instalacao/', '0.9', 'monthly')] + [(p['slug'] + '/', '0.8', 'daily' if p['tipo'] is not None else 'monthly') for p in P]
 urls = [(u, '0.9' if u == 'calculadora-btu/' else pr, f) for u, pr, f in urls]
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(
     f'  <url>\n    <loc>{BASE}/{u}</loc>\n    <lastmod>2026-12-17</lastmod>\n    <changefreq>{f}</changefreq>\n    <priority>{pr}</priority>\n  </url>\n' for u, pr, f in urls) + '</urlset>\n'

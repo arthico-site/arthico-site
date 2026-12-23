@@ -1,0 +1,38 @@
+{
+  "_leia": "Preços do orçamento de instalação (/orcamento-instalacao/). Serve para quem já tem o aparelho novo; os kits têm preço próprio. exemplo: true = valores ainda não aprovados: só aparecem em teste (localhost e prévia de PR); no site publicado o cliente monta o pedido sem ver valores. Depois de colocar os preços reais, mude para false. Preço único para todos os tamanhos: deixe uma faixa só em cada tipo, com ate_btu 999999.",
+  "exemplo": true,
+  "metros_inclusos": 5,
+  "metros_max": 30,
+  "tipos": {
+    "hi-wall": {
+      "nome": "Split Hi-Wall (parede)",
+      "btus": [9000, 12000, 18000, 24000, 30000],
+      "faixas": [
+        { "ate_btu": 12000, "instalacao": 1280, "metro_extra": 90 },
+        { "ate_btu": 18000, "instalacao": 1640, "metro_extra": 120 },
+        { "ate_btu": 24000, "instalacao": 1840, "metro_extra": 120 },
+        { "ate_btu": 30000, "instalacao": 2240, "metro_extra": 170 }
+      ]
+    },
+    "piso-teto": {
+      "nome": "Piso-teto",
+      "btus": [24000, 36000, 48000, 60000],
+      "faixas": [
+        { "ate_btu": 36000, "instalacao": 2540, "metro_extra": 170 },
+        { "ate_btu": 60000, "instalacao": 3540, "metro_extra": 170 }
+      ]
+    },
+    "cassete": {
+      "nome": "Cassete (forro)",
+      "btus": [18000, 24000, 36000, 48000, 60000],
+      "faixas": [
+        { "ate_btu": 36000, "instalacao": 2840, "metro_extra": 170 },
+        { "ate_btu": 60000, "instalacao": 3840, "metro_extra": 170 }
+      ]
+    },
+    "outro": { "nome": "Duto, multi split, splitão ou não sei", "btus": [], "faixas": [] }
+  },
+  "ponto_eletrico": { "valor": 350, "metros_inclusos": 5, "metro_extra": 40 },
+  "dreno": { "valor": 150, "metros_inclusos": 3, "metro_extra": 40 },
+  "visita": 200
+}
