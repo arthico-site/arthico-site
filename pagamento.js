@@ -50,7 +50,7 @@
       + '<label class="ac"><input type="checkbox" name="aceite" required><span>Entendi que o preço inclui a <b>instalação padrão</b> (até 3 m de tubulação, suporte e dreno). Metro extra, altura e parte elétrica são orçados antes do serviço. Se o aparelho faltar no fornecedor, escolho outro modelo ou recebo tudo de volta. Vale a <a href="/politica-de-troca-e-devolucao/" target="_blank">política de troca e devolução</a>.</span></label>'
       + '<p class="er" role="alert" hidden></p><button type="submit" class="btn">Ir para o pagamento</button>'
       + '<a class="btn wa" target="_blank" rel="noopener" hidden href="' + escapa(zap(sku, nome)) + '">Falar pelo WhatsApp</a>'
-      + '<p style="margin:12px 0 0;font-size:13px">Você termina na página segura do Asaas, em nome de Globe Construction Company Ltda. No cartão, escolha lá o mesmo número de parcelas.</p></form>';
+      + '<p style="margin:12px 0 0;font-size:13px">Você termina na página segura do Asaas, em nome de Globe Construction Company Ltda. No cartão, escolha lá o mesmo número de parcelas daqui: o total não muda se você escolher menos vezes.</p></form>';
     var f = d.querySelector('form'), er = d.querySelector('.er'), bt = d.querySelector('button.btn'), wa = d.querySelector('a.wa');
     f.addEventListener('submit', function (ev) {
       ev.preventDefault();

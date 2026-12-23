@@ -10,5 +10,7 @@
     "html_handling": "auto-trailing-slash",
     "run_worker_first": true
   },
+  // Variáveis criadas no painel da Cloudflare (ex.: ASAAS_API_KEY) não são apagadas no deploy
+  "keep_vars": true,
   "observability": { "enabled": true }
 }

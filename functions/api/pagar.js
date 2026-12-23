@@ -50,7 +50,8 @@ export function corpoCheckout(k, opcao, cep, id) {
   const volta = (r) => `${SITE}/pagamento/?r=${r}&kit=${k.sku}`
   return {
     billingTypes: [pix ? 'PIX' : 'CREDIT_CARD'],
-    chargeTypes: [parcelado ? 'INSTALLMENT' : 'DETACHED'],
+    // O Asaas recusa INSTALLMENT sozinho: exige DETACHED junto
+    chargeTypes: parcelado ? ['DETACHED', 'INSTALLMENT'] : ['DETACHED'],
     ...(parcelado && { installment: { maxInstallmentCount: opcao.forma } }),
     minutesToExpire: config.minutos_para_pagar,
     externalReference: `${k.sku}|${pix ? 'pix' : opcao.forma + 'x'}|${cep}|${id}`,
