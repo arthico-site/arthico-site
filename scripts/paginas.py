@@ -34,6 +34,14 @@ P = [
   intro='Ar-condicionado limpo gela melhor, gasta menos energia e faz bem à saúde. Veja a frequência de cada cuidado e quando chamar um técnico.',
   faq=[('Posso limpar o ar-condicionado sozinho?','A limpeza dos filtros, sim. A higienização interna e a revisão de gás e parte elétrica devem ser feitas por técnico, para não danificar o aparelho.'),
        ('A Arthico faz manutenção em São Paulo?','Sim, em casas e empresas, incluindo PMOC. Peça o orçamento pelo WhatsApp.')]),
+ dict(slug='empresas', tipo=None, corpo='empresas', titulo='Climatização para empresas em São Paulo: instalação, manutenção e PMOC | Arthico',
+  desc='Ar-condicionado para empresas em São Paulo: projeto e instalação de VRF, splitão e cassete, contrato de manutenção com PMOC e facilities para lojas, escritórios, condomínios e órgãos públicos. Peça uma proposta.',
+  h1='Climatização para empresas em São Paulo', curto='Climatização para empresas', intro='',
+  faq=[('Como recebo a proposta?','Você preenche o pedido nesta página e ele abre pronto no WhatsApp. A nossa equipe responde, combina a visita técnica quando for preciso e envia a proposta por escrito.'),
+       ('Minha empresa precisa de PMOC?','A Lei 13.589/2018 exige o PMOC (Plano de Manutenção, Operação e Controle) nos edifícios de uso público e coletivo com ambientes climatizados artificialmente. Isso inclui lojas, escritórios, clínicas, escolas e áreas comuns de condomínios. Na dúvida, conte o seu caso que a gente orienta.'),
+       ('Vocês cuidam de aparelhos que não foram instalados pela Arthico?','Sim. Na visita, levantamos os aparelhos que já existem e o estado de cada um, e a proposta de manutenção parte daí.'),
+       ('Atendem empresas com várias unidades?','Sim. Montamos uma rota de visitas para todas as unidades, com o mesmo padrão de serviço e o histórico separado por endereço.'),
+       ('Quem emite a nota fiscal?','A Arthico é uma marca da Globe Construction Company LTDA, CNPJ 54.389.811/0001-55, que emite a nota fiscal.')]),
  dict(slug='facilities-manutencao-predial-sao-paulo', tipo=None, corpo='facilities', titulo='Facilities e manutenção predial para redes de lojas e condomínios em SP | Arthico',
   desc='Manutenção predial e de ar-condicionado com contrato mensal para redes de lojas, franquias, comércios e condomínios em São Paulo: PMOC, elétrica, hidráulica, pintura e pequenos reparos. Orçamento pelo WhatsApp.',
   h1='Facilities para redes de lojas, comércios e condomínios em São Paulo', curto='Facilities e manutenção predial',
@@ -104,13 +112,17 @@ a{color:var(--brand)}img{display:block;max-width:100%}.wrap{max-width:1120px;mar
 header{border-bottom:1px solid var(--line);background:#fff}header .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:12px}header img{height:40px;width:auto}
 .btn{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:12px 20px;font-weight:600;text-decoration:none;white-space:nowrap}.wa{background:#25d366;color:#fff}.line{border:1px solid var(--line);color:var(--ink);background:#fff}
 .hero{background:linear-gradient(160deg,#071a33,#0a2342 45%,#0d3a72);color:#fff;padding:56px 0}.hero h1{font-size:clamp(28px,4.5vw,46px);line-height:1.1;margin:0 0 16px;letter-spacing:-.02em}.hero p{color:#c4d6ee;max-width:720px;font-size:18px;margin:0 0 24px}
-nav.bc{font-size:14px;color:#9fb6d3;margin-bottom:14px}nav.bc a{color:#cfe2f7}
+nav.bc{display:block;font-size:14px;color:#9fb6d3;margin:0 0 14px}nav.bc a{color:#cfe2f7}
 section{padding:48px 0}h2{font-size:28px;margin:0 0 18px;letter-spacing:-.01em}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}.card{border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
 .card img{aspect-ratio:4/3;object-fit:cover;background:var(--bg)}.card div{padding:14px 16px;display:flex;flex-direction:column;gap:6px;flex:1}.card small{color:var(--muted)}.card h3{font-size:16px;margin:0}.card b{font-size:20px}.card .btn{margin-top:auto;justify-content:center}
 .faq details{border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-bottom:10px}.faq summary{font-weight:600;cursor:pointer}
 .links{display:flex;flex-wrap:wrap;gap:10px}.links a{border:1px solid var(--line);border-radius:999px;padding:8px 14px;text-decoration:none;color:var(--ink)}
 footer{background:var(--bg);border-top:1px solid var(--line);padding:28px 0;font-size:14px;color:var(--muted)}footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}footer a{color:inherit}
+/* escolha casa/empresa, no topo de todas as páginas */
+.topbar{background:var(--navy);color:#b9cce6;font-size:13px}.topbar .wrap{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;height:52px}.topbar .wrap>span{align-self:center}.topbar .wrap>span a{text-decoration:none;color:#fff;font-weight:600}
+.publico{display:flex;gap:6px}.publico a{display:flex;align-items:center;justify-content:center;gap:9px;height:44px;padding:0 22px;border-radius:12px 12px 0 0;background:#1d4a86;color:#fff;font-size:15.5px;font-weight:600;text-decoration:none;white-space:nowrap}.publico a:hover{background:#2a5fa6}.publico a.on{background:#fff;color:var(--ink)}.publico svg{width:19px;height:19px;flex:none}.publico a:focus-visible{outline:3px solid var(--ice);outline-offset:-3px}
+@media (max-width:720px){.topbar .wrap{padding:0 10px}.topbar .wrap>span{display:none}.publico{flex:1}.publico a{flex:1;padding:0 6px;font-size:15px;gap:7px}}
 """
 
 CALC = """<section><div class="wrap calc">
@@ -352,6 +364,97 @@ CORPO['facilities'] = """<section><div class="wrap texto">
 <li><b>Operação</b>: visitas programadas, chamados pelo WhatsApp e relatório de cada atendimento.</li>
 <li><b>Acompanhamento</b>: revisamos o plano com você e indicamos o que vale trocar ou melhorar.</li></ol>
 </div></section>"""
+HERO_EMPRESAS = """<div class="hero he"><div class="wrap">
+<div><nav class="bc"><a href="/">Início</a> › Empresas</nav><h1>Climatização para <b>empresas</b> em São Paulo</h1>
+<p>Projeto, instalação e manutenção de ar-condicionado para lojas, escritórios, condomínios e órgãos públicos. Uma equipe só, da visita técnica ao relatório de cada atendimento.</p>
+<div class="acoes"><a class="btn claro" href="#proposta">Pedir proposta</a><a class="btn vaz" target="_blank" rel="noopener" href="https://wa.me/551156144306?text=Ol%C3%A1!%20Quero%20falar%20sobre%20climatiza%C3%A7%C3%A3o%20para%20a%20minha%20empresa.">Falar no WhatsApp</a></div></div>
+<div class="eq"><figure class="g"><img src="/fotos/empresas/splitao-carrier.jpg" width="420" height="400" alt="Splitão Carrier: evaporadora, condensadoras e controle"><figcaption>Splitão</figcaption></figure>
+<figure><img src="/fotos/kits/KIT-CS-003.jpg" width="800" height="800" alt="Ar-condicionado split cassete"><figcaption>Cassete</figcaption></figure>
+<figure><img src="/fotos/kits/KIT-DT-001.jpg" width="800" height="800" alt="Ar-condicionado split duto"><figcaption>Duto</figcaption></figure>
+<figure><img src="/fotos/kits/KIT-PT-002.jpg" width="800" height="800" alt="Ar-condicionado split piso teto"><figcaption>Piso teto</figcaption></figure></div>
+</div></div>
+<div class="cli"><div class="wrap"><h2>Quem já conta com a nossa equipe</h2><ul>
+<li><img src="/fotos/clientes/banco-do-brasil.png" width="269" height="269" alt="Banco do Brasil"></li>
+<li><img src="/fotos/clientes/caixa.png" width="244" height="56" alt="Caixa Econômica Federal"></li>
+<li><img src="/fotos/clientes/prefeitura-taubate.png" width="225" height="205" alt="Prefeitura de Taubaté"></li>
+<li><img src="/fotos/clientes/denteck.png" width="239" height="236" alt="Denteck Climatização"></li>
+<li><img src="/fotos/clientes/vbn-paineis.png" width="212" height="111" alt="VBN Painéis Eletrônicos"></li></ul></div></div>"""
+CORPO['empresas'] = """<section id="servicos"><div class="wrap"><h2>O que fazemos para a sua empresa</h2>
+<div class="sv">
+<article><h3>Projeto e instalação</h3><p>Dimensionamos e instalamos o sistema certo para o espaço, em obra nova, reforma ou troca de equipamento.</p>
+<ul><li>VRF e sistemas centrais</li><li>Splitão e duto</li><li>Cassete, piso teto e hi-wall</li><li>Renovação e qualidade do ar</li></ul><a href="#proposta" data-precisa="Projeto e instalação">Pedir proposta de instalação</a></article>
+<article><h3>Contrato de manutenção e PMOC</h3><p>Visitas programadas para o ar não parar no meio do expediente e o PMOC ficar em dia, como pede a Lei 13.589/2018.</p>
+<ul><li>Limpeza e higienização</li><li>Revisão de gás e parte elétrica</li><li>Conserto e troca de peças</li><li>Relatório de cada atendimento</li></ul><a href="#proposta" data-precisa="Contrato de manutenção e PMOC">Pedir proposta de manutenção</a></article>
+<article><h3>Facilities</h3><p>O ar-condicionado e a manutenção do imóvel no mesmo contrato, com um só fornecedor para chamar.</p>
+<ul><li>Elétrica e iluminação</li><li>Hidráulica e bombas</li><li>Pintura, forro e pisos</li><li>Pequenos reparos</li></ul><a href="/facilities-manutencao-predial-sao-paulo/">Ver planos de facilities</a></article>
+</div></div></section>
+<section class="cz"><div class="wrap"><h2>Para cada tipo de empresa</h2>
+<div class="tp">
+<a href="#proposta" data-local="Loja ou rede de lojas"><h3>Lojas e redes</h3><p>Rota de manutenção em todas as unidades, com o mesmo padrão e o histórico de cada endereço.</p></a>
+<a href="#proposta" data-local="Escritório ou clínica"><h3>Escritórios e clínicas</h3><p>Conforto para a equipe e para quem visita, com o serviço marcado para não atrapalhar o expediente.</p></a>
+<a href="#proposta" data-local="Condomínio"><h3>Condomínios</h3><p>PMOC de salão, academia e portaria, e instalação padronizada nos apartamentos.</p></a>
+<a href="#proposta" data-local="Órgão público ou banco"><h3>Órgãos públicos e bancos</h3><p>Instalação e manutenção em prédios de atendimento ao público, com relatório de cada visita.</p></a>
+</div></div></section>
+<section><div class="wrap"><h2>Como funciona</h2>
+<ol class="cf"><li><h3>Visita técnica</h3><p>Conhecemos o local, os aparelhos que já existem e o que a empresa precisa.</p></li>
+<li><h3>Proposta</h3><p>Você recebe o escopo, o prazo e o valor por escrito.</p></li>
+<li><h3>Execução</h3><p>Fazemos o serviço nos dias e horários combinados com você.</p></li>
+<li><h3>Relatório</h3><p>Cada atendimento fica registrado, com o que foi feito e o que vale melhorar.</p></li></ol></div></section>
+<section class="pp" id="proposta"><div class="wrap">
+<div><h2>Peça a sua proposta</h2><p>Conte o básico sobre a empresa. O pedido abre pronto no seu WhatsApp, e é só tocar em enviar.</p>
+<p>Prefere falar direto? Chame no <a target="_blank" rel="noopener" href="https://wa.me/551156144306?text=Ol%C3%A1!%20Quero%20falar%20sobre%20climatiza%C3%A7%C3%A3o%20para%20a%20minha%20empresa.">WhatsApp (11) 5614-4306</a>, de segunda a sexta, das 8h30 às 17h.</p></div>
+<form id="fp" novalidate>
+<div class="d2"><label>Empresa<input id="p-emp" autocomplete="organization" maxlength="100"></label><label>Seu nome<input id="p-nome" autocomplete="name" maxlength="80"></label></div>
+<div class="d2"><label>Tipo de local<select id="p-local"><option value="">Escolha</option><option>Loja ou rede de lojas</option><option>Escritório ou clínica</option><option>Condomínio</option><option>Órgão público ou banco</option><option>Indústria ou galpão</option><option>Outro</option></select></label>
+<label>Quantos aparelhos<select id="p-qtd"><option value="">Escolha</option><option>Ainda não tem</option><option>1 a 5</option><option>6 a 20</option><option>21 a 50</option><option>Mais de 50</option><option>Não sei</option></select></label></div>
+<fieldset id="p-prec"><legend>O que a empresa precisa</legend><div>
+<label><input type="checkbox" value="Projeto e instalação"><span>Projeto e instalação</span></label><label><input type="checkbox" value="Contrato de manutenção e PMOC"><span>Manutenção e PMOC</span></label><label><input type="checkbox" value="Conserto"><span>Conserto</span></label><label><input type="checkbox" value="Facilities"><span>Facilities</span></label></div></fieldset>
+<label>Bairro e cidade<input id="p-cid" maxlength="100"></label>
+<label>Mais detalhes (opcional)<textarea id="p-obs" rows="3" maxlength="600" placeholder="Área, número de unidades, prazo…"></textarea></label>
+<p class="er" id="p-erro" role="alert"></p>
+<button class="btn wa">Enviar pelo WhatsApp</button>
+<p class="fim" id="p-fim" role="status" hidden>O WhatsApp abriu com o seu pedido. Falta só tocar em enviar. <a id="p-wa" target="_blank" rel="noopener" href="https://wa.me/551156144306">Não abriu? Toque aqui.</a></p>
+</form></div></section>
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id), form = $('fp'), erro = $('p-erro')
+  // Os botões da página já deixam o pedido meio preenchido
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('[data-precisa],[data-local]'); if (!a) return
+    if (a.dataset.local) $('p-local').value = a.dataset.local
+    if (a.dataset.precisa) form.querySelectorAll('[type=checkbox]').forEach((c) => { if (c.value === a.dataset.precisa) c.checked = true })
+  })
+  const falta = (campo, texto) => { erro.textContent = texto; campo.setAttribute('aria-invalid', 'true'); campo.focus() }
+  form.addEventListener('input', (e) => { e.target.removeAttribute('aria-invalid'); erro.textContent = '' })
+  form.addEventListener('submit', (e) => {
+    e.preventDefault()
+    const v = (id) => $(id).value.trim(), precisa = [...form.querySelectorAll('[type=checkbox]:checked')].map((c) => c.value)
+    if (!v('p-emp')) return falta($('p-emp'), 'Escreva o nome da empresa.')
+    if (!v('p-nome')) return falta($('p-nome'), 'Escreva o seu nome.')
+    if (!precisa.length) return falta(form.querySelector('[type=checkbox]'), 'Marque pelo menos um item do que a empresa precisa.')
+    const linhas = [['Empresa', v('p-emp')], ['Contato', v('p-nome')], ['Tipo de local', v('p-local')], ['Aparelhos', v('p-qtd')], ['Precisa de', precisa.join(', ')], ['Local', v('p-cid')], ['Detalhes', v('p-obs')]]
+    const msg = 'Olá! Quero uma proposta para a minha empresa.\\n\\n' + linhas.filter(([, t]) => t).map(([n, t]) => `*${n}:* ${t}`).join('\\n')
+    $('p-wa').href = 'https://wa.me/551156144306?text=' + encodeURIComponent(msg)
+    $('p-fim').hidden = false
+    $('p-wa').click() // clique de verdade no link: entra na contagem de rastreio.js e recebe o CEP de busca.js
+  })
+})()
+</script>"""
+CSS_EMPRESAS = """html{scroll-behavior:smooth}h2{font-size:clamp(26px,3.2vw,36px);line-height:1.15;letter-spacing:-.025em;text-wrap:balance}h3{font-size:19px;line-height:1.3;margin:0 0 6px}section{padding:72px 0}:focus-visible{outline:3px solid var(--ice);outline-offset:2px}
+.he{padding:52px 0 60px}.he .wrap{display:grid;grid-template-columns:1.1fr 1fr;gap:56px;align-items:center}.he h1{font-weight:300;font-size:clamp(36px,5vw,60px);line-height:1.05;letter-spacing:-.035em;margin-bottom:20px;text-wrap:balance}.he h1 b{font-weight:700}
+.he .acoes{display:flex;flex-wrap:wrap;gap:12px}.he .btn{padding:15px 26px}.claro{background:#fff;color:var(--ink)}.claro:hover{background:#dcebfa}.vaz{border:1px solid #ffffff66;color:#fff}.vaz:hover{background:#ffffff1a}
+.eq{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.eq figure{margin:0;background:#fff;color:var(--ink);border-radius:14px;padding:10px;text-align:center;font-size:14px;font-weight:600}.eq .g{grid-column:1/-1;padding:16px}.eq img{width:100%;height:auto;aspect-ratio:4/3;object-fit:contain}.eq .g img{aspect-ratio:auto;height:240px}
+.cli{border-bottom:1px solid var(--line);padding:30px 0 34px}.cli h2{font-size:17px;letter-spacing:0;text-align:center;margin:0 0 20px}.cli ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:space-around;align-items:center;gap:22px 36px}.cli img{width:auto;height:auto;max-height:84px;max-width:170px}
+.sv{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:10px}.sv article{border-top:3px solid var(--brand);padding-top:20px;display:flex;flex-direction:column}.sv p{margin:0;color:var(--muted)}.sv ul{list-style:none;margin:16px 0 20px;padding:0;flex:1}.sv li{padding:9px 0;border-bottom:1px solid var(--line)}.sv a{font-weight:600}
+.cz{background:var(--bg)}.tp{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}.tp a{background:#fff;border-radius:16px;padding:24px 26px;text-decoration:none;color:var(--ink);border:1px solid var(--line)}.tp a:hover{border-color:var(--brand)}.tp a:hover h3{color:var(--brand)}.tp p{margin:0;color:var(--muted)}
+.cf{list-style:none;counter-reset:n;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:28px}.cf li{counter-increment:n}.cf li:before{content:counter(n);display:block;font-size:44px;font-weight:300;line-height:1;color:var(--brand);margin-bottom:14px}.cf p{margin:0;color:var(--muted)}
+.pp{background:var(--navy);color:#fff}.pp .wrap{display:grid;grid-template-columns:1fr 1.35fr;gap:56px;align-items:start}.pp p{color:#c4d6ee;font-size:17px}.pp p a{color:#fff}.pp form{background:#fff;color:var(--ink);border-radius:20px;padding:28px;display:grid;gap:18px}.pp form>*{min-width:0}
+.pp label{font-weight:600;font-size:15px}.pp .d2{display:grid;grid-template-columns:1fr 1fr;gap:16px}.pp input:not([type=checkbox]),.pp select,.pp textarea{display:block;width:100%;margin-top:6px;font:inherit;font-weight:400;font-size:16px;color:var(--ink);background:#fff;border:1px solid #8796a8;border-radius:10px;padding:11px 12px;min-height:48px}.pp [aria-invalid]{border-color:#b42318!important}
+.pp fieldset{border:0;margin:0;padding:0}.pp legend{font-weight:600;font-size:15px;padding:0;margin-bottom:8px}.pp fieldset div{display:flex;flex-wrap:wrap;gap:8px}.pp fieldset label{position:relative;font-weight:500}.pp fieldset input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}.pp fieldset span{display:block;border:1px solid #8796a8;border-radius:999px;padding:10px 17px}.pp fieldset input:checked+span{background:var(--brand);border-color:var(--brand);color:#fff}.pp fieldset input:focus-visible+span{outline:3px solid var(--ice);outline-offset:2px}
+.pp .er{margin:0;color:#b42318;font-size:15px;font-weight:600}.pp .er:empty{display:none}.pp button{border:0;font:inherit;font-weight:600;justify-content:center;padding:15px;cursor:pointer}.pp .fim{margin:0;color:var(--ink);font-size:15px}.pp .fim a{color:var(--brand)}
+@media (max-width:900px){.he .wrap,.pp .wrap{grid-template-columns:minmax(0,1fr);gap:32px}.sv{grid-template-columns:1fr;gap:36px}.cf{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){section{padding:52px 0}.he{padding:32px 0 40px}.he .btn{flex:1 1 100%;justify-content:center}.eq .g img{height:180px}.cli ul{gap:20px 28px}.cli img{max-height:60px;max-width:120px}.tp{grid-template-columns:1fr}.cf{gap:26px 20px}.pp .d2{grid-template-columns:1fr}.pp form{padding:22px 18px}}
+"""
 CORPO['novo'] = """<section id="camp-kits" class="camp-kits"><div class="wrap"><h2>Kits com instalação: aparelho novo e instalado</h2><p data-camp-condicoes hidden></p><div class="grid" id="lista-kits"></div>
 <p style="margin-top:18px;font-size:14px;color:var(--muted)">Instalação padrão: até 3 m de tubulação, suporte, dreno, mão de obra, vácuo e teste. Metro extra, altura e parte elétrica são orçados antes de qualquer serviço.</p>
 <p style="margin-top:18px"><a class="btn line" href="/#kits">Ver todos os kits e tipos</a></p></div></section>
@@ -380,10 +483,17 @@ CSS_TEXTO = """.texto{max-width:860px}.texto h2{margin-top:34px}.texto ul{paddin
 .planos{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;margin:10px 0 8px}.planos>div{border:1px solid var(--line);border-radius:16px;padding:18px 20px;display:flex;flex-direction:column}.planos h3{margin:0 0 6px}.planos p{flex:1;color:var(--muted)}.planos .btn{align-self:flex-start;white-space:normal;text-align:center}.texto ol{padding-left:20px}.texto ol li{margin:6px 0}
 """
 
+# Escolha casa/empresa no topo. A mesma barra está em index.html, orcamento-instalacao/index.html e scripts/kits-paginas.mjs.
+def topo(empresa):
+    casa, emp = ('', ' class="on" aria-current="true"') if empresa else (' class="on" aria-current="true"', '')
+    return f'''<div class="topbar"><div class="wrap"><nav class="publico" aria-label="Para quem é"><a href="/"{casa}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1Z"/></svg>Para sua casa</a><a href="/empresas/"{emp}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V4a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v17M15 9h4a1 1 0 0 1 1 1v11M2 21h20M8 7h3M8 11h3M8 15h3"/></svg>Para sua empresa</a></nav><span>Seg a sex, 8h30 às 17h · São Paulo, SP</span></div></div>'''
+
 WA = '551156144306'
+# A campanha e o pagamento são dos kits para casa: não entram na página de empresas
+SCRIPTS_KITS = '<script src="/campanha.js"></script><script src="/pagamento.js" defer></script>'
 def pagina(p):
     url = f'{BASE}/{p["slug"]}/'
-    outros = ''.join(f'<a href="/{o["slug"]}/">{html.escape(o["curto"])}</a>' for o in P if o is not p)
+    outros = ''.join(f'<a href="/{o["slug"]}/">{html.escape(o["curto"])}</a>' for o in P if o is not p and (p.get('corpo') != 'empresas' or o.get('corpo') in ('facilities', 'tipos', 'limpeza', 'instalar')))
     faq = ''.join(f'<details><summary>{html.escape(q)}</summary><p>{html.escape(a)}</p></details>' for q, a in p['faq'])
     bc = json.dumps({"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
         {"@type":"ListItem","position":1,"name":"Início","item":BASE+"/"},{"@type":"ListItem","position":2,"name":p['curto'],"item":url}]}, ensure_ascii=False)
@@ -409,6 +519,8 @@ const brl = (v) => v.toLocaleString('pt-BR', {{ style: 'currency', currency: 'BR
   document.getElementById('lista').innerHTML = l.map((e) => `<article class="card">${{e.fotos?.[0] ? `<img loading="lazy" src="${{esc(e.fotos[0])}}" alt="${{esc(e.titulo)}}">` : ''}}<div><small>${{esc(e.codigo)}} · ${{esc(e.marca || '')}}</small><h3>${{esc(e.titulo)}}</h3><b>${{e.preco ? brl(e.preco) : 'Consulte'}}</b>${{ok(e) ? '<small style="color:#14713a;font-weight:600">✓ Testado e funcionando</small>' : ''}}<small>Vendido no estado · sem garantia · sem troca</small><a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/${{W}}?text=${{encodeURIComponent(`Olá! Tenho interesse no equipamento ${{e.codigo}} – ${{e.titulo}}. Ainda está disponível?`)}}">Quero este · WhatsApp</a></div></article>`).join('')
 }})()
 </script>'''
+    hero = HERO_EMPRESAS if p.get('corpo') == 'empresas' else f'''<div class="hero"><div class="wrap"><nav class="bc"><a href="/">Início</a> › {html.escape(p["curto"])}</nav><h1>{html.escape(p["h1"])}</h1><p>{html.escape(p["intro"])}</p>
+<a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/{WA}?text={html.escape(msg).replace(' ', '%20')}">Falar no WhatsApp</a></div></div>'''
     return f'''<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -423,14 +535,14 @@ const brl = (v) => v.toLocaleString('pt-BR', {{ style: 'currency', currency: 'BR
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 <script type="application/ld+json">{bc}</script>
-<script src="/rastreio.js" defer></script><script src="/campanha.js"></script><script src="/pagamento.js" defer></script><script src="/busca.js" defer></script>
-<style>{CSS}{CSS_CALC if p.get('extra') == 'CALC' else ''}{CSS_TEXTO if p.get('corpo') else ''}</style>
+<script src="/rastreio.js" defer></script>{SCRIPTS_KITS if p.get("corpo") != "empresas" else ""}<script src="/busca.js" defer></script>
+<style>{CSS}{CSS_CALC if p.get('extra') == 'CALC' else ''}{CSS_TEXTO if p.get('corpo') else ''}{CSS_EMPRESAS if p.get('corpo') == 'empresas' else ''}</style>
 </head>
 <body>
 <!-- Página gerada por scripts/paginas.py: edite o script, não este arquivo. -->
+{topo(p.get("corpo") in ("empresas", "facilities"))}
 <header><div class="wrap"><a href="/"><img src="/logo.png" alt="Arthico Climatização" width="486" height="132"></a><a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/{WA}?text={html.escape(msg).replace(' ', '%20')}">WhatsApp (11) 5614-4306</a></div></header>
-<div class="hero"><div class="wrap"><nav class="bc"><a href="/">Início</a> › {html.escape(p["curto"])}</nav><h1>{html.escape(p["h1"])}</h1><p>{html.escape(p["intro"])}</p>
-<a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/{WA}?text={html.escape(msg).replace(' ', '%20')}">Falar no WhatsApp</a></div></div>
+{hero}
 {estoque}
 <section style="background:var(--bg)"><div class="wrap faq"><h2>Perguntas frequentes</h2>{faq}</div></section>
 <section><div class="wrap"><h2>Veja também</h2><div class="links"><a href="/">Página inicial</a><a href="/seminovos/">Seminovos à pronta entrega</a>{outros}</div></div></section>
@@ -442,9 +554,9 @@ for p in P:
     os.makedirs(os.path.join(root, p['slug']), exist_ok=True)
     open(os.path.join(root, p['slug'], 'index.html'), 'w').write(pagina(p))
 urls = [('', '1.0', 'daily'), ('seminovos/', '0.9', 'daily'), ('orcamento-instalacao/', '0.9', 'monthly')] + [(p['slug'] + '/', '0.8', 'daily' if p['tipo'] is not None else 'monthly') for p in P]
-urls = [(u, '0.9' if u == 'calculadora-btu/' else pr, f) for u, pr, f in urls]
+urls = [(u, '0.9' if u in ('calculadora-btu/', 'empresas/') else pr, f) for u, pr, f in urls]
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(
-    f'  <url>\n    <loc>{BASE}/{u}</loc>\n    <lastmod>2026-12-17</lastmod>\n    <changefreq>{f}</changefreq>\n    <priority>{pr}</priority>\n  </url>\n' for u, pr, f in urls) + '</urlset>\n'
+    f'  <url>\n    <loc>{BASE}/{u}</loc>\n    <lastmod>2026-12-23</lastmod>\n    <changefreq>{f}</changefreq>\n    <priority>{pr}</priority>\n  </url>\n' for u, pr, f in urls) + '</urlset>\n'
 open(os.path.join(root, 'sitemap.xml'), 'w').write(sm)
 links = ' · '.join(f'<a href="/{p["slug"]}/">{html.escape(p["curto"])}</a>' for p in P)
 print(links)
