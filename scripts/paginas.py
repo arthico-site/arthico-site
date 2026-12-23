@@ -34,9 +34,9 @@ P = [
   intro='Ar-condicionado limpo gela melhor, gasta menos energia e faz bem à saúde. Veja a frequência de cada cuidado e quando chamar um técnico.',
   faq=[('Posso limpar o ar-condicionado sozinho?','A limpeza dos filtros, sim. A higienização interna e a revisão de gás e parte elétrica devem ser feitas por técnico, para não danificar o aparelho.'),
        ('A Arthico faz manutenção em São Paulo?','Sim, em casas e empresas, incluindo PMOC. Peça o orçamento pelo WhatsApp.')]),
- dict(slug='empresas', tipo=None, corpo='empresas', titulo='Climatização para empresas em São Paulo: instalação, manutenção e PMOC | Arthico',
+ dict(slug='empresas', tipo=None, corpo='empresas', titulo='Climatização para empresas: instalação, manutenção e PMOC | Arthico',
   desc='Ar-condicionado para empresas em São Paulo: projeto e instalação de VRF, splitão e cassete, contrato de manutenção com PMOC e facilities para lojas, escritórios, condomínios e órgãos públicos. Peça uma proposta.',
-  h1='Climatização para empresas em São Paulo', curto='Climatização para empresas', intro='',
+  h1='Climatização para empresas', curto='Climatização para empresas', intro='',
   faq=[('Como recebo a proposta?','Você preenche o pedido nesta página e ele abre pronto no WhatsApp. A nossa equipe responde, combina a visita técnica quando for preciso e envia a proposta por escrito.'),
        ('Minha empresa precisa de PMOC?','A Lei 13.589/2018 exige o PMOC (Plano de Manutenção, Operação e Controle) nos edifícios de uso público e coletivo com ambientes climatizados artificialmente. Isso inclui lojas, escritórios, clínicas, escolas e áreas comuns de condomínios. Na dúvida, conte o seu caso que a gente orienta.'),
        ('Vocês cuidam de aparelhos que não foram instalados pela Arthico?','Sim. Na visita, levantamos os aparelhos que já existem e o estado de cada um, e a proposta de manutenção parte daí.'),
@@ -365,7 +365,7 @@ CORPO['facilities'] = """<section><div class="wrap texto">
 <li><b>Acompanhamento</b>: revisamos o plano com você e indicamos o que vale trocar ou melhorar.</li></ol>
 </div></section>"""
 HERO_EMPRESAS = """<div class="hero he"><div class="wrap">
-<div><nav class="bc"><a href="/">Início</a> › Empresas</nav><h1>Climatização para <b>empresas</b> em São Paulo</h1>
+<div><nav class="bc"><a href="/">Início</a> › Empresas</nav><h1>Climatização para <b>empresas</b></h1>
 <p>Projeto, instalação e manutenção de ar-condicionado para lojas, escritórios, condomínios e órgãos públicos. Uma equipe só, da visita técnica ao relatório de cada atendimento.</p>
 <div class="acoes"><a class="btn claro" href="#proposta">Pedir proposta</a><a class="btn vaz" target="_blank" rel="noopener" href="https://wa.me/551156144306?text=Ol%C3%A1!%20Quero%20falar%20sobre%20climatiza%C3%A7%C3%A3o%20para%20a%20minha%20empresa.">Falar no WhatsApp</a></div></div>
 <div class="eq"><figure class="g"><img src="/fotos/empresas/splitao-carrier.jpg" width="420" height="400" alt="Splitão Carrier: evaporadora, condensadoras e controle"><figcaption>Splitão</figcaption></figure>
