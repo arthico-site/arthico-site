@@ -82,6 +82,7 @@ function pagina(k) {
     <p data-camp-condicoes hidden></p>
     <p class="ok">${fixo(k) ? 'Disponível · entrega e instalação agendadas pelo WhatsApp' : 'Sob projeto · valor final confirmado na visita técnica'}</p>
     <a class="btn wa" style="width:100%;justify-content:center;white-space:normal" data-camp-botao target="_blank" rel="noopener" href="${esc(wa)}">Quero este kit · WhatsApp</a>
+    ${fixo(k) ? `<button type="button" class="btn" data-pagar="${esc(k.sku)}" data-nome="${esc(nome)}" style="display:none">Pagar online</button>` : ''}
     <dl>${ficha.map(([a, b]) => `<dt>${a}</dt><dd>${esc(b)}</dd>`).join('')}</dl>
   </div>
 </div>
@@ -104,6 +105,41 @@ for (const k of kits) {
   mkdirSync(dir, { recursive: true })
   writeFileSync(dir + 'index.html', pagina(k))
 }
+
+// Volta do Asaas (/pagamento/?r=ok|cancelado|expirado&kit=SKU). Não confirma pagamento: quem confirma é o Asaas.
+mkdirSync('dist/pagamento', { recursive: true })
+writeFileSync('dist/pagamento/index.html', `${cabeca.slice(0, cabeca.indexOf('<style>'))
+  .replace(/<title>[^<]*<\/title>/, '<title>Pagamento do kit | Arthico</title>\n<meta name="robots" content="noindex">')
+  .replace(/<link rel="canonical"[^>]*>\n?/, '').replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g, '')}${estilo}
+</head>
+<body>
+<!-- Página gerada no build por scripts/kits-paginas.mjs. -->
+<header><div class="wrap"><a href="/"><img src="/logo.png" alt="Arthico Climatização" width="486" height="132"></a></div></header>
+<section><div class="wrap" style="max-width:720px">
+<h1 id="t" style="font-size:clamp(26px,3.6vw,38px);line-height:1.15">Pagamento do kit</h1>
+<p id="x" style="font-size:18px">Fale com a gente pelo WhatsApp para saber do seu pedido.</p>
+<p><a id="w" class="btn wa" style="white-space:normal" target="_blank" rel="noopener" href="https://wa.me/${WA}">Falar pelo WhatsApp</a></p>
+<p><a href="/#kits">Ver os kits</a></p>
+</div></section>
+<script>
+(() => {
+  const q = new URLSearchParams(location.search), kit = /^KIT-[A-Z]+-\\d+$/.test(q.get('kit')) ? q.get('kit') : ''
+  const T = {
+    ok: ['Recebemos o seu pedido', 'Assim que o Asaas confirmar o pagamento, combinamos a entrega e a instalação. Mande agora o endereço completo e o melhor dia pelo WhatsApp.', 'Agendar a instalação', 'Olá! Fiz o pagamento online do kit ' + kit + '. Quero agendar a instalação. Nome e endereço completo: '],
+    cancelado: ['Pagamento não concluído', 'Você saiu antes de pagar e nada foi cobrado. Se ficou alguma dúvida, fale com a gente.', 'Falar pelo WhatsApp', 'Olá! Comecei a comprar o kit ' + kit + ' pelo site e fiquei com uma dúvida: '],
+    expirado: ['O prazo para pagar acabou', 'Volte ao kit e abra o pagamento de novo, ou fale com a gente.', 'Falar pelo WhatsApp', 'Olá! O prazo para pagar o kit ' + kit + ' no site acabou. Podem me ajudar? '],
+  }[q.get('r')]
+  if (!T) return
+  t.textContent = T[0]; x.textContent = T[1]; w.textContent = T[2]
+  w.href = 'https://wa.me/${WA}?text=' + encodeURIComponent(T[3])
+})()
+</script>
+${rodape}`)
+
+// O simulador do site (campanha.js) e a cobrança online (kits/pagamento.json) têm de mostrar o mesmo total
+const { taxas } = JSON.parse(readFileSync('kits/pagamento.json', 'utf8'))
+const doSimulador = Object.fromEntries([...readFileSync('campanha.js', 'utf8').match(/^\s*taxas: \{([^}]*)\}/m)[1].matchAll(/(\d+): ([\d.]+)/g)].map(([, v, t]) => [v, Number(t)]))
+if (JSON.stringify(taxas) !== JSON.stringify(doSimulador)) throw new Error('taxas diferentes em kits/pagamento.json e campanha.js')
 
 // 2) Feed do Google Merchant Center (RSS 2.0). Só kits novos com preço fechado.
 const item = (k) => {
