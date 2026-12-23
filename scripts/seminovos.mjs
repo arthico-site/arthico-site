@@ -5,7 +5,7 @@ import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
 
 const URL_PG = 'https://arthico.com.br/seminovos/'
 const TITULO = 'Seminovos e ar-condicionado usado à pronta entrega em São Paulo | Arthico'
-const DESC = 'Ar-condicionado seminovo e usado à pronta entrega em São Paulo: splits, piso-teto, condensadoras e self contained com preço abaixo do mercado, fotos reais e ficha técnica. WhatsApp (11) 5614-4306.'
+const DESC = 'Ar-condicionado seminovo e usado à pronta entrega em São Paulo: splits, piso-teto e condensadoras testados e funcionando, com preço abaixo do mercado e fotos reais. WhatsApp (11) 5614-4306.'
 
 let s = readFileSync('index.html', 'utf8')
 const troca = (de, para) => { if (!s.includes(de)) throw new Error('seminovos.mjs: não achei ' + de.slice(0, 60)); s = s.replace(de, para) }

@@ -48,7 +48,8 @@ P = [
   desc='Ar-condicionado usado em São Paulo: splits, piso-teto, condensadoras e self contained com preço abaixo do mercado. Retirada no Jardim Consórcio, zona sul. WhatsApp (11) 5614-4306.',
   h1='Ar-condicionado usado em São Paulo', curto='Ar-condicionado usado',
   intro='A Arthico vende ar-condicionado usado com preço abaixo do mercado em São Paulo. São equipamentos de marcas como Carrier, Trane, Midea, Elgin, Hitachi e Fujitsu, com fotos reais, código e ficha técnica de cada um. A retirada é na nossa loja no Jardim Consórcio, zona sul, e podemos cuidar da instalação.',
-  faq=[('O ar-condicionado usado tem garantia?','Cada anúncio informa o estado do equipamento (funcionando, não testado, com defeito ou para peças). Usados são vendidos no estado em que se encontram. Antes de comprar, pergunte pelo WhatsApp tudo o que precisar sobre o aparelho.'),
+  faq=[('O ar-condicionado usado tem garantia?','Não. Todos os aparelhos foram testados e estão funcionando, mas usados são vendidos no estado em que se encontram, sem garantia e sem troca. Antes de comprar, veja o aparelho na loja e pergunte pelo WhatsApp tudo o que precisar.'),
+       ('Os aparelhos usados são testados?','Sim. Todos foram ligados e testados, e estão funcionando. O estado de cada um aparece no anúncio.'),
        ('Onde retiro o equipamento?','Na Rua Plácido Nunes Vieira, 102, Jardim Consórcio, São Paulo (zona sul), de segunda a sexta, das 8h30 às 17h. A retirada é combinada pelo WhatsApp.'),
        ('Vocês instalam?','Sim. Fazemos a instalação e a manutenção em São Paulo. Peça o orçamento da instalação junto com o equipamento.'),
        ('Como compro?','Clique em "Quero este" no equipamento. O WhatsApp abre com o código do aparelho e respondemos rápido.')]),
@@ -94,7 +95,7 @@ P = [
        ('O ar-condicionado já foi instalado. Ainda posso desistir?','Sim, dentro dos 7 dias. Nós retiramos o aparelho sem custo e devolvemos o valor pago. Por isso recomendamos conferir o modelo e a capacidade (BTUs) com a nossa equipe antes da instalação.'),
        ('Quem paga o frete e a retirada na devolução?','Na desistência em 7 dias e em caso de defeito, a Arthico paga a coleta ou a retirada. Em trocas por preferência fora desse prazo, o custo de transporte é combinado antes.'),
        ('Em quanto tempo recebo o dinheiro de volta?','Pix ou transferência em até 10 dias úteis depois que recebemos o aparelho. No cartão, pedimos o estorno à operadora no mesmo prazo, e ele aparece na fatura conforme as regras do cartão.'),
-       ('Seminovo tem garantia ou troca?','Não. Seminovos e usados são vendidos no estado em que se encontram, sem garantia e sem troca, e a maioria não foi testada. Por isso recomendamos ver o aparelho na nossa loja antes de comprar. A devolução só acontece nos casos que a lei obriga, explicados no item 5.'),
+       ('Seminovo tem garantia ou troca?','Não. Seminovos e usados são vendidos no estado em que se encontram, sem garantia e sem troca. Todos são ligados e testados antes da venda, mas recomendamos ver o aparelho na nossa loja antes de comprar. A devolução só acontece nos casos que a lei obriga, explicados no item 5.'),
        ('Posso trocar por um aparelho de outra capacidade?','Sim, dentro dos 7 dias da entrega e antes da instalação, pagando ou recebendo a diferença de preço. Depois disso, a troca depende de avaliação e é combinada caso a caso.')]),
 ]
 CSS = """:root{--ink:#0a1f3d;--navy:#0a2342;--brand:#0b3d82;--ice:#5ab4f0;--muted:#5d6b7c;--line:#e2e8ef;--bg:#f4f7fb;--ok:#1fa855}
@@ -219,8 +220,8 @@ CORPO['devolucao'] = """<section><div class="wrap texto">
 <h2 id="seminovos">5. Seminovos e usados: sem garantia e sem troca</h2>
 <p>Os equipamentos seminovos e usados vêm de desmontagens e trocas de sistemas. Por isso têm preço bem abaixo do novo e seguem regras diferentes:</p>
 <ul>
-<li><b>Vendidos no estado em que se encontram.</b> A maioria <b>não foi testada</b>. O estado de cada aparelho (não testado, funcionando, revisado, com defeito ou para peças) aparece no anúncio e é escrito no recibo, que o comprador assina.</li>
-<li><b>Sem garantia.</b> A Arthico não dá garantia de funcionamento, desempenho ou vida útil para seminovos e usados. Falhas de funcionamento de um aparelho vendido como não testado não são consideradas defeito oculto, porque essa condição foi informada e aceita antes da compra.</li>
+<li><b>Vendidos no estado em que se encontram.</b> Todos são <b>ligados e testados antes da venda</b>. O estado de cada aparelho aparece no anúncio e é escrito no recibo, que o comprador assina.</li>
+<li><b>Sem garantia.</b> O teste mostra que o aparelho estava funcionando quando foi ligado na Arthico. Não damos garantia de funcionamento, desempenho ou vida útil depois da venda de seminovos e usados.</li>
 <li><b>Sem troca.</b> Não trocamos seminovos por outro aparelho, nem por arrependimento depois de retirado na loja.</li>
 <li><b>Veja antes de comprar.</b> Recomendamos visitar a loja, no Jardim Consórcio, e examinar o equipamento antes de pagar. Na compra feita pessoalmente na loja não há prazo de desistência.</li>
 <li><b>Compras de empresas</b> (CNPJ) para revenda, peças ou uso na atividade: venda definitiva, sem devolução.</li>
@@ -388,7 +389,7 @@ def pagina(p):
         {"@type":"ListItem","position":1,"name":"Início","item":BASE+"/"},{"@type":"ListItem","position":2,"name":p['curto'],"item":url}]}, ensure_ascii=False)
     msg = f'Olá! Vim pela página "{p["curto"]}" do site da Arthico.'
     estoque = (CALC if p.get('extra') == 'CALC' else CORPO.get(p.get('corpo'), '')) if p['tipo'] is None else f'''<section><div class="wrap"><h2>{html.escape(p["curto"])} à pronta entrega</h2><p id="status">Carregando o estoque…</p><div class="grid" id="lista"></div>
-<p class="nota" style="margin-top:18px">Seminovos e usados são vendidos no estado em que se encontram, sem garantia e sem troca. A maioria não foi testada. <a href="/politica-de-troca-e-devolucao/#seminovos">Política de troca e devolução</a>.</p>
+<p class="nota" style="margin-top:18px">Seminovos e usados são vendidos no estado em que se encontram, sem garantia e sem troca. <span id="teste">O estado de cada aparelho aparece no anúncio.</span> <a href="/politica-de-troca-e-devolucao/#seminovos">Política de troca e devolução</a>.</p>
 <p style="margin-top:22px"><a class="btn line" href="/seminovos/">Ver todos os seminovos com filtros</a></p></div></section>
 <script>
 const TIPO = {json.dumps(p["tipo"], ensure_ascii=False)}, W = '{WA}'
@@ -400,7 +401,12 @@ const brl = (v) => v.toLocaleString('pt-BR', {{ style: 'currency', currency: 'BR
   catch {{ const [s, pr] = await Promise.all([fetch('/estoque.json').then((r) => r.json()), fetch('/precos.json').then((r) => r.json()).catch(() => ({{}}))]); d = {{ itens: s.itens.map((e) => ({{ ...e, preco: e.preco || pr[e.codigo]?.preco || null }})) }} }}
   const l = (d.itens || []).filter((e) => e.condicao !== 'novo' && (!TIPO || e.tipo_nome === TIPO))
   document.getElementById('status').textContent = l.length ? `${{l.length}} equipamento(s) disponível(is) agora.` : 'No momento não há unidades deste tipo. Chame no WhatsApp que avisamos quando chegar.'
-  document.getElementById('lista').innerHTML = l.map((e) => `<article class="card">${{e.fotos?.[0] ? `<img loading="lazy" src="${{esc(e.fotos[0])}}" alt="${{esc(e.titulo)}}">` : ''}}<div><small>${{esc(e.codigo)}} · ${{esc(e.marca || '')}}</small><h3>${{esc(e.titulo)}}</h3><b>${{e.preco ? brl(e.preco) : 'Consulte'}}</b><small>Vendido no estado · sem garantia · sem troca</small><a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/${{W}}?text=${{encodeURIComponent(`Olá! Tenho interesse no equipamento ${{e.codigo}} – ${{e.titulo}}. Ainda está disponível?`)}}">Quero este · WhatsApp</a></div></article>`).join('')
+  const ok = (e) => ['funcionando', 'revisado'].includes(e.estado)
+  if (l.length && l.every(ok)) {{
+    document.getElementById('status').innerHTML += ' <b>Todos testados e funcionando.</b>'
+    document.getElementById('teste').textContent = 'Todos foram ligados e testados, e estão funcionando.'
+  }}
+  document.getElementById('lista').innerHTML = l.map((e) => `<article class="card">${{e.fotos?.[0] ? `<img loading="lazy" src="${{esc(e.fotos[0])}}" alt="${{esc(e.titulo)}}">` : ''}}<div><small>${{esc(e.codigo)}} · ${{esc(e.marca || '')}}</small><h3>${{esc(e.titulo)}}</h3><b>${{e.preco ? brl(e.preco) : 'Consulte'}}</b>${{ok(e) ? '<small style="color:#14713a;font-weight:600">✓ Testado e funcionando</small>' : ''}}<small>Vendido no estado · sem garantia · sem troca</small><a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/${{W}}?text=${{encodeURIComponent(`Olá! Tenho interesse no equipamento ${{e.codigo}} – ${{e.titulo}}. Ainda está disponível?`)}}">Quero este · WhatsApp</a></div></article>`).join('')
 }})()
 </script>'''
     return f'''<!DOCTYPE html>

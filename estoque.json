@@ -13,7 +13,7 @@
    "fluido": "R-407C",
    "alimentacao": "220 V, trifásico, 60 Hz",
    "peso_kg": 355,
-   "estado": "nao_testado",
+   "estado": "funcionando",
    "situacao": "estoque",
    "preco": null,
    "fotos": [
@@ -32,7 +32,7 @@
    "fluido": "R-410A",
    "alimentacao": "220 V, trifásico, 60 Hz",
    "peso_kg": 98,
-   "estado": "nao_testado",
+   "estado": "funcionando",
    "situacao": "estoque",
    "preco": null,
    "fotos": [
@@ -51,7 +51,7 @@
    "fluido": "R-410A",
    "alimentacao": "220 V, trifásico, 60 Hz",
    "peso_kg": 98,
-   "estado": "nao_testado",
+   "estado": "funcionando",
    "situacao": "estoque",
    "preco": null,
    "fotos": [
@@ -70,7 +70,7 @@
    "fluido": null,
    "alimentacao": "220/380 V, trifásico, 60 Hz",
    "peso_kg": 125,
-   "estado": "nao_testado",
+   "estado": "funcionando",
    "situacao": "estoque",
    "preco": null,
    "fotos": [
@@ -89,7 +89,7 @@
    "fluido": "R-32",
    "alimentacao": "220 V, monofásico, 60 Hz",
    "peso_kg": 28.7,
-   "estado": "nao_testado",
+   "estado": "funcionando",
    "situacao": "estoque",
    "preco": null,
    "fotos": [
@@ -108,7 +108,7 @@
    "fluido": "R-410A",
    "alimentacao": "220 V, monofásico, 60 Hz",
    "peso_kg": 38,
-   "estado": "nao_testado",
+   "estado": "funcionando",
    "situacao": "estoque",
    "preco": null,
    "fotos": [
@@ -127,7 +127,7 @@
    "fluido": "R-410A",
    "alimentacao": "220 V, monofásico, 60 Hz",
    "peso_kg": 38,
-   "estado": "nao_testado",
+   "estado": "funcionando",
    "situacao": "estoque",
    "preco": null,
    "fotos": [
@@ -146,7 +146,7 @@
    "fluido": "R-410A",
    "alimentacao": "220 V, monofásico, 60 Hz",
    "peso_kg": 42,
-   "estado": "nao_testado",
+   "estado": "funcionando",
    "situacao": "estoque",
    "preco": null,
    "fotos": [
@@ -165,7 +165,7 @@
    "fluido": "R-410A",
    "alimentacao": "220 V, monofásico, 60 Hz",
    "peso_kg": 13.5,
-   "estado": "nao_testado",
+   "estado": "funcionando",
    "situacao": "estoque",
    "preco": null,
    "fotos": [
@@ -184,7 +184,7 @@
    "fluido": "R-32",
    "alimentacao": "220 V, monofásico, 60 Hz",
    "peso_kg": 10.2,
-   "estado": "nao_testado",
+   "estado": "funcionando",
    "situacao": "estoque",
    "preco": null,
    "fotos": [
@@ -202,7 +202,7 @@
    "fluido": "R-410A",
    "alimentacao": "220 V, monofásico, 60 Hz",
    "peso_kg": 9.3,
-   "estado": "nao_testado",
+   "estado": "funcionando",
    "situacao": "estoque",
    "preco": null,
    "fotos": [
@@ -221,7 +221,7 @@
    "fluido": "R-410A",
    "alimentacao": "220 V, monofásico, 60 Hz",
    "peso_kg": null,
-   "estado": "nao_testado",
+   "estado": "funcionando",
    "situacao": "estoque",
    "preco": null,
    "fotos": [
@@ -240,7 +240,7 @@
    "fluido": "R-410A",
    "alimentacao": "220 V, monofásico, 60 Hz",
    "peso_kg": 9.3,
-   "estado": "nao_testado",
+   "estado": "funcionando",
    "situacao": "estoque",
    "preco": 2000,
    "fotos": [
@@ -259,7 +259,7 @@
    "fluido": "R-410A",
    "alimentacao": "220 V, monofásico, 60 Hz",
    "peso_kg": null,
-   "estado": "nao_testado",
+   "estado": "funcionando",
    "situacao": "estoque",
    "preco": 3000,
    "fotos": [
@@ -278,7 +278,7 @@
    "fluido": "R-410A",
    "alimentacao": "220 V",
    "peso_kg": 30.7,
-   "estado": "nao_testado",
+   "estado": "funcionando",
    "situacao": "estoque",
    "preco": null,
    "fotos": [
@@ -296,7 +296,7 @@
    "fluido": "R-410A",
    "alimentacao": "220 V",
    "peso_kg": 26.9,
-   "estado": "nao_testado",
+   "estado": "funcionando",
    "situacao": "estoque",
    "preco": null,
    "fotos": [
@@ -315,7 +315,7 @@
    "fluido": "R-410A",
    "alimentacao": "220 V",
    "peso_kg": 26.9,
-   "estado": "nao_testado",
+   "estado": "funcionando",
    "situacao": "estoque",
    "preco": null,
    "fotos": [
@@ -334,7 +334,7 @@
    "fluido": "R-22",
    "alimentacao": "220 V, trifásica, 60 Hz",
    "peso_kg": null,
-   "estado": "nao_testado",
+   "estado": "funcionando",
    "situacao": "estoque",
    "preco": null,
    "fotos": [
@@ -354,7 +354,7 @@
    "fluido": "R-410A",
    "alimentacao": "220 V, monofásica, 60 Hz",
    "peso_kg": 51,
-   "estado": "nao_testado",
+   "estado": "funcionando",
    "situacao": "estoque",
    "preco": 5000,
    "fotos": [
@@ -372,7 +372,7 @@
    "fluido": "R-410A",
    "alimentacao": "220 V, monofásica, 60 Hz",
    "peso_kg": 42,
-   "estado": "nao_testado",
+   "estado": "funcionando",
    "situacao": "estoque",
    "preco": 5000,
    "fotos": [

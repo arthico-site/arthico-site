@@ -34,7 +34,7 @@ footer{background:var(--bg);border-top:1px solid var(--line);padding:28px 0;font
 <div class="hero"><div class="wrap"><nav class="bc"><a href="/">Início</a> › Condensadoras usadas</nav><h1>Condensadora usada em São Paulo</h1><p>Precisa trocar a unidade externa do seu ar-condicionado ou montar um sistema com custo menor? Veja as condensadoras usadas à pronta entrega na Arthico, com capacidade, gás refrigerante, alimentação elétrica e estado de cada uma.</p>
 <a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/551156144306?text=Olá!%20Vim%20pela%20página%20&quot;Condensadoras%20usadas&quot;%20do%20site%20da%20Arthico.">Falar no WhatsApp</a></div></div>
 <section><div class="wrap"><h2>Condensadoras usadas à pronta entrega</h2><p id="status">Carregando o estoque…</p><div class="grid" id="lista"></div>
-<p class="nota" style="margin-top:18px">Seminovos e usados são vendidos no estado em que se encontram, sem garantia e sem troca. A maioria não foi testada. <a href="/politica-de-troca-e-devolucao/#seminovos">Política de troca e devolução</a>.</p>
+<p class="nota" style="margin-top:18px">Seminovos e usados são vendidos no estado em que se encontram, sem garantia e sem troca. <span id="teste">O estado de cada aparelho aparece no anúncio.</span> <a href="/politica-de-troca-e-devolucao/#seminovos">Política de troca e devolução</a>.</p>
 <p style="margin-top:22px"><a class="btn line" href="/seminovos/">Ver todos os seminovos com filtros</a></p></div></section>
 <script>
 const TIPO = "Unidade condensadora", W = '551156144306'
@@ -46,7 +46,12 @@ const brl = (v) => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL
   catch { const [s, pr] = await Promise.all([fetch('/estoque.json').then((r) => r.json()), fetch('/precos.json').then((r) => r.json()).catch(() => ({}))]); d = { itens: s.itens.map((e) => ({ ...e, preco: e.preco || pr[e.codigo]?.preco || null })) } }
   const l = (d.itens || []).filter((e) => e.condicao !== 'novo' && (!TIPO || e.tipo_nome === TIPO))
   document.getElementById('status').textContent = l.length ? `${l.length} equipamento(s) disponível(is) agora.` : 'No momento não há unidades deste tipo. Chame no WhatsApp que avisamos quando chegar.'
-  document.getElementById('lista').innerHTML = l.map((e) => `<article class="card">${e.fotos?.[0] ? `<img loading="lazy" src="${esc(e.fotos[0])}" alt="${esc(e.titulo)}">` : ''}<div><small>${esc(e.codigo)} · ${esc(e.marca || '')}</small><h3>${esc(e.titulo)}</h3><b>${e.preco ? brl(e.preco) : 'Consulte'}</b><small>Vendido no estado · sem garantia · sem troca</small><a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/${W}?text=${encodeURIComponent(`Olá! Tenho interesse no equipamento ${e.codigo} – ${e.titulo}. Ainda está disponível?`)}">Quero este · WhatsApp</a></div></article>`).join('')
+  const ok = (e) => ['funcionando', 'revisado'].includes(e.estado)
+  if (l.length && l.every(ok)) {
+    document.getElementById('status').innerHTML += ' <b>Todos testados e funcionando.</b>'
+    document.getElementById('teste').textContent = 'Todos foram ligados e testados, e estão funcionando.'
+  }
+  document.getElementById('lista').innerHTML = l.map((e) => `<article class="card">${e.fotos?.[0] ? `<img loading="lazy" src="${esc(e.fotos[0])}" alt="${esc(e.titulo)}">` : ''}<div><small>${esc(e.codigo)} · ${esc(e.marca || '')}</small><h3>${esc(e.titulo)}</h3><b>${e.preco ? brl(e.preco) : 'Consulte'}</b>${ok(e) ? '<small style="color:#14713a;font-weight:600">✓ Testado e funcionando</small>' : ''}<small>Vendido no estado · sem garantia · sem troca</small><a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/${W}?text=${encodeURIComponent(`Olá! Tenho interesse no equipamento ${e.codigo} – ${e.titulo}. Ainda está disponível?`)}">Quero este · WhatsApp</a></div></article>`).join('')
 })()
 </script>
 <section style="background:var(--bg)"><div class="wrap faq"><h2>Perguntas frequentes</h2><details><summary>Como sei se a condensadora serve no meu sistema?</summary><p>Compare a capacidade (BTU/h), o gás refrigerante (R-22, R-410A, R-407C) e a alimentação elétrica com a sua evaporadora. Se tiver dúvida, mande a etiqueta do seu aparelho pelo WhatsApp que a gente confere.</p></details><details><summary>Vocês fazem a instalação da condensadora?</summary><p>Sim, instalamos e fazemos a carga de gás em São Paulo. Peça o orçamento pelo WhatsApp.</p></details></div></section>

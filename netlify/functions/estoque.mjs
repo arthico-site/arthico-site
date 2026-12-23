@@ -1,4 +1,5 @@
 import { SUPABASE_URL, SUPABASE_KEY } from '../../admin/config.js'
+import { comTeste } from '../../estoque-testados.js'
 
 // Estoque para o site. Ordem de preferência:
 // 1. Painel Arthico (Supabase, vitrine pública: só itens publicados) — quando admin/config.js ou as variáveis SUPABASE_URL/SUPABASE_KEY estão preenchidos.
@@ -24,7 +25,7 @@ export default async (req) => {
       const r = await fetch(`${sbUrl}/rest/v1/vitrine?select=*&order=codigo`, { headers, signal: AbortSignal.timeout(8000) })
       if (r.ok) {
         const lista = await r.json()
-        const itens = lista.map((e) => ({ ...e, preco: e.preco === null ? null : Number(e.preco), peso_kg: e.peso_kg === null ? null : Number(e.peso_kg), tipo_nome: TIPOS[e.tipo] || 'Equipamento', fotos: e.fotos || [] }))
+        const itens = lista.map(comTeste).map((e) => ({ ...e, preco: e.preco === null ? null : Number(e.preco), peso_kg: e.peso_kg === null ? null : Number(e.peso_kg), tipo_nome: TIPOS[e.tipo] || 'Equipamento', fotos: e.fotos || [] }))
         const atualizado = lista.reduce((m, e) => (e.atualizado_em > m ? e.atualizado_em : m), '')
         return resposta({ atualizado_em: atualizado || new Date().toISOString(), fonte: 'painel', itens }, 120)
       }
@@ -37,14 +38,14 @@ export default async (req) => {
       const r = await fetch(`${url}/api/v1/equipamentos_usados`, { headers: { authorization: `Bearer ${chave}` }, signal: AbortSignal.timeout(8000) })
       if (r.ok) {
         const { dados } = await r.json()
-        const itens = (dados || []).map((e) => comPreco({ ...e, tipo_nome: TIPOS[e.tipo] || 'Equipamento', fotos: (e.fotos || []).slice(0, 6).map((id) => `/api/foto/${id}`) }))
+        const itens = (dados || []).map(comTeste).map((e) => comPreco({ ...e, tipo_nome: TIPOS[e.tipo] || 'Equipamento', fotos: (e.fotos || []).slice(0, 6).map((id) => `/api/foto/${id}`) }))
         return resposta({ atualizado_em: new Date().toISOString(), fonte: 'arkhonerp', itens })
       }
       console.error('ArkhonERP respondeu', r.status)
     } catch (e) { console.error('ArkhonERP indisponível', e) }
   }
   const snap = await fetch(`${base}/estoque.json`).then((r) => r.json())
-  return resposta({ ...snap, itens: snap.itens.map(comPreco) }, 60)
+  return resposta({ ...snap, itens: snap.itens.map(comTeste).map(comPreco) }, 60)
 }
 
 export const config = { path: '/api/estoque' }
