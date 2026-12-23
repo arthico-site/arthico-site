@@ -10,6 +10,7 @@ const TROCADOS = {
   'kit-hw-003': '/kit/split-hi-wall-agratto-liv-top-18-000-btus-kit-hw-008/',
   'kit-hw-004': '/kit/split-hi-wall-agratto-zen-top-24-000-btus-kit-hw-009/',
   'kit-hw-005': '/kit/split-hi-wall-agratto-liv-top-24-000-btus-kit-hw-010/',
+  'kit-cs-001': '/kit/split-cassete-philco-eco-m16-36-000-btus-kit-cs-003/',
 }
 
 export default {
@@ -23,7 +24,7 @@ export default {
     const c = { request, env, ctx, params: {} }
     if (url.pathname === '/api/estoque') return estoque(c)
     if (url.pathname === '/api/kits') return kits(c)
-    const trocado = TROCADOS[url.pathname.match(/^\/kit\/.*(kit-hw-\d+)\/?$/)?.[1]]
+    const trocado = TROCADOS[url.pathname.match(/^\/kit\/.*(kit-[a-z]+-\d+)\/?$/)?.[1]]
     if (trocado) return Response.redirect(url.origin + trocado, 301)
     const m = url.pathname.match(/^\/api\/foto\/([^/]+)$/)
     if (m) return foto({ ...c, params: { id: m[1] } })

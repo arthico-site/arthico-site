@@ -1,7 +1,7 @@
 {
  "_leia": "Preço final do kit (aparelho + frete + instalação padrão). Custos e margem ficam fora do repositório, na planilha da Arthico.",
  "fonte": "denteck",
- "atualizado_em": "2026-12-22",
+ "atualizado_em": "2026-12-23",
  "modelos": [
   {
    "sku": "KIT-HW-001",
@@ -95,17 +95,17 @@
    "foto": "/fotos/kits/KIT-PT-001.jpg"
   },
   {
-   "sku": "KIT-CS-001",
+   "sku": "KIT-CS-003",
    "tipo": "cassete",
-   "marca": "TCL",
-   "linha": "Cassete 4 Vias Inverter",
+   "marca": "Philco",
+   "linha": "Eco M16",
    "btu": 36000,
    "ciclo": "frio",
    "tensao": "220 V",
    "inverter": true,
    "wifi": false,
-   "preco_kit": 13150,
-   "foto": "/fotos/kits/KIT-CS-001.jpg"
+   "preco_kit": 11890,
+   "foto": "/fotos/kits/KIT-CS-003.jpg"
   },
   {
    "sku": "KIT-PT-002",
@@ -117,7 +117,7 @@
    "tensao": "220 V",
    "inverter": true,
    "wifi": false,
-   "preco_kit": 14150,
+   "preco_kit": 14970,
    "foto": "/fotos/kits/KIT-PT-002.jpg"
   },
   {
