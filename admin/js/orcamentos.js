@@ -1,4 +1,5 @@
 import { html, useState, useEffect, useMemo, sb, q, useDados, erro, avisar, ir, Carregando, Vazio, Selo, Cabecalho, Campo, Texto, Numero, Escolha, AreaTexto, campo, brl, num, data, btu, somaDias, foneWa, sessao, STATUS_ORC, ESTADOS } from './base.js'
+import { FotosDaInstalacao } from './fotos-instalacao.js'
 import { CamposCliente, limparCliente } from './clientes.js'
 
 const corStatus = { rascunho: '', enviado: 'azul', aprovado: 'ok', recusado: 'mudo', cancelado: 'mudo' }
@@ -136,6 +137,8 @@ export function EditorOrcamento({ id, cliente: clienteInicial, equipamento: equi
       ${!travado ? html`<button class="btn pri" onClick=${salvar} disabled=${salvando}>${salvando ? 'Salvando…' : 'Salvar'}</button>` : null}<//>
     ${venda ? html`<div class="faixa ok">Aprovado. <a href=${'#/vendas/' + venda.id}>Ver a venda #${venda.numero} →</a></div>` : null}
     <section class="bloco"><h2>Cliente</h2>${travado ? html`<div class="escolhido"><div><b>${cliente?.nome}</b><span>${cliente?.telefone || ''}</span></div><a href=${'#/clientes/' + cliente?.id}>Abrir</a></div>` : html`<${EscolherCliente} valor=${cliente} aoEscolher=${escolherCliente} />`}</section>
+
+    ${o.id ? html`<${FotosDaInstalacao} orcamento=${o.id} />` : null}
 
     <section class="bloco"><h2>Itens</h2>
       ${itens.length ? html`<div class="itens">${itens.map((x, i) => html`<div class="it" key=${i}>

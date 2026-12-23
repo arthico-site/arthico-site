@@ -1,4 +1,5 @@
 import { html, useState, useEffect, useMemo, sb, q, useDados, erro, avisar, ir, Carregando, Vazio, Selo, Cabecalho, Campo, Texto, Escolha, AreaTexto, campo, brl, data, hoje, soDigitos, foneWa, veValores, eDono, STATUS_ORC, STATUS_VENDA } from './base.js'
+import { FotosDaInstalacao } from './fotos-instalacao.js'
 
 export const ORIGENS = { whatsapp: 'WhatsApp', site: 'Site', instagram: 'Instagram', facebook: 'Facebook', google: 'Google', indicacao: 'Indicação', loja: 'Visitou a loja', globe: 'Cliente Globe', outro: 'Outro' }
 
@@ -74,6 +75,7 @@ export function FormCliente({ id }) {
       ${hist.equip.length ? html`<section class="bloco"><h2>Equipamentos</h2><ul class="lista">${hist.equip.map((e) => html`<li><a href=${'#/estoque/' + e.id}><b>${e.codigo} · ${e.titulo}</b><span>${e.situacao}</span></a></li>`)}</ul></section>` : null}
       ${veValores() ? html`<section class="bloco"><h2>Orçamentos</h2>${hist.orc.length ? html`<ul class="lista">${hist.orc.map((o) => html`<li><a href=${'#/orcamentos/' + o.id}><b>#${o.numero} · ${brl(o.total)}</b><span>${STATUS_ORC[o.status]} · ${data(o.criado_em)}</span></a></li>`)}</ul>` : html`<p class="mudo">Nenhum.</p>`}</section>
       <section class="bloco"><h2>Compras</h2>${hist.vendas.length ? html`<ul class="lista">${hist.vendas.map((v) => html`<li><a href=${'#/vendas/' + v.id}><b>Venda #${v.numero} · ${brl(v.total)}</b><span>${STATUS_VENDA[v.status]} · ${data(v.data)}</span></a></li>`)}</ul>` : html`<p class="mudo">Nenhuma.</p>`}</section>` : null}
+      ${veValores() ? html`<${FotosDaInstalacao} cliente=${id} />` : null}
       <section class="bloco"><h2>Garantias</h2>${hist.garantias.length ? html`<ul class="lista">${hist.garantias.map((g) => html`<li><div><b>${g.descricao}</b><span>até ${data(g.fim)} ${g.fim >= hoje() ? html`<${Selo} tipo="ok">vigente<//>` : html`<${Selo}>vencida<//>`}</span></div></li>`)}</ul>` : html`<p class="mudo">Nenhuma.</p>`}</section>
       ${eDono() ? html`<div class="rodape-form"><button class="btn perigo" onClick=${apagar}>Apagar cliente</button></div>` : null}` : null}`
 }
