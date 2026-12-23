@@ -16,6 +16,10 @@ Vitrine dos equipamentos à venda, com botão de WhatsApp, e o **Painel Arthico*
 - O CEP fica só no navegador do cliente (localStorage) e entra sozinho nas mensagens de WhatsApp do site.
 - Páginas novas: basta `<script src="/busca.js" defer></script>`; sem `<div id="bc">`, a busca entra no `<header>` antes do botão do WhatsApp.
 
+## Empresas (`/empresas/`)
+- Página para clientes corporativos, gerada por `scripts/paginas.py` (`HERO_EMPRESAS`, `CORPO['empresas']`, `CSS_EMPRESAS`). O pedido de proposta monta a mensagem e abre o WhatsApp; nada é guardado no servidor.
+- A escolha "Para sua casa | Para sua empresa" (`.publico`) fica no topo de todas as páginas. Ao mudar, mude em `index.html`, `scripts/paginas.py`, `orcamento-instalacao/index.html` e `scripts/kits-paginas.mjs`.
+
 ## Orçamento de instalação (`/orcamento-instalacao/`)
 - Para quem já tem o aparelho. O cliente informa distâncias, ponto elétrico e dreno, anexa fotos e vídeos e envia; a equipe confirma no painel, em Instalações.
 - Preços em `orcamento-instalacao/precos.json`. Enquanto `exemplo` for `true`, os valores só aparecem em teste (localhost e prévia de PR). A conta fica em `calculo.js`, usada pela página e pelo painel.

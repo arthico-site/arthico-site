@@ -133,7 +133,7 @@
     ['pg', 'Quanto custa instalar ar-condicionado', 'O que muda o preço da instalação', '/quanto-custa-instalar-ar-condicionado/', 'quanto custa preco valor instalar instalacao'],
     ['pg', 'Limpeza e manutenção', 'De quanto em quanto tempo', '/limpeza-manutencao-ar-condicionado/', 'limpeza manutencao higienizacao preventiva pmoc'],
     ['pg', 'Facilities e manutenção predial', 'Redes de lojas, comércios e condomínios', '/facilities-manutencao-predial-sao-paulo/', 'facilities manutencao predial condominio loja rede eletrica hidraulica civil pmoc empresa contrato'],
-    ['pg', 'Climatização para empresas', 'Projeto, VRF, splitão e PMOC', '/#empresas', 'empresa empresas vrf projeto pmoc comercial corporativo'],
+    ['pg', 'Climatização para empresas', 'Projeto, VRF, splitão e PMOC', '/empresas/', 'empresa empresas proposta escritorio loja banco agencia orgao publico prefeitura industria manutencao contrato vrf projeto pmoc comercial corporativo'],
     ['pg', 'Instalação na zona sul de SP', 'Instalação e manutenção', '/instalacao-ar-condicionado-zona-sul-sp/', 'zona sul instalacao santo amaro jabaquara saude'],
     ['pg', 'Ar-condicionado novo em São Paulo', 'Kits com instalação', '/ar-condicionado-novo-sao-paulo/', 'novo novos comprar'],
     ['pg', 'Troca, devolução e garantia', 'Política da Arthico', '/politica-de-troca-e-devolucao/', 'troca devolucao garantia arrependimento reembolso politica'],
