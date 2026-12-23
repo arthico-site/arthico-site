@@ -1,4 +1,5 @@
 import { html, useState, useMemo, sb, q, useDados, erro, avisar, Carregando, Vazio, Selo, Cabecalho, Campo, Texto, Numero, Escolha, brl, num, data, hoje, sessao, eDono, STATUS_VENDA } from './base.js'
+import { FotosDaInstalacao } from './fotos-instalacao.js'
 
 const corVenda = { aberta: 'aviso', paga: 'ok', cancelada: 'mudo' }
 
@@ -47,6 +48,7 @@ export function DetalheVenda({ id }) {
       ${v.orcamentos?.local_instalacao ? html`<${Campo} rotulo="Local" largo>${v.orcamentos.local_instalacao}<//>` : null}
       <${Campo} rotulo="Nota fiscal">${nf === null ? html`<span>${v.nota_fiscal || '–'} <button class="link" onClick=${() => setNf(v.nota_fiscal || '')}>Editar</button></span>` : html`<span class="em-linha"><input value=${nf} onInput=${(e) => setNf(e.target.value)} placeholder="Número da NF" /><button class="btn" onClick=${salvarNf}>OK</button></span>`}<//>
     </div></section>
+    ${v.orcamento_id ? html`<${FotosDaInstalacao} orcamento=${v.orcamento_id} />` : null}
     <section class="bloco"><h2>Itens</h2><div class="tabela"><table><thead><tr><th>Descrição</th><th>Qtd</th><th>Total</th></tr></thead><tbody>
       ${itens.map((x) => html`<tr><td>${x.descricao}</td><td>${Number(x.quantidade).toLocaleString('pt-BR')} ${x.unidade}</td><td>${brl(x.quantidade * x.preco_unit)}</td></tr>`)}</tbody></table></div></section>
     <section class="bloco"><h2>Pagamentos</h2>

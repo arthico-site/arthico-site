@@ -1,5 +1,6 @@
 // Pedidos de instalação feitos em /orcamento-instalacao/: a equipe vê as fotos, confere as medidas, confirma e gera o orçamento.
 import { html, useState, useEffect, sb, q, useDados, erro, avisar, ir, Carregando, Vazio, Selo, Cabecalho, Campo, Texto, Numero, Escolha, AreaTexto, brl, num, data, foneWa, soDigitos, somaDias, sessao, veValores, eDono } from './base.js'
+import { arquivosDoPedido, Galeria } from './fotos-instalacao.js'
 import { calcular } from '/orcamento-instalacao/calculo.js'
 
 const STATUS = { novo: 'Novo', visita: 'Visita marcada', confirmado: 'Medidas confirmadas', perdido: 'Não fechou' }
@@ -11,10 +12,10 @@ const lugar = (p) => [p.bairro, p.cidade].filter(Boolean).join(', ') || p.cep
 export function ListaInstalacoes() {
   const [st, setSt] = useState('abertos')
   const [l, carregando] = useDados(() => q(sb.from('pedidos_instalacao').select('id, numero, nome, bairro, cidade, cep, status, visita_em, aparelhos, criado_em, orcamento_id').order('numero', { ascending: false }).limit(300)))
-  const lista = (l || []).filter((p) => st === 'todos' || (st === 'abertos' ? p.status !== 'perdido' && !p.orcamento_id : p.status === st))
+  const lista = (l || []).filter((p) => st === 'todos' || (st === 'abertos' ? p.status !== 'perdido' : st === 'sem_orcamento' ? p.status !== 'perdido' && !p.orcamento_id : p.status === st))
   return html`<${Cabecalho} titulo="Pedidos de instalação"><a class="btn" href="/orcamento-instalacao/" target="_blank" rel="noopener">Ver a página ↗</a><//>
-    <div class="filtros"><${Escolha} v=${st} set=${setSt} opcoes=${{ abertos: 'Em aberto', ...STATUS, todos: 'Todos' }} /></div>
-    ${carregando && !l ? html`<${Carregando} />` : !lista.length ? html`<${Vazio}>Nenhum pedido aqui.<//>` : html`<ul class="lista">${lista.map((p) => html`<li key=${p.id}><a href=${'#/instalacoes/' + p.id}><b>nº ${p.numero} · ${p.nome} <${Selo} tipo=${COR[p.status]}>${STATUS[p.status]}<//></b>
+    <div class="filtros"><${Escolha} v=${st} set=${setSt} opcoes=${{ abertos: 'Em andamento', sem_orcamento: 'Falta orçar', ...STATUS, todos: 'Todos' }} /></div>
+    ${carregando && !l ? html`<${Carregando} />` : !lista.length ? html`<${Vazio}>Nenhum pedido aqui.<//>` : html`<ul class="lista">${lista.map((p) => html`<li key=${p.id}><a href=${'#/instalacoes/' + p.id}><b>nº ${p.numero} · ${p.nome} <${Selo} tipo=${COR[p.status]}>${STATUS[p.status]}<//>${p.orcamento_id ? html` <${Selo} tipo="azul">Orçamento gerado<//>` : null}</b>
       <span>${p.aparelhos.length} aparelho(s) · ${lugar(p)} · ${data(p.criado_em)}${p.visita_em ? ` · visita ${new Date(p.visita_em).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' })}` : ''}</span></a></li>`)}</ul>`}`
 }
 
@@ -25,11 +26,7 @@ export function DetalheInstalacao({ id }) {
   const [p, setP] = useState(null), [tabela, setTabela] = useState(null), [arqs, setArqs] = useState(null), [ocupado, setOcupado] = useState(false)
   useEffect(() => {
     Promise.all([q(sb.from('pedidos_instalacao').select('*').eq('id', id).single()), lerTabela()]).then(([d, t]) => { setP({ ...d, medidas: d.medidas || d.aparelhos }); setTabela(t) }).catch(erro)
-    ;(async () => {
-      const l = await q(sb.storage.from('instalacoes').list(id))
-      const urls = l.length ? await q(sb.storage.from('instalacoes').createSignedUrls(l.map((f) => `${id}/${f.name}`), 3600)) : []
-      setArqs(l.map((f, i) => ({ nome: f.name, video: /^video/.test(f.metadata?.mimetype || ''), url: urls[i].signedUrl })))
-    })().catch((e) => { erro(e); setArqs([]) })
+    arquivosDoPedido(id).then(setArqs).catch((e) => { erro(e); setArqs([]) })
   }, [id])
   if (!p || !tabela) return html`<${Carregando} />`
 
@@ -75,8 +72,7 @@ export function DetalheInstalacao({ id }) {
     ${p.orcamento_id && valores ? html`<div class="faixa ok"><a href=${'#/orcamentos/' + p.orcamento_id}>Abrir o orçamento deste pedido →</a></div>` : null}
     <section class="bloco"><h2>${p.nome}</h2><p>${p.telefone} · ${lugar(p)} · CEP ${p.cep}<br/>Pedido em ${data(p.criado_em)}</p>${p.observacoes ? html`<p><b>O cliente escreveu:</b> ${p.observacoes}</p>` : null}</section>
 
-    <section class="bloco"><h2>Fotos e vídeos</h2>${!arqs ? html`<p class="mudo">Carregando…</p>` : !arqs.length ? html`<p class="mudo">O cliente não enviou arquivos pelo site.</p>` : html`<div class="fotos">${arqs.map((a) => html`<figure key=${a.nome}>${a.video ? html`<video src=${a.url} controls preload="metadata" style="width:100%;aspect-ratio:4/3;background:#000"></video>` : html`<a href=${a.url} target="_blank" rel="noopener"><img src=${a.url} alt=${a.nome} /></a>`}
-      <figcaption><span>${a.nome.startsWith('evap') ? 'Unidade de dentro' : 'Unidade de fora'}</span><a href=${a.url} target="_blank" rel="noopener">Abrir</a></figcaption></figure>`)}</div>`}</section>
+    <section class="bloco"><h2>Fotos e vídeos</h2><${Galeria} arqs=${arqs} /></section>
 
     <section class="bloco"><h2>Medidas</h2><p class="mudo">Corrija aqui o que estiver diferente nas fotos ou na visita. Campo vazio: falta medir.</p>
       ${p.medidas.map((a, i) => html`<h3>Aparelho ${i + 1}</h3><div class="campos">
