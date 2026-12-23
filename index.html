@@ -72,6 +72,8 @@ section{padding:96px 0}
 .topbar{background:var(--navy);color:#b9cce6;font-size:13px}.topbar .wrap{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;height:52px}.topbar .wrap>span{align-self:center}.topbar .wrap>span a{text-decoration:none;color:#fff;font-weight:600}
 .publico{display:flex;gap:6px}.publico a{display:flex;align-items:center;justify-content:center;gap:9px;height:44px;padding:0 22px;border-radius:12px 12px 0 0;background:#1d4a86;color:#fff;font-size:15.5px;font-weight:600;text-decoration:none;white-space:nowrap}.publico a:hover{background:#2a5fa6}.publico a.on{background:#fff;color:var(--ink)}.publico svg{width:19px;height:19px;flex:none}.publico a:focus-visible{outline:3px solid var(--ice);outline-offset:-3px}
 @media (max-width:720px){.topbar .wrap{padding:0 10px}.topbar .wrap>span{display:none}.publico{flex:1}.publico a{flex:1;padding:0 6px;font-size:15px;gap:7px}}
+.orcl{align-self:center;margin-left:auto;color:#fff;font-size:14.5px;font-weight:600;text-underline-offset:3px;white-space:nowrap}.topbar .wrap>.orcl+span{padding-left:14px;border-left:1px solid #ffffff40}.orcl:focus-visible{outline:3px solid var(--ice);outline-offset:2px}
+@media (max-width:980px){.topbar .wrap>.orcl+span{display:none}}@media (max-width:720px){.topbar .wrap{flex-wrap:wrap;height:auto;gap:0}.orcl{order:-1;flex:1 0 100%;text-align:center;padding:9px 0;line-height:22px}}
 header.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;height:72px;gap:16px}
 .logo img{height:46px;width:auto}
@@ -255,6 +257,10 @@ dialog::backdrop{background:rgba(8,20,30,.6)}
 .kc .preco{flex-direction:column;align-items:center;gap:0;border-top:1px solid var(--line);padding-top:10px;text-align:center}
 .kc .preco small{font-size:12.5px;color:var(--muted)}.kc .preco b{color:var(--ok);font-size:26px}
 .kc .cod{text-align:center}
+.orc-q{margin-top:28px;border:2px solid var(--brand);border-radius:var(--r);background:#eef5fc;padding:28px 30px}.orc-t{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}.orc-t>div{flex:1 1 420px}.orc-t h3{margin:0 0 4px;font-size:24px;line-height:1.25}.orc-t p{margin:0;color:var(--muted)}
+.orc-q ol{list-style:none;counter-reset:p;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.orc-q li{counter-increment:p;position:relative;padding-left:48px}.orc-q li:before{content:counter(p);position:absolute;left:0;top:2px;width:36px;height:36px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:700}.orc-q li b{display:block}.orc-q li span{color:var(--muted);font-size:15px}
+@media (max-width:760px){.orc-q{padding:22px 18px}.orc-q ol{grid-template-columns:1fr}.orc-t .btn{width:100%;justify-content:center}.orc-t>div{flex-basis:100%}}
+@media (min-width:981px){.topbar .orcl{display:none}.topbar .wrap>.orcl+span{border:0}}
 .inclui{display:grid;grid-template-columns:1.2fr 1fr;gap:0;margin-top:44px;border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
 .inclui>div{padding:28px 30px}.inclui>div+div{background:var(--bg);border-left:1px solid var(--line)}
 .inclui h3{margin:0 0 12px;font-size:19px;font-weight:600}
@@ -276,14 +282,14 @@ dialog::backdrop{background:rgba(8,20,30,.6)}
 </head>
 <body>
 <script>document.documentElement.classList.add('js')</script>
-<div class="topbar"><div class="wrap"><nav class="publico" aria-label="Para quem é"><a href="/" class="on" aria-current="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1Z"/></svg>Para sua casa</a><a href="/empresas/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V4a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v17M15 9h4a1 1 0 0 1 1 1v11M2 21h20M8 7h3M8 11h3M8 15h3"/></svg>Para sua empresa</a></nav><span>Atendimento pelo WhatsApp <a class="js-wa" href="#" data-msg="Olá! Vim pelo site da Arthico.">(11) 5614-4306</a></span></div></div>
+<div class="topbar"><div class="wrap"><nav class="publico" aria-label="Para quem é"><a href="/" class="on" aria-current="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1Z"/></svg>Para sua casa</a><a href="/empresas/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V4a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v17M15 9h4a1 1 0 0 1 1 1v11M2 21h20M8 7h3M8 11h3M8 15h3"/></svg>Para sua empresa</a></nav><a class="orcl" href="/orcamento-instalacao/">Orçamento de instalação</a><span>Atendimento pelo WhatsApp <a class="js-wa" href="#" data-msg="Olá! Vim pelo site da Arthico.">(11) 5614-4306</a></span></div></div>
 <header class="top"><div class="wrap">
   <a class="logo" href="#"><img src="/logo.png" alt="Arthico" width="486" height="132"></a>
   <div id="bc"></div>
   <a class="btn wa js-wa" href="#" data-msg="Olá! Vim pelo site da Arthico e quero falar sobre ar-condicionado."><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.6 11.6 0 0 0 4.4 3.9c1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg><span>Fale conosco</span></a>
 </div>
 <div class="menubar"><div class="wrap">
-  <nav class="menu"><div class="dd"><a href="#kits">Ar-condicionado</a><div class="sub"><div><a href="#kits">Kits com instalação<small>Aparelho novo + instalação num preço só</small></a><a href="/seminovos/">Seminovos<small>Pronta entrega, abaixo do mercado</small></a></div></div></div><div class="dd"><a href="/calculadora-btu/">Dicas</a><div class="sub"><div><a href="/calculadora-btu/">Calculadora de BTU<small>Quantos BTUs para cada cômodo</small></a><a href="/qual-ar-condicionado-escolher/">Qual tipo escolher<small>Split, piso-teto, cassete, duto…</small></a><a href="/inverter-ou-convencional/">Inverter ou convencional<small>Simule a conta de luz</small></a><a href="/quanto-custa-instalar-ar-condicionado/">Quanto custa instalar<small>O que muda o preço</small></a><a href="/limpeza-manutencao-ar-condicionado/">Limpeza e manutenção<small>De quanto em quanto tempo</small></a></div></div></div><div class="dd"><a href="/empresas/">Empresas</a><div class="sub"><div><a href="/empresas/">Climatização para empresas<small>Projeto, VRF, splitão e PMOC</small></a><a href="/empresas/#proposta">Pedir proposta<small>Conte o que a sua empresa precisa</small></a><a href="/facilities-manutencao-predial-sao-paulo/">Facilities e manutenção predial<small>Redes de lojas, comércios e condomínios</small></a></div></div></div><a href="#servicos">Serviços</a><a href="#sobre">Sobre</a><a href="#contato">Contato</a></nav>
+  <nav class="menu"><div class="dd"><a href="#kits">Ar-condicionado</a><div class="sub"><div><a href="#kits">Kits com instalação<small>Aparelho novo + instalação num preço só</small></a><a href="/seminovos/">Seminovos<small>Pronta entrega, abaixo do mercado</small></a></div></div></div><div class="dd"><a href="/calculadora-btu/">Dicas</a><div class="sub"><div><a href="/calculadora-btu/">Calculadora de BTU<small>Quantos BTUs para cada cômodo</small></a><a href="/qual-ar-condicionado-escolher/">Qual tipo escolher<small>Split, piso-teto, cassete, duto…</small></a><a href="/inverter-ou-convencional/">Inverter ou convencional<small>Simule a conta de luz</small></a><a href="/quanto-custa-instalar-ar-condicionado/">Quanto custa instalar<small>O que muda o preço</small></a><a href="/limpeza-manutencao-ar-condicionado/">Limpeza e manutenção<small>De quanto em quanto tempo</small></a></div></div></div><div class="dd"><a href="/empresas/">Empresas</a><div class="sub"><div><a href="/empresas/">Climatização para empresas<small>Projeto, VRF, splitão e PMOC</small></a><a href="/empresas/#proposta">Pedir proposta<small>Conte o que a sua empresa precisa</small></a><a href="/facilities-manutencao-predial-sao-paulo/">Facilities e manutenção predial<small>Redes de lojas, comércios e condomínios</small></a></div></div></div><a href="/orcamento-instalacao/">Orçamento de instalação</a><a href="#servicos">Serviços</a><a href="#sobre">Sobre</a><a href="#contato">Contato</a></nav>
 </div></div>
 <nav class="tiposbar" aria-label="Tipos de ar-condicionado"><div class="wrap"><a class="todas" href="#kits">Todas as categorias</a><a href="#kits/hi-wall">Split Hi-Wall</a><a href="#kits/piso-teto">Split Piso Teto</a><a href="#kits/cassete">Split Cassete</a><a href="#kits/duto">Split Duto</a><a href="#kits/multi-split">Multi Split</a><a href="#kits/splitao">Splitão</a><a class="semi" href="/seminovos/">Seminovos</a></div></nav>
 </header>
@@ -303,6 +309,7 @@ dialog::backdrop{background:rgba(8,20,30,.6)}
 .verao .txt p b{font-weight:700}
 .verao .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
 .verao .ctas .btn{padding:16px 24px}.verao .ctas .btn.wa{background:var(--navy);box-shadow:none}.verao .ctas .btn.wa:hover{background:var(--brand)}
+.verao .ctas .orc{background:#fff;color:var(--navy);white-space:normal;text-align:center;justify-content:center}
 .verao .ctas .liga{background:transparent;border:2px solid var(--navy);color:var(--navy);padding:14px 22px;font-family:inherit;font-size:15px;font-weight:600}
 .verao .cena{grid-area:cena;position:relative;align-self:center;width:100%;max-width:560px;aspect-ratio:1/.98;margin:0 auto}
 .verao .cena>*{position:absolute}
@@ -337,7 +344,7 @@ dialog::backdrop{background:rgba(8,20,30,.6)}
     <svg class="vento" viewBox="0 0 400 60" fill="none" stroke="#2f8fe0" stroke-width="5" stroke-linecap="round"><path pathLength="100" d="M30 2C26 22 14 38 2 56"/><path pathLength="100" d="M98 2C97 22 90 40 80 58"/><path pathLength="100" d="M166 2C167 22 164 40 160 58"/><path pathLength="100" d="M234 2C233 22 236 40 240 58"/><path pathLength="100" d="M302 2C303 22 310 40 320 58"/><path pathLength="100" d="M370 2C374 22 386 38 398 56"/></svg>
   </div>
   <div class="txt"><p id="v-preco">Ar-condicionado novo, com instalação padrão. Preço especial no Pix ou em até 6x no cartão.</p>
-    <div class="ctas"><a class="btn wa" href="#kits">Ver kits com instalação</a><button type="button" class="btn liga" id="v-liga">Desligar o ar</button></div></div>
+    <div class="ctas"><a class="btn wa" href="#kits">Ver kits com instalação</a><a class="btn orc" href="/orcamento-instalacao/">Já tem o aparelho? Monte seu orçamento</a><button type="button" class="btn liga" id="v-liga">Desligar o ar</button></div></div>
 </div></div>
 <script>
 // Topo de verão: começa quente (35°), o ar liga sozinho e a temperatura cai para 22°. O botão liga e desliga.
@@ -374,7 +381,7 @@ dialog::backdrop{background:rgba(8,20,30,.6)}
     <span class="eyebrow">Ar-condicionado instalado em São Paulo</span>
     <h1>Ar novo e instalado, <b>num preço só.</b></h1>
     <p>Escolha o tipo e o modelo e veja o preço do kit completo: aparelho novo com garantia de fábrica e instalação feita pela equipe da Arthico, num valor só. Também temos seminovos à pronta entrega.</p>
-    <div class="ctas"><a class="btn wa" href="#kits">Ver kits com instalação</a><a class="btn line" href="/seminovos/">Seminovos à pronta entrega</a></div>
+    <div class="ctas"><a class="btn wa" href="#kits">Ver kits com instalação</a><a class="btn line" href="/orcamento-instalacao/">Já tem o aparelho? Monte seu orçamento</a><a class="btn line" href="/seminovos/">Seminovos à pronta entrega</a></div>
     <a class="calcl" href="/calculadora-btu/">❄ Não sabe quantos BTUs precisa? <b>Use a calculadora grátis →</b></a>
     <div class="trust"><div><b id="st-kits">–</b><span>modelos com instalação</span></div><div><b id="st-min">–</b><span>kit instalado a partir de</span></div><div><b>1 preço</b><span>aparelho + instalação</span></div></div>
   </div>
@@ -422,7 +429,10 @@ dialog::backdrop{background:rgba(8,20,30,.6)}
     <div class="s"><h3>O que vem no kit</h3><ul><li>Aparelho novo, com nota fiscal e garantia de fábrica</li><li>Instalação padrão pela equipe técnica da Arthico</li><li>Até 3 m de tubulação de cobre com isolamento</li><li>Suporte da condensadora e dreno</li><li>Mão de obra, vácuo e teste de funcionamento</li></ul></div>
     <div class="x"><h3>Cobrado à parte, só se precisar</h3><ul><li>Metro extra de tubulação</li><li>Instalação em altura ou andar alto</li><li>Rede elétrica, disjuntor e tomada</li><li>Furos em concreto e acabamentos</li></ul><p class="aviso" style="margin-top:12px">Adicionais são orçados na visita técnica, antes de qualquer serviço. Split Duto e Splitão: preço "a partir de", porque a rede de dutos, grelhas e o projeto são confirmados na visita.</p></div>
   </div>
-  <p class="rev" style="margin:22px 0 0;font-size:17px"><b>Já comprou o aparelho?</b> <a href="/orcamento-instalacao/">Monte o orçamento da instalação</a> e mande fotos do local para a equipe confirmar.</p>
+  <div class="orc-q rev" id="orc-inst">
+    <div class="orc-t"><div><h3>Já tem o aparelho? Monte seu orçamento de instalação</h3><p>Você mesmo faz em poucos minutos, e a nossa equipe confirma o valor.</p></div><a class="btn pri" href="/orcamento-instalacao/">Montar meu orçamento</a></div>
+    <ol><li><b>Informe as distâncias</b><span>Entre as duas unidades, até a energia e até o dreno.</span></li><li><b>Veja o valor na hora</b><span>O total estimado aparece enquanto você preenche.</span></li><li><b>Envie as fotos</b><span>A equipe confere o local e confirma o valor.</span></li></ol>
+  </div>
 </div></section>
 
 <section id="dicas" style="padding:56px 0;background:var(--bg)"><div class="wrap">
