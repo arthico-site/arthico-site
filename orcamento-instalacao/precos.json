@@ -1,6 +1,6 @@
 {
   "_leia": "Preços do orçamento de instalação (/orcamento-instalacao/). Serve para quem já tem o aparelho novo; os kits têm preço próprio. exemplo: true = valores ainda não aprovados: só aparecem em teste (localhost e prévia de PR); no site publicado o cliente monta o pedido sem ver valores. Depois de colocar os preços reais, mude para false. Preço único para todos os tamanhos: deixe uma faixa só em cada tipo, com ate_btu 999999.",
-  "exemplo": true,
+  "exemplo": false,
   "metros_inclusos": 5,
   "metros_max": 30,
   "tipos": {
