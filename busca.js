@@ -129,6 +129,7 @@
     ['pg', 'Calculadora de BTU', 'Quantos BTUs para cada cômodo', '/calculadora-btu/', 'calculadora btu quantos btus capacidade comodo tamanho'],
     ['pg', 'Qual ar-condicionado escolher', 'Split, piso-teto, cassete, duto…', '/qual-ar-condicionado-escolher/', 'qual tipo escolher diferenca comparar'],
     ['pg', 'Inverter ou convencional', 'Simule a conta de luz', '/inverter-ou-convencional/', 'inverter convencional economia energia conta luz'],
+    ['pg', 'Orçamento de instalação', 'Já tem o aparelho? Monte o orçamento', '/orcamento-instalacao/', 'orcamento instalacao instalar montar valor preco visita tecnica ponto eletrico dreno'],
     ['pg', 'Quanto custa instalar ar-condicionado', 'O que muda o preço da instalação', '/quanto-custa-instalar-ar-condicionado/', 'quanto custa preco valor instalar instalacao'],
     ['pg', 'Limpeza e manutenção', 'De quanto em quanto tempo', '/limpeza-manutencao-ar-condicionado/', 'limpeza manutencao higienizacao preventiva pmoc'],
     ['pg', 'Facilities e manutenção predial', 'Redes de lojas, comércios e condomínios', '/facilities-manutencao-predial-sao-paulo/', 'facilities manutencao predial condominio loja rede eletrica hidraulica civil pmoc empresa contrato'],

@@ -2,6 +2,7 @@ import { html, render, useState, useEffect, sb, configurado, sessao, useRota, Av
 import { ListaEstoque, FormEquipamento } from './estoque.js'
 import { ListaClientes, FormCliente } from './clientes.js'
 import { ListaOrcamentos, EditorOrcamento, ImprimirOrcamento } from './orcamentos.js'
+import { ListaInstalacoes, DetalheInstalacao } from './instalacoes.js'
 import { ListaVendas, DetalheVenda } from './vendas.js'
 import { Configuracoes } from './configuracoes.js'
 
@@ -43,7 +44,7 @@ function NovaSenha({ pronto }) {
 }
 
 const MENU = [
-  ['/', 'Início', '◧'], ['/estoque', 'Estoque', '▦'], ['/orcamentos', 'Orçamentos', '✎', true], ['/clientes', 'Clientes', '☺'], ['/vendas', 'Vendas', '$', true], ['/configuracoes', 'Configurações', '⚙', 'dono'],
+  ['/', 'Início', '◧'], ['/estoque', 'Estoque', '▦'], ['/instalacoes', 'Instalações', '⚒'], ['/orcamentos', 'Orçamentos', '✎', true], ['/clientes', 'Clientes', '☺'], ['/vendas', 'Vendas', '$', true], ['/configuracoes', 'Configurações', '⚙', 'dono'],
 ]
 
 function Inicio() {
@@ -57,12 +58,15 @@ function Inicio() {
       r.areceber = await q(sb.from('vendas').select('id, numero, total, clientes(nome), pagamentos(valor)').eq('status', 'aberta').order('data').limit(8))
     }
     r.garantias = await q(sb.from('garantias').select('id, descricao, fim, venda_id, clientes(nome)').gte('fim', hoje()).lte('fim', somaDias(30)).order('fim'))
+    // Sem a tabela (supabase/04 ainda não rodado) o Início continua abrindo
+    r.instalacoes = (await sb.from('pedidos_instalacao').select('id', { count: 'exact', head: true }).eq('status', 'novo')).count || 0
     return r
   })
   if (carregando && !d) return html`<${Carregando} />`
   if (!d) return null
   const mes = (d.vendas || []).reduce((s, v) => s + Number(v.total), 0)
   return html`<${Cabecalho} titulo=${'Olá, ' + (sessao.perfil?.nome || '')}>${veValores() ? html`<a class="btn pri" href="#/orcamentos/novo">+ Novo orçamento</a>` : null}<//>
+    ${d.instalacoes ? html`<div class="faixa ok"><a href="#/instalacoes"><b>${d.instalacoes} pedido(s) de instalação</b> esperando a equipe →</a></div>` : null}
     <div class="numeros">
       <a href="#/estoque" class="num"><b>${d.estoque}</b><span>em estoque</span></a>
       <a href="#/estoque" class="num"><b>${d.publicados}</b><span>no site</span></a>
@@ -98,6 +102,7 @@ function Rotas() {
   if (!p.length) return html`<${Inicio} />`
   const [a, b, c] = p
   if (a === 'estoque') return b ? html`<${FormEquipamento} id=${b} key=${b} />` : html`<${ListaEstoque} filtro=${params.get('f')} />`
+  if (a === 'instalacoes') return b ? html`<${DetalheInstalacao} id=${b} key=${b} />` : html`<${ListaInstalacoes} />`
   if (a === 'clientes') return b ? html`<${FormCliente} id=${b} key=${b} />` : html`<${ListaClientes} />`
   if (a === 'orcamentos' && veValores()) return b ? (c === 'imprimir' ? html`<${ImprimirOrcamento} id=${b} />` : html`<${EditorOrcamento} id=${b} key=${b} cliente=${params.get('cliente')} equipamento=${params.get('equipamento')} />`) : html`<${ListaOrcamentos} />`
   if (a === 'vendas' && veValores()) return b ? html`<${DetalheVenda} id=${b} key=${b} />` : html`<${ListaVendas} />`
@@ -120,7 +125,7 @@ function Painel() {
     <div class="topo-movel"><img src="/logo.png" alt="Arthico" /><span>${sessao.perfil.nome}</span>
       ${eDono() ? html`<a href="#/configuracoes" aria-label="Configurações">⚙</a>` : null}<button class="link" onClick=${() => sb.auth.signOut()}>Sair</button></div>
     <main class="conteudo"><${Rotas} /></main>
-    <nav class="inferior">${menu.slice(0, 5).map(([rota, nome, ico]) => html`<a href=${'#' + rota} class=${ativo(rota) ? 'on' : ''}><i>${ico}</i><span>${nome}</span></a>`)}</nav>
+    <nav class="inferior">${menu.slice(0, 6).map(([rota, nome, ico]) => html`<a href=${'#' + rota} class=${ativo(rota) ? 'on' : ''}><i>${ico}</i><span>${nome}</span></a>`)}</nav>
   </div>`
 }
 

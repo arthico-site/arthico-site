@@ -16,6 +16,12 @@ Vitrine dos equipamentos à venda, com botão de WhatsApp, e o **Painel Arthico*
 - O CEP fica só no navegador do cliente (localStorage) e entra sozinho nas mensagens de WhatsApp do site.
 - Páginas novas: basta `<script src="/busca.js" defer></script>`; sem `<div id="bc">`, a busca entra no `<header>` antes do botão do WhatsApp.
 
+## Orçamento de instalação (`/orcamento-instalacao/`)
+- Para quem já tem o aparelho. O cliente informa distâncias, ponto elétrico e dreno, anexa fotos e vídeos e envia; a equipe confirma no painel, em Instalações.
+- Preços em `orcamento-instalacao/precos.json`. Enquanto `exemplo` for `true`, os valores só aparecem em teste (localhost e prévia de PR). A conta fica em `calculo.js`, usada pela página e pelo painel.
+- Rode `supabase/04-pedidos-instalacao.sql` uma vez (e de novo sempre que rodar o `01`). Sem ele, o pedido segue pelo WhatsApp e o cliente anexa as fotos na conversa.
+- Fotos e vídeos ficam no espaço privado `instalacoes` do Supabase: só a equipe logada abre, com link que vale 1 hora. O envio para com 700 MB guardados; apague pedidos antigos no painel para liberar espaço.
+
 ## Campanha dos kits
 - `campanha.js` (carregado sem defer em todas as páginas): faixa no topo, "no Pix" e parcelas no cartão em cada kit, simulador de parcelas e botão da campanha. Tudo se muda no bloco `CONFIG`: data final, taxas da maquininha, repassar ou não a taxa, ligar/desligar. Depois da data final a campanha some sozinha.
 - Taxas de exemplo (`taxasDeExemplo: true`) só aparecem em teste (localhost e prévia de PR). No site publicado, o kit convida a simular pelo WhatsApp até as taxas reais serem preenchidas.
