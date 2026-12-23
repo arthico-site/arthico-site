@@ -4,7 +4,7 @@ import { cpSync, rmSync, readdirSync, mkdirSync } from 'node:fs'
 import './seminovos.mjs' // gera seminovos/index.html a partir do index.html
 import { avisar } from './indexnow.mjs'
 const FORA = new Set(['.git', '.github', 'node_modules', 'dist', 'kits', 'netlify', 'functions', 'scripts', 'supabase', 'cloudflare',
-  'netlify.toml', 'package.json', 'package-lock.json', 'README.md', 'wrangler.toml', 'wrangler.jsonc', 'worker.js', '.gitignore'])
+  'netlify.toml', 'package.json', 'package-lock.json', 'README.md', 'wrangler.toml', 'wrangler.jsonc', 'worker.js', 'estoque-testados.js', '.gitignore'])
 rmSync('dist', { recursive: true, force: true })
 mkdirSync('dist')
 for (const nome of readdirSync('.')) if (!FORA.has(nome) && !nome.startsWith('.')) cpSync(nome, `dist/${nome}`, { recursive: true })
