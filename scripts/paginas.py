@@ -95,6 +95,12 @@ P = [
   intro='A Arthico fica no Jardim Consórcio e atende a zona sul de São Paulo e região: Santo Amaro, Interlagos, Campo Grande, Cidade Ademar, Jabaquara, Pedreira, Cidade Dutra, Socorro e bairros vizinhos. Fazemos instalação, manutenção, limpeza e PMOC para casas e empresas.',
   faq=[('Vocês atendem fora da zona sul?','Sim, atendemos toda a capital e a Grande São Paulo. Consulte pelo WhatsApp.'),
        ('Instalam aparelho comprado em outro lugar?','Sim. Mande o modelo e a foto do local que enviamos o orçamento.')]),
+ dict(slug='nossos-trabalhos', tipo=None, corpo='trabalhos', titulo='Nossos trabalhos: fotos de instalação de ar-condicionado | Arthico',
+  desc='Fotos reais de serviços da Arthico em ar-condicionado: splits, piso teto, condensadoras, tubulação e rede de dutos. Peça seu orçamento pelo WhatsApp (11) 5614-4306.',
+  h1='Nossos trabalhos', curto='Nossos trabalhos',
+  intro='Fotos reais dos serviços da nossa equipe, do split de parede à rede de dutos.',
+  faq=[('Quero um serviço parecido. Como peço o orçamento?','Mande uma foto do local pelo WhatsApp e diga o que você precisa. Se você já tem o aparelho, também pode montar o orçamento de instalação aqui no site.'),
+       ('Vocês atendem casas e empresas?','Sim. Atendemos casas, lojas, escritórios, condomínios e órgãos públicos.')]),
  dict(slug='politica-de-troca-e-devolucao', tipo=None, corpo='devolucao', titulo='Política de troca, devolução e garantia | Arthico Climatização',
   desc='Como funcionam a desistência em 7 dias, trocas, devoluções, reembolso e garantia dos kits de ar-condicionado com instalação e dos seminovos da Arthico, conforme o Código de Defesa do Consumidor.',
   h1='Política de troca, devolução e garantia', curto='Troca e devolução',
@@ -366,6 +372,29 @@ CORPO['facilities'] = """<section><div class="wrap texto">
 <li><b>Operação</b>: visitas programadas, chamados pelo WhatsApp e relatório de cada atendimento.</li>
 <li><b>Acompanhamento</b>: revisamos o plano com você e indicamos o que vale trocar ou melhorar.</li></ol>
 </div></section>"""
+# Fotos em fotos/trabalhos/. A legenda diz só o que a foto mostra: sem cliente, endereço ou rosto sem autorização.
+CSS_TRABALHOS = """.trab{display:grid;grid-template-columns:repeat(4,1fr);gap:24px 16px}.trab figure{margin:0;min-width:0}.trab .lg{grid-column:span 2}.trab img{display:block;width:100%;height:320px;object-fit:cover;border-radius:14px;background:var(--bg)}.trab figcaption{font-size:15px;line-height:1.4;margin-top:10px;color:var(--ink)}
+@media (max-width:760px){.trab{grid-template-columns:1fr 1fr;gap:20px 12px}.trab img{height:210px}.trab figcaption{font-size:14px}}
+"""
+CORPO['trabalhos'] = """<section><div class="wrap"><h2>Aparelhos instalados</h2>
+<div class="trab">
+<figure class="lg"><img src="/fotos/trabalhos/split-hisense-instalado.jpg" width="1200" height="682" loading="lazy" alt="Split Hisense Inverter instalado e ligado"><figcaption>Split Hisense Inverter instalado e ligado</figcaption></figure>
+<figure class="lg"><img src="/fotos/trabalhos/piso-teto-elgin-instalado.jpg" width="1200" height="1088" loading="lazy" alt="Piso teto Elgin fixado no alto da parede"><figcaption>Piso teto Elgin fixado no alto da parede</figcaption></figure>
+</div></div></section>
+<section style="padding-top:0"><div class="wrap"><h2>Condensadoras e tubulação</h2>
+<div class="trab">
+<figure class="lg"><img src="/fotos/trabalhos/condensadoras-carrier-conjunto.jpg" width="899" height="576" loading="lazy" alt="Conjunto de condensadoras Carrier na área externa"><figcaption>Conjunto de condensadoras Carrier na área externa</figcaption></figure>
+<figure><img src="/fotos/trabalhos/condensadoras-carrier-tubulacao.jpg" width="899" height="1024" loading="lazy" alt="Condensadoras com tubulação isolada e quadros elétricos"><figcaption>Condensadoras com tubulação isolada e quadros elétricos</figcaption></figure>
+<figure><img src="/fotos/trabalhos/condensadora-agratto-inverter.jpg" width="658" height="1100" loading="lazy" alt="Condensadora Agratto Inverter com tubulação protegida"><figcaption>Condensadora Agratto Inverter com tubulação protegida</figcaption></figure>
+</div></div></section>
+<section style="padding-top:0"><div class="wrap"><h2>Dutos e serviço em andamento</h2>
+<div class="trab">
+<figure class="lg"><img src="/fotos/trabalhos/ajuste-rede-dutos.jpg" width="855" height="624" loading="lazy" alt="Ajuste da máquina ligada à rede de dutos"><figcaption>Ajuste da máquina ligada à rede de dutos</figcaption></figure>
+<figure><img src="/fotos/trabalhos/duto-isolado-maquina.jpg" width="606" height="1100" loading="lazy" alt="Duto com isolamento térmico sobre a máquina de ar"><figcaption>Duto com isolamento térmico sobre a máquina de ar</figcaption></figure>
+<figure><img src="/fotos/trabalhos/base-concreto-condensadora.jpg" width="576" height="832" loading="lazy" alt="Acabamento da base de concreto da condensadora"><figcaption>Acabamento da base de concreto da condensadora</figcaption></figure>
+</div></div></section>
+<section style="background:var(--navy);color:#fff"><div class="wrap"><h2>Quer um serviço assim?</h2><p style="color:#c4d6ee;max-width:620px;margin:0 0 22px">Conte o que você precisa e mande uma foto do local. A nossa equipe responde com o orçamento.</p>
+<div style="display:flex;flex-wrap:wrap;gap:12px"><a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/551156144306?text=Ol%C3%A1!%20Vi%20os%20trabalhos%20no%20site%20da%20Arthico%20e%20quero%20um%20or%C3%A7amento.">Pedir orçamento</a><a class="btn line" href="/orcamento-instalacao/">Já tenho o aparelho</a></div></div></section>"""
 HERO_EMPRESAS = """<div class="hero he"><div class="wrap">
 <div><nav class="bc"><a href="/">Início</a> › Empresas</nav><h1>Climatização para <b>empresas</b></h1>
 <p>Projeto, instalação e manutenção de ar-condicionado para lojas, escritórios, condomínios e órgãos públicos. Uma equipe só, da visita técnica ao relatório de cada atendimento.</p>
@@ -390,6 +419,13 @@ CORPO['empresas'] = """<section id="servicos"><div class="wrap"><h2>O que fazemo
 <article><h3>Facilities</h3><p>O ar-condicionado e a manutenção do imóvel no mesmo contrato, com um só fornecedor para chamar.</p>
 <ul><li>Elétrica e iluminação</li><li>Hidráulica e bombas</li><li>Pintura, forro e pisos</li><li>Pequenos reparos</li></ul><a href="/facilities-manutencao-predial-sao-paulo/">Ver planos de facilities</a></article>
 </div></div></section>
+<section style="padding-top:0"><div class="wrap"><h2>Trabalhos da nossa equipe</h2>
+<div class="trab">
+<figure class="lg"><img src="/fotos/trabalhos/condensadoras-carrier-conjunto.jpg" width="899" height="576" loading="lazy" alt="Conjunto de condensadoras Carrier na área externa"><figcaption>Conjunto de condensadoras Carrier na área externa</figcaption></figure>
+<figure><img src="/fotos/trabalhos/condensadoras-carrier-tubulacao.jpg" width="899" height="1024" loading="lazy" alt="Condensadoras com tubulação isolada e quadros elétricos"><figcaption>Condensadoras com tubulação isolada e quadros elétricos</figcaption></figure>
+<figure><img src="/fotos/trabalhos/duto-isolado-maquina.jpg" width="606" height="1100" loading="lazy" alt="Duto com isolamento térmico sobre a máquina de ar"><figcaption>Duto com isolamento térmico sobre a máquina de ar</figcaption></figure>
+</div>
+<p style="margin:26px 0 0"><a href="/nossos-trabalhos/" style="font-weight:600">Ver todos os trabalhos</a></p></div></section>
 <section class="cz"><div class="wrap"><h2>Para cada tipo de empresa</h2>
 <div class="tp">
 <a href="#proposta" data-local="Loja ou rede de lojas"><h3>Lojas e redes</h3><p>Rota de manutenção em todas as unidades, com o mesmo padrão e o histórico de cada endereço.</p></a>
@@ -495,7 +531,7 @@ WA = '551156144306'
 SCRIPTS_KITS = '<script src="/campanha.js"></script><script src="/pagamento.js" defer></script>'
 def pagina(p):
     url = f'{BASE}/{p["slug"]}/'
-    outros = ''.join(f'<a href="/{o["slug"]}/">{html.escape(o["curto"])}</a>' for o in P if o is not p and (p.get('corpo') != 'empresas' or o.get('corpo') in ('facilities', 'tipos', 'limpeza', 'instalar')))
+    outros = ''.join(f'<a href="/{o["slug"]}/">{html.escape(o["curto"])}</a>' for o in P if o is not p and (p.get('corpo') != 'empresas' or o.get('corpo') in ('trabalhos', 'facilities', 'tipos', 'limpeza', 'instalar')))
     faq = ''.join(f'<details><summary>{html.escape(q)}</summary><p>{html.escape(a)}</p></details>' for q, a in p['faq'])
     bc = json.dumps({"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
         {"@type":"ListItem","position":1,"name":"Início","item":BASE+"/"},{"@type":"ListItem","position":2,"name":p['curto'],"item":url}]}, ensure_ascii=False)
@@ -538,7 +574,7 @@ const brl = (v) => v.toLocaleString('pt-BR', {{ style: 'currency', currency: 'BR
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 <script type="application/ld+json">{bc}</script>
 <script src="/rastreio.js" defer></script>{SCRIPTS_KITS if p.get("corpo") != "empresas" else ""}<script src="/busca.js" defer></script>
-<style>{CSS}{CSS_CALC if p.get('extra') == 'CALC' else ''}{CSS_TEXTO if p.get('corpo') else ''}{CSS_EMPRESAS if p.get('corpo') == 'empresas' else ''}</style>
+<style>{CSS}{CSS_CALC if p.get('extra') == 'CALC' else ''}{CSS_TEXTO if p.get('corpo') else ''}{CSS_EMPRESAS if p.get('corpo') == 'empresas' else ''}{CSS_TRABALHOS if p.get('corpo') in ('empresas', 'trabalhos') else ''}</style>
 </head>
 <body>
 <!-- Página gerada por scripts/paginas.py: edite o script, não este arquivo. -->

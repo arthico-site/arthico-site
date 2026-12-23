@@ -20,6 +20,10 @@ Vitrine dos equipamentos à venda, com botão de WhatsApp, e o **Painel Arthico*
 - Página para clientes corporativos, gerada por `scripts/paginas.py` (`HERO_EMPRESAS`, `CORPO['empresas']`, `CSS_EMPRESAS`). O pedido de proposta monta a mensagem e abre o WhatsApp; nada é guardado no servidor.
 - A escolha "Para sua casa | Para sua empresa" (`.publico`) fica no topo de todas as páginas. Ao mudar, mude em `index.html`, `scripts/paginas.py`, `orcamento-instalacao/index.html` e `scripts/kits-paginas.mjs`.
 
+## Nossos trabalhos (`/nossos-trabalhos/`)
+- Gerada por `scripts/paginas.py` (`CORPO['trabalhos']`, `CSS_TRABALHOS`). Fotos em `fotos/trabalhos/`. Parte delas também aparece na home (`#trabalhos` no `index.html`) e em `/empresas/`.
+- Antes de publicar uma foto, corte endereço, placa e rosto sem autorização. A legenda diz só o que a foto mostra.
+
 ## Orçamento de instalação (`/orcamento-instalacao/`)
 - Para quem já tem o aparelho. O cliente informa distâncias, ponto elétrico e dreno, anexa fotos e vídeos e envia; a equipe confirma no painel, em Instalações.
 - Preços em `orcamento-instalacao/precos.json`. Enquanto `exemplo` for `true`, os valores só aparecem em teste (localhost e prévia de PR). A conta fica em `calculo.js`, usada pela página e pelo painel.
