@@ -368,7 +368,7 @@ CORPO['novo'] = """<section id="camp-kits" class="camp-kits"><div class="wrap"><
     const nome = `${k.tipo_nome} ${k.marca} ${k.linha} ${Number(k.btu).toLocaleString('pt-BR')} BTUs`
     const c = { sku: k.sku, nome, preco: k.preco_kit, apd: !!k.a_partir_de }
     const msg = C ? C.msg(c) : `Olá! Quero o kit instalado ${k.sku} – ${nome} (${brl(k.preco_kit)}). Meu bairro/CEP: `
-    return `<article class="card">${k.foto ? `<img loading="lazy" src="${esc(k.foto)}" alt="${esc(nome)}">` : ''}<div><small>${C ? C.selo : 'Kit instalado'} · ${esc(k.sku)}</small><h3>${esc(nome)}</h3><b>${brl(k.preco_kit)}${C ? '<small> no Pix</small>' : ''}</b><small>aparelho + instalação padrão</small>${C ? `<span class="camp-cartao" style="margin-bottom:10px">${C.cartao(c)}</span>` : ''}<a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/551156144306?text=${encodeURIComponent(msg)}">${C ? C.botao : 'Quero este kit · WhatsApp'}</a></div></article>`
+    return `<article class="card">${k.foto ? `<img loading="lazy" src="${esc(k.foto)}" alt="${esc(nome)}">` : ''}<div><small>${C ? C.selo : 'Kit instalado'} · ${esc(k.sku)}</small><h3>${esc(nome)}</h3><b>${brl(k.preco_kit)}${C ? '<small> no Pix</small>' : ''}</b><small>aparelho + instalação padrão</small>${C ? `<span class="camp-cartao" style="margin-bottom:10px">${C.cartao(c)}</span>` : ''}<a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/551156144306?text=${encodeURIComponent(msg)}">${C ? C.botao : 'Quero este kit · WhatsApp'}</a><button type="button" class="btn" data-pagar="${esc(k.sku)}" data-nome="${esc(nome)}" style="display:none">Pagar online</button></div></article>`
   }).join('')
 })()
 </script>"""
@@ -423,7 +423,7 @@ const brl = (v) => v.toLocaleString('pt-BR', {{ style: 'currency', currency: 'BR
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 <script type="application/ld+json">{bc}</script>
-<script src="/rastreio.js" defer></script><script src="/campanha.js"></script><script src="/busca.js" defer></script>
+<script src="/rastreio.js" defer></script><script src="/campanha.js"></script><script src="/pagamento.js" defer></script><script src="/busca.js" defer></script>
 <style>{CSS}{CSS_CALC if p.get('extra') == 'CALC' else ''}{CSS_TEXTO if p.get('corpo') else ''}</style>
 </head>
 <body>

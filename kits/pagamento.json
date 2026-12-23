@@ -1,0 +1,5 @@
+{
+ "_leia": "Pagamento online (Asaas). taxas = acréscimo do cartão, em %, por número de parcelas; precisa ser igual a CONFIG.taxas de campanha.js (o build confere), para o simulador e a cobrança mostrarem o mesmo total. No Pix cobra o preço do kit.",
+ "taxas": { "1": 3.49, "2": 4.97, "3": 6.45, "4": 7.92, "5": 9.40, "6": 10.88 },
+ "minutos_para_pagar": 60
+}

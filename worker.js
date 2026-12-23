@@ -2,6 +2,7 @@
 // Os arquivos estáticos vêm de dist/ (npm run build:cloudflare); as rotas /api reusam as funções de functions/.
 import { onRequestGet as estoque } from './functions/api/estoque.js'
 import { onRequestGet as kits } from './functions/api/kits.js'
+import { onRequestGet as opcoesPagar, onRequestPost as pagar } from './functions/api/pagar.js'
 import { onRequestGet as foto } from './functions/api/foto/[id].js'
 
 // Kits que saíram de linha: o endereço antigo (Google, links enviados) leva ao kit que entrou no lugar
@@ -24,6 +25,11 @@ export default {
     const c = { request, env, ctx, params: {} }
     if (url.pathname === '/api/estoque') return estoque(c)
     if (url.pathname === '/api/kits') return kits(c)
+    if (url.pathname === '/api/pagar') {
+      if (request.method === 'GET') return opcoesPagar(c)
+      if (request.method === 'POST') return pagar(c)
+      return new Response(null, { status: 405, headers: { allow: 'GET, POST' } })
+    }
     const trocado = TROCADOS[url.pathname.match(/^\/kit\/.*(kit-[a-z]+-\d+)\/?$/)?.[1]]
     if (trocado) return Response.redirect(url.origin + trocado, 301)
     const m = url.pathname.match(/^\/api\/foto\/([^/]+)$/)

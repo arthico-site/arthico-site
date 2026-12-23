@@ -270,6 +270,7 @@ dialog::backdrop{background:rgba(8,20,30,.6)}
 
 <script src="/rastreio.js" defer></script>
 <script src="/campanha.js"></script>
+<script src="/pagamento.js" defer></script>
 <script src="/busca.js" defer></script>
 </head>
 <body>
@@ -598,6 +599,8 @@ const kCamp = (k) => ({ sku: k.sku, nome: kNome(k), preco: k.preco_kit, apd: !!k
 const kCartao = (k) => CAMP ? `<span class="camp-cartao">${CAMP.cartao(kCamp(k))}</span>` : ''
 const kBotao = CAMP ? CAMP.botao : 'Quero este kit · WhatsApp'
 const kMsg = (k) => CAMP ? CAMP.msg(kCamp(k)) : `Olá! Quero o kit instalado ${k.sku} – ${kNome(k)} (${k.a_partir_de ? 'a partir de ' : ''}${brl(k.preco_kit)}). Meu bairro/CEP: `
+// Pagamento online (pagamento.js): só kit de preço fechado; o botão fica escondido até o pagamento estar ativo
+const kPagar = (k) => k.a_partir_de ? '' : `<button type="button" class="btn" data-pagar="${esc(k.sku)}" data-nome="${esc(kNome(k))}" style="display:none">Pagar online</button>`
 const kVis = (k) => k.foto ? `<img loading="lazy" src="${esc(k.foto)}" alt="${esc(kNome(k))}">` : ICO[TIPOS_KIT[k.tipo]?.ico] || ''
 const kSpecs = (k) => [['❄', k.ciclo === 'quente e frio' ? 'Quente e frio' : 'Frio'], ['⚡', k.tensao], k.inverter && ['⇄', 'Inverter'], k.wifi && ['◉', 'Wi-Fi'], k.evaporadoras && ['▦', `${k.evaporadoras} ambientes`]].filter(Boolean)
 
@@ -641,7 +644,7 @@ function kLista() {
     <div class="cb"><div class="ispecs">${kSpecs(k).map(([i, t]) => `<span><i>${i}</i>${esc(t)}</span>`).join('')}</div>
       <h3><a href="${kUrl(k)}" style="color:inherit;text-decoration:none">${esc(kNome(k))}</a></h3><span class="cod">${esc(k.sku)}</span>
       <div class="preco"><small>Kit instalado${k.a_partir_de ? ', a partir de' : ''}</small><b>${brl(k.preco_kit)}${kPix}</b><small>aparelho + instalação padrão</small>${kCartao(k)}</div>
-      <a class="btn wa" target="_blank" rel="noopener" href="${wa(kMsg(k))}">${kBotao}</a>
+      <a class="btn wa" target="_blank" rel="noopener" href="${wa(kMsg(k))}">${kBotao}</a>${kPagar(k)}
       <button class="btn ghost" data-sku="${esc(k.sku)}">O que está incluso</button></div></article>`).join('')
     : !kits.some((k) => k.tipo === kTipo) ? `<div class="vazio" style="grid-column:1/-1"><b style="display:block;color:var(--ink);font-size:18px;margin-bottom:6px">${esc(kTipos[kTipo])} sob consulta</b>Montamos o kit com aparelho novo e instalação para o seu ambiente.<br><br><a class="btn wa" href="${wa(`Olá! Quero um orçamento de kit instalado ${kTipos[kTipo]}. Ambiente / capacidade: `)}" target="_blank" rel="noopener">Pedir orçamento pelo WhatsApp</a></div>`
     : `<div class="vazio" style="grid-column:1/-1">Nenhum modelo com esses filtros. <a href="${wa(`Olá! Procuro um ${kTipos[kTipo] || 'ar-condicionado'} que não encontrei no site.`)}" target="_blank" rel="noopener">Fale com a gente</a>.</div>`
@@ -654,7 +657,7 @@ function kAbrir(sku) {
     <div class="preco" style="margin:0"><b>${k.a_partir_de ? '<small style="font-size:14px;color:var(--muted)">a partir de </small>' : ''}${brl(k.preco_kit)}${kPix}</b><small style="color:var(--muted)">aparelho novo + instalação padrão</small>${kCartao(k)}</div>
     <dl>${rows.map(([a, b]) => `<dt>${a}</dt><dd>${esc(b)}</dd>`).join('')}</dl>
     ${$('incluso').outerHTML.replace('id="incluso"', '').replace(' rev', '')}
-    <a class="btn wa" target="_blank" rel="noopener" href="${wa(kMsg(k))}">${kBotao}</a>
+    <a class="btn wa" target="_blank" rel="noopener" href="${wa(kMsg(k))}">${kBotao}</a>${kPagar(k)}
     <a class="btn ghost" href="${kUrl(k)}">Ver página do kit</a>`
   $('kdet').showModal()
 }

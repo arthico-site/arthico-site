@@ -22,6 +22,13 @@ Vitrine dos equipamentos à venda, com botão de WhatsApp, e o **Painel Arthico*
 - Seminovos não entram na campanha.
 - Topo animado da home (`#verao` no `index.html`): só aparece com a campanha em vigor (classe `camp-on` posta por `campanha.js`); depois da data final volta o topo normal. Imagens em `fotos/campanha/`.
 
+## Pagamento online (Asaas)
+- `functions/api/pagar.js` cria um Asaas Checkout por compra; CPF e cartão são digitados só no Asaas. `pagamento.js` mostra o botão "Pagar online" e a escolha de Pix ou 1x a 6x.
+- Liga com o segredo `ASAAS_API_KEY` no Worker `arthico-site` (Settings → Variables and Secrets, tipo **Secret**). Sem ele, o botão não aparece. Nunca coloque a chave no repositório. Chave `$aact_hmlg_…` usa o sandbox do Asaas.
+- Só kits de preço fechado e CEP sem taxa em `atendimento.json` (capital). O total no cartão usa `kits/pagamento.json`, com as mesmas taxas de `campanha.js`; o build para se forem diferentes.
+- No Asaas, o site em Configurações da conta → Informações precisa ser `arthico.com.br`, para o cliente voltar à página `/pagamento/`. Essa página não confirma pagamento: confira no Asaas antes de comprar o aparelho. O CEP, o kit e a forma vão na referência externa da cobrança.
+- O Asaas desativa a chave depois de 3 meses sem uso.
+
 ## Painel (`/admin`)
 - Preact + htm sem etapa de build (`admin/js/vendor.js` já vem empacotado: preact 10.29.8, htm 3.1.1, @supabase/supabase-js 2.120.1).
 - Banco, login e fotos no Supabase. Endereço e chave pública em `admin/config.js` (ou variáveis `SUPABASE_URL`/`SUPABASE_KEY` no Netlify para a função do site).

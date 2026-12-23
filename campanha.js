@@ -7,7 +7,7 @@
  *   ativa          -> false desliga tudo na hora; o site volta ao texto normal
  *   fim            -> último dia da campanha (AAAA-MM-DD, horário de São Paulo). Depois dele a campanha some sozinha
  *   parcelas       -> máximo de vezes no cartão
- *   taxas          -> taxa da maquininha, em %, para cada número de parcelas
+ *   taxas          -> taxa da maquininha, em %, para cada número de parcelas. Mudou aqui, mude também em kits/pagamento.json (pagamento online)
  *                     Hoje: tabela padrão do PagBank (Visa e Mastercard, vendas acima de R$ 2.000/mês), não a promocional de 30 dias.
  *   repassar       -> true: a taxa entra no preço do cartão (a Arthico recebe o mesmo valor do Pix)
  *                     false: cartão pelo mesmo preço do Pix (a Arthico paga a taxa)
@@ -97,7 +97,7 @@
   document.head.appendChild(css);
 
   C.condicoes = '<b>' + CONFIG.nome + ': durante todo o verão, até ' + ate + '.</b> O preço anunciado é no Pix, com aparelho novo e instalação padrão. '
-    + 'Se preferir, pague em até ' + n + 'x no cartão, na maquininha'
+    + 'Se preferir, pague em até ' + n + 'x no cartão'
     + (!mostraValores ? ': peça a simulação pelo WhatsApp e receba o valor das parcelas e o total antes de fechar.' : !CONFIG.repassar ? ', pelo mesmo preço.' : ': simule as parcelas em cada kit e veja o total.');
 
   // Simulador: uma janela só, aberta por qualquer botão "Simular no cartão" (inclusive os criados depois)
@@ -115,7 +115,7 @@
       + opcoes.map(function (s) {
         return '<label><input type="radio" name="vezes" value="' + s.vezes + '"' + (s.vezes === n ? ' checked' : '') + '><span><b>' + s.vezes + 'x de ' + reais(s.parcela, 2) + '</b></span><small>total ' + reais(s.total, 2) + '</small></label>';
       }).join('')
-      + '<p style="margin-top:14px">Isto é uma simulação. O pagamento é feito na maquininha, com Visa ou Mastercard. Outras bandeiras podem ter outro valor.' + (k.apd ? ' Neste tipo de kit o valor final sai na visita técnica, e as parcelas mudam junto.' : ' Adicionais de instalação, se precisar, são orçados antes.') + '</p>'
+      + '<p style="margin-top:14px">Isto é uma simulação. Na maquininha, vale para Visa e Mastercard; outras bandeiras podem ter outro valor.' + (k.apd ? ' Neste tipo de kit o valor final sai na visita técnica, e as parcelas mudam junto.' : ' Adicionais de instalação, se precisar, são orçados antes.') + '</p>'
       + '<a class="btn wa" target="_blank" rel="noopener"></a></form>';
     var botao = d.querySelector('a.btn');
     var escolher = function () {
