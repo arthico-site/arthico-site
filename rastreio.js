@@ -1,7 +1,8 @@
 /*
  * Rastreio de conversões (Google Ads / Google Analytics).
  *
- * Conta cada clique em "WhatsApp" (wa.me) e em telefone (tel:) como conversão.
+ * Google Ads: cada clique em "WhatsApp" (wa.me) conta na conversão "Clique no WhatsApp".
+ * Google Analytics: registra cliques no WhatsApp e em telefone (tel:), cada um com seu nome.
  * Enquanto os códigos abaixo estiverem vazios, este arquivo não faz nada.
  *
  * Como preencher (passo a passo no guia de Google Ads da Arthico):
@@ -10,8 +11,8 @@
  *   GA4_ID             -> "G-XXXXXXXXXX"   (opcional, Google Analytics)
  */
 (function () {
-  var GOOGLE_ADS_ID = '';
-  var CONVERSAO_WHATSAPP = '';
+  var GOOGLE_ADS_ID = 'AW-18639628637';
+  var CONVERSAO_WHATSAPP = 'o61cCOWRsNYdEN3SiLhF';
   var GA4_ID = '';
 
   if (!GOOGLE_ADS_ID && !GA4_ID) return;
@@ -34,7 +35,7 @@
     var href = a.getAttribute('href') || '';
     var canal = /wa\.me|api\.whatsapp\.com/.test(href) ? 'whatsapp' : href.indexOf('tel:') === 0 ? 'telefone' : '';
     if (!canal) return;
-    if (GOOGLE_ADS_ID && CONVERSAO_WHATSAPP) {
+    if (canal === 'whatsapp' && GOOGLE_ADS_ID && CONVERSAO_WHATSAPP) {
       gtag('event', 'conversion', { send_to: GOOGLE_ADS_ID + '/' + CONVERSAO_WHATSAPP });
     }
     if (GA4_ID) {
